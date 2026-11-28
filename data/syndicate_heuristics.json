@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-11-28T20:38:47Z",
+  "last_updated": "2026-11-28T23:23:43Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
@@ -176,10 +176,10 @@
         "banned": false
       },
       "1H_UNDER_2_5": {
-        "won": 61,
+        "won": 62,
         "lost": 6,
-        "empirical_hit_rate": 0.9104,
-        "penalty": 0.0236,
+        "empirical_hit_rate": 0.9118,
+        "penalty": 0.0232,
         "banned": true
       },
       "1X2_1UP": {
@@ -190,10 +190,10 @@
         "banned": false
       },
       "1X2_2UP": {
-        "won": 18,
+        "won": 19,
         "lost": 6,
-        "empirical_hit_rate": 0.75,
-        "penalty": 0.1693,
+        "empirical_hit_rate": 0.76,
+        "penalty": 0.1549,
         "banned": false
       },
       "2H_OVER_0_5": {
@@ -295,17 +295,17 @@
         "banned": false
       },
       "UNDER_4_5": {
-        "won": 56,
-        "lost": 9,
-        "empirical_hit_rate": 0.8615,
-        "penalty": 0.0354,
+        "won": 58,
+        "lost": 10,
+        "empirical_hit_rate": 0.8529,
+        "penalty": 0.0375,
         "banned": false
       },
       "UNDER_5_0": {
-        "won": 3,
+        "won": 4,
         "lost": 0,
         "empirical_hit_rate": 1.0,
-        "penalty": 0.025,
+        "penalty": 0.0208,
         "banned": false
       },
       "UNDER_5_5": {
@@ -431,6 +431,12 @@
       "timestamp": "2026-11-28T19:23:42Z",
       "event": "Closed-Loop Learner v3.0.0 Calibration",
       "finding": "Audited all settled core tickets + Monster Bullets (+2 new leg post-mortems). Locked 12 banned markets, 9 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
+    },
+    {
+      "date": "2026-11-28",
+      "timestamp": "2026-11-28T23:23:43Z",
+      "event": "Closed-Loop Learner v3.0.0 Calibration",
+      "finding": "Audited all settled core tickets + Monster Bullets (+1 new leg post-mortems). Locked 12 banned markets, 9 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
     }
   ]
 }
