@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-11-29T17:38:58Z",
+  "last_updated": "2026-11-29T17:53:47Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
@@ -225,10 +225,10 @@
         "banned": true
       },
       "OTHER_MARKET": {
-        "won": 11,
+        "won": 12,
         "lost": 0,
         "empirical_hit_rate": 1.0,
-        "penalty": 0.0096,
+        "penalty": 0.0089,
         "banned": false
       },
       "OVER_1_5": {
