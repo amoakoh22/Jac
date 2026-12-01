@@ -21,7 +21,7 @@ const H = { clientid: 'wap', operid: '3', platform: 'wap', 'accept-language': 'e
     const t = Date.now();
     const open = await get(`https://www.sportybet.com/api/gh/realSportsGame/openbets?version=v2&pageSize=20&_t=${t}`);
     const unsettled = await get(`https://www.sportybet.com/api/gh/orders/order/v2/realbetlist?isSettled=0&pageSize=20&pageNo=1&_t=${t}`);
-    const settled = await get(`https://www.sportybet.com/api/gh/orders/order/v2/realbetlist?isSettled=1&pageSize=12&pageNo=1&_t=${t}`);
+    const settled = await get(`https://www.sportybet.com/api/gh/orders/order/v2/realbetlist?isSettled=1&pageSize=30&pageNo=1&_t=${t}`);
     const start = t - 30 * 86400000;
     const stm = await get(`https://www.sportybet.com/api/gh/pocket/v1/statements?type=0&pageSize=50&lastId=&isHistory=0&createTimeStart=${start}&createTimeEnd=${t}`);
     const out = { fetched_at: new Date().toISOString(), open, unsettled, settled };

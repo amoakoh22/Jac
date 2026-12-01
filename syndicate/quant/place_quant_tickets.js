@@ -266,11 +266,11 @@ async function scanMultiSportCandidates(request, opts = {}) {
     }
     const fbModeARes = await sportybetApi.fetchOutcomesBatch(request, fbModeAQueries, 150);
     for (const item of fbModeARes) {
-      if (item.odds >= 1.20 && item.odds <= 1.45 && item.prob > 0) {
+      if (item.odds >= 1.20 && item.odds <= 1.85 && item.prob > 0) {
         modeACandidates.push(item);
       }
     }
-    console.log(`[Scan] Football Mode A outcomes in [1.20, 1.45]: ${modeACandidates.length}`);
+    console.log(`[Scan] Football Mode A outcomes in [1.20, 1.85]: ${modeACandidates.length}`);
 
     // Query Mode B Football tail markets (first 300 upcoming events, elite first)
     const fbModeBQueries = [];
@@ -351,7 +351,7 @@ async function scanMultiSportCandidates(request, opts = {}) {
         const resA = await sportybetApi.fetchOutcomesBatch(request, queriesA, 150);
         let addedA = 0;
         for (const item of resA) {
-          if (item.odds >= 1.20 && item.odds <= 1.45 && item.prob > 0) {
+          if (item.odds >= 1.20 && item.odds <= 1.85 && item.prob > 0) {
             modeACandidates.push(item);
             addedA += 1;
           }

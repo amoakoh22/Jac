@@ -14,7 +14,7 @@ const DEFAULT_OPTS = Object.freeze({
   minFolds: 20,
   maxFolds: 35,
   minLegOdds: 1.20,
-  maxLegOdds: 1.45,
+  maxLegOdds: 1.85,
   minLegRtp: 0.980,
   minTicketEv: 1.02,
   hardEvFloor: 1.00,
