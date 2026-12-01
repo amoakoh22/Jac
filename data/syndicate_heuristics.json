@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-12-01T09:54:27Z",
+  "last_updated": "2026-12-01T12:24:03Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
@@ -124,6 +124,11 @@
           "market": "1X2_2UP",
           "league_pattern": "Bundesliga",
           "reason": "Auto-banned by closed-loop learner (0W-2L, gap=-0.76)"
+        },
+        {
+          "market": "UNDER_4_5",
+          "league_pattern": "Ligue 2",
+          "reason": "Auto-banned by closed-loop learner (0W-2L, gap=-0.82)"
         }
       ]
     },
@@ -162,10 +167,10 @@
     "post_international_break_away_penalty": 0.12,
     "market_risk_weights": {
       "1H_GG_NG_NO": {
-        "won": 23,
+        "won": 26,
         "lost": 12,
-        "empirical_hit_rate": 0.6571,
-        "penalty": 0.3225,
+        "empirical_hit_rate": 0.6842,
+        "penalty": 0.283,
         "banned": true
       },
       "1H_UNDER": {
@@ -176,24 +181,24 @@
         "banned": false
       },
       "1H_UNDER_2_5": {
-        "won": 70,
-        "lost": 6,
-        "empirical_hit_rate": 0.9211,
-        "penalty": 0.0208,
+        "won": 76,
+        "lost": 5,
+        "empirical_hit_rate": 0.9383,
+        "penalty": 0.0166,
         "banned": true
       },
       "1X2_1UP": {
-        "won": 7,
+        "won": 12,
         "lost": 2,
-        "empirical_hit_rate": 0.7778,
-        "penalty": 0.1302,
+        "empirical_hit_rate": 0.8571,
+        "penalty": 0.0391,
         "banned": false
       },
       "1X2_2UP": {
-        "won": 20,
-        "lost": 6,
-        "empirical_hit_rate": 0.7692,
-        "penalty": 0.1421,
+        "won": 29,
+        "lost": 8,
+        "empirical_hit_rate": 0.7838,
+        "penalty": 0.1206,
         "banned": false
       },
       "2H_OVER_0_5": {
@@ -204,10 +209,10 @@
         "banned": true
       },
       "DOUBLE_CHANCE": {
-        "won": 17,
-        "lost": 3,
-        "empirical_hit_rate": 0.85,
-        "penalty": 0.0398,
+        "won": 19,
+        "lost": 4,
+        "empirical_hit_rate": 0.8261,
+        "penalty": 0.045,
         "banned": false
       },
       "HANDICAP_OTHER": {
@@ -246,10 +251,10 @@
         "banned": false
       },
       "OVER_2_5": {
-        "won": 2,
+        "won": 3,
         "lost": 0,
         "empirical_hit_rate": 1.0,
-        "penalty": 0.0312,
+        "penalty": 0.025,
         "banned": false
       },
       "PLAIN_1X2_FAV_ACCUM": {
@@ -281,10 +286,10 @@
         "banned": false
       },
       "UNDER_3_5": {
-        "won": 14,
+        "won": 15,
         "lost": 3,
-        "empirical_hit_rate": 0.8235,
-        "penalty": 0.153,
+        "empirical_hit_rate": 0.8333,
+        "penalty": 0.1443,
         "banned": false
       },
       "UNDER_4_0": {
@@ -295,10 +300,10 @@
         "banned": false
       },
       "UNDER_4_5": {
-        "won": 60,
-        "lost": 10,
-        "empirical_hit_rate": 0.8571,
-        "penalty": 0.0365,
+        "won": 62,
+        "lost": 13,
+        "empirical_hit_rate": 0.8267,
+        "penalty": 0.0438,
         "banned": false
       },
       "UNDER_5_0": {
@@ -443,6 +448,12 @@
       "timestamp": "2026-11-29T13:38:38Z",
       "event": "Closed-Loop Learner v3.0.0 Calibration",
       "finding": "Audited all settled core tickets + Monster Bullets (+1 new leg post-mortems). Locked 12 banned markets, 9 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
+    },
+    {
+      "date": "2026-12-01",
+      "timestamp": "2026-12-01T12:24:03Z",
+      "event": "Closed-Loop Learner v3.0.0 Calibration",
+      "finding": "Audited all settled core tickets + Monster Bullets (+7 new leg post-mortems). Locked 12 banned markets, 10 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
     }
   ]
 }
