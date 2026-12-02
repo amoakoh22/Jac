@@ -266,7 +266,8 @@ function selectModeCVaultLegs(activeIds) {
     const finalPotWin = receipt.potential_win || quote.potentialWin;
     const finalEffMult = +(finalPotWin / finalStake).toFixed(2);
     const wp = wavePlanner.buildWavePlan(verified, finalStake, { minWave1GapMinutes: 120, pairTotalStake: 0 });
-    const bulletId = `CH_ANOINTED_V${19 + STEP}_VAULT_STEP${STEP}`;
+    const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const bulletId = `CH_ANOINTED_V${19 + STEP}_VAULT_STEP${STEP}_${dateTag}`;
 
     const out = {
       executedAt: new Date().toISOString(),
