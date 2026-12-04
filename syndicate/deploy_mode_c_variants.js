@@ -26,6 +26,8 @@ const learningFilter = require('./quant/learning_filter');
 const modeA = require('./quant/mode_a_x100_builder');
 const { scanMultiSportCandidates, verifyAndPlaceTicket } = require('./quant/place_quant_tickets');
 
+const FULL_BONUS_MIN_RTP = bonusModel.sportAwareMinLegRtp('sr:sport:2');
+
 const VARIANT_SPECS = Object.freeze({
   boost: {
     key: 'MODE_C_BOOST',
@@ -33,8 +35,8 @@ const VARIANT_SPECS = Object.freeze({
     minFolds: 5,
     maxFolds: 7,
     minMultiplier: 3.0,
-    minTicketEv: 1.01,
-    minLegRtp: 0.980,
+    minTicketEv: 1.005,
+    minLegRtp: FULL_BONUS_MIN_RTP,
   },
   surge: {
     key: 'MODE_C_SURGE',
@@ -42,8 +44,8 @@ const VARIANT_SPECS = Object.freeze({
     minFolds: 8,
     maxFolds: 10,
     minMultiplier: 6.5,
-    minTicketEv: 1.04,
-    minLegRtp: 0.980,
+    minTicketEv: 1.015,
+    minLegRtp: FULL_BONUS_MIN_RTP,
   },
 });
 
