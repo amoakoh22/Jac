@@ -35,7 +35,7 @@ const VARIANT_SPECS = Object.freeze({
     minFolds: 5,
     maxFolds: 7,
     minMultiplier: 3.0,
-    minTicketEv: 1.005,
+    minTicketEv: 1.045,
     minLegRtp: FULL_BONUS_MIN_RTP,
   },
   surge: {
@@ -44,7 +44,7 @@ const VARIANT_SPECS = Object.freeze({
     minFolds: 8,
     maxFolds: 10,
     minMultiplier: 6.5,
-    minTicketEv: 1.015,
+    minTicketEv: 1.045,
     minLegRtp: FULL_BONUS_MIN_RTP,
   },
 });

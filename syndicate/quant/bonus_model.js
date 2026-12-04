@@ -232,10 +232,11 @@ function evaluateTicketMath(legs, plan = getDefaultBonusPlan(), stake = 1.0) {
   }
 
   const { qualifyingCount, bonusPct } = computeBonusPct(list, plan);
-  const effectiveMultiplier = baseOdds * (1 + bonusPct);
+  // SportyBet Ghana applies multi-bonus to net winnings (baseOdds - 1), NOT stake
+  const effectiveMultiplier = baseOdds + Math.max(0, baseOdds - 1) * bonusPct;
   const potentialPayout = numericStake * effectiveMultiplier;
   const geometricMeanRtp = Math.pow(rtpProduct, 1 / folds);
-  const trueExpectedRtp = rtpProduct * (1 + bonusPct);
+  const trueExpectedRtp = combinedWinProb * effectiveMultiplier;
   const expectedValueGhs = numericStake * (trueExpectedRtp - 1);
 
   return {
