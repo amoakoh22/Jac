@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
 const { CONFIG, evaluatePortfolioPlan } = require('../syndicate/autonomous_orchestrator');
 
-function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 2, vaultCode = 'C2P3EB', vaultPnl = 0, x100Count = 2 } = {}) {
+function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 2, vaultCode = 'C2P3EB', vaultPnl = 0, x100Count = 2, includeV2 = true } = {}) {
   const db = new DatabaseSync(':memory:');
   db.exec(`
     CREATE TABLE syndicate_wallets (id INTEGER PRIMARY KEY, liquid_balance REAL);
@@ -25,6 +25,15 @@ function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 
   db.prepare(
     'INSERT INTO syndicate_codehub_bullets VALUES (?, ?, 2.90, 1.99, 5.78, ?, ?, ?)'
   ).run('VAULT_B1', vaultCode, vaultStatus, vaultPnl, vaultStatus === 'IN_PROGRESS' ? null : '2026-11-26T22:00:00Z');
+
+  if (includeV2) {
+    db.prepare(
+      "INSERT INTO syndicate_vault_ladders VALUES ('VAULT_LADDER_V2', 2.0, 2.0, 0.0, 1, 100.0, 'V2ACT1', 'ACTIVE', '2026-12-04T09:00:00Z')"
+    ).run();
+    db.prepare(
+      "INSERT INTO syndicate_codehub_bullets VALUES ('VAULT_B2', 'V2ACT1', 2.00, 1.95, 3.90, 'IN_PROGRESS', 0.0, NULL)"
+    ).run();
+  }
 
   for (let i = 1; i <= x100Count; i++) {
     db.prepare(

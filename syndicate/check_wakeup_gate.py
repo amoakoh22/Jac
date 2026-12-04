@@ -112,16 +112,20 @@ def needs_portfolio_replenish(now_utc: dt.datetime):
             return False, ""
 
         reasons = []
-        ladder = cur.execute(
-            "SELECT current_step, active_booking_code FROM syndicate_vault_ladders WHERE ladder_id = 'VAULT_LADDER_V1'"
-        ).fetchone()
-        if ladder and ladder[1]:
-            b = cur.execute(
-                "SELECT status FROM syndicate_codehub_bullets WHERE booking_code = ? ORDER BY rowid DESC LIMIT 1",
-                (ladder[1],),
+        for lid in ("VAULT_LADDER_V1", "VAULT_LADDER_V2"):
+            ladder = cur.execute(
+                "SELECT current_step, active_booking_code FROM syndicate_vault_ladders WHERE ladder_id = ?",
+                (lid,),
             ).fetchone()
-            if b and b[0] == "WON":
-                reasons.append(("MODE_C_VAULT", f"Vault Step {ladder[0]} ({ladder[1]}) WON -> advance to Step {int(ladder[0]) + 1}"))
+            if not ladder:
+                reasons.append(("MODE_C_VAULT", f"{lid} not initialized -> launch Step 1"))
+            elif ladder[1]:
+                b = cur.execute(
+                    "SELECT status FROM syndicate_codehub_bullets WHERE booking_code = ? ORDER BY rowid DESC LIMIT 1",
+                    (ladder[1],),
+                ).fetchone()
+                if b and b[0] == "WON":
+                    reasons.append(("MODE_C_VAULT", f"{lid} Step {ladder[0]} ({ladder[1]}) WON -> advance to Step {int(ladder[0]) + 1}"))
 
         x100_cnt = cur.execute(
             "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS' AND total_odds >= 25.0"

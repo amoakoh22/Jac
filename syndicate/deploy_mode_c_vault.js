@@ -30,6 +30,7 @@ function getArg(name, fallback) {
 const LIVE = process.argv.includes('--live');
 const STEP = parseInt(getArg('step', '2'), 10);
 const STAKE = parseFloat(getArg('stake', '2.90'));
+const LADDER_ID = getArg('ladder', 'VAULT_LADDER_V1');
 const LEGS_COUNT = parseInt(getArg('legs', '3'), 10);
 
 function loadActiveEventIds() {
@@ -267,7 +268,8 @@ function selectModeCVaultLegs(activeIds) {
     const finalEffMult = +(finalPotWin / finalStake).toFixed(2);
     const wp = wavePlanner.buildWavePlan(verified, finalStake, { minWave1GapMinutes: 120, pairTotalStake: 0 });
     const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const bulletId = `CH_ANOINTED_V${19 + STEP}_VAULT_STEP${STEP}_${dateTag}`;
+    const ladderSuffix = LADDER_ID === 'VAULT_LADDER_V1' ? '' : `_${LADDER_ID}`;
+    const bulletId = `CH_ANOINTED_V${19 + STEP}_VAULT_STEP${STEP}_${dateTag}${ladderSuffix}`;
 
     const out = {
       executedAt: new Date().toISOString(),
@@ -276,9 +278,9 @@ function selectModeCVaultLegs(activeIds) {
       tickets: [{
         bulletId,
         sourceTag: `MODE_C_INTEGER_PUSH_VAULT_STEP${STEP}`,
-        title: `Anointed Mode C Integer Push Vault — Step ${STEP} (House-Money Ratchet)`,
+        title: `Anointed Mode C Integer Push Vault (${LADDER_ID}) — Step ${STEP}`,
         role: 'VAULT_STEP',
-        waveGroupId: 'VAULT_LADDER_V1',
+        waveGroupId: LADDER_ID,
         pairTotalStake: 0,
         success: Boolean(receipt.success && receipt.booking_code),
         booking_code: receipt.booking_code,

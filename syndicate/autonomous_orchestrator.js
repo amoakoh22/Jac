@@ -101,58 +101,91 @@ function evaluatePortfolioPlan(db, now = new Date()) {
     return { balance, dailySpent, dailyRemaining, actions, holds };
   }
 
-  // --- Engine 1: Mode C Vault Ratchet ---
-  const ladder = db.prepare("SELECT * FROM syndicate_vault_ladders WHERE ladder_id = 'VAULT_LADDER_V1'").get();
-  if (ladder) {
+  // --- Engine 1: Mode C Vault Ratchet (2 Disjoint Concurrent Ladders: V1 & V2) ---
+  let remForVaults = dailyRemaining;
+  for (const ladderId of ['VAULT_LADDER_V1', 'VAULT_LADDER_V2']) {
+    const ladder = db.prepare('SELECT * FROM syndicate_vault_ladders WHERE ladder_id = ?').get(ladderId);
+    if (!ladder) {
+      const deployKey = `${ladderId}_INIT_STEP_1`;
+      const existing = db.prepare('SELECT status, created_at FROM syndicate_auto_deployments WHERE deploy_key = ?').get(deployKey);
+      const isLocked = existing && (existing.status === 'PLACED' || existing.status === 'PENDING');
+      const hoursSinceSkip = existing && existing.created_at
+        ? (now.getTime() - Date.parse(existing.created_at)) / 3600000
+        : CONFIG.SKIP_RETRY_COOLDOWN_HOURS;
+
+      if (isLocked) {
+        holds.push(`VAULT_LOCKED: ${deployKey} already ${existing.status}`);
+      } else if (existing && hoursSinceSkip < CONFIG.SKIP_RETRY_COOLDOWN_HOURS) {
+        holds.push(`VAULT_COOLDOWN: ${deployKey} (${existing.status}) ${hoursSinceSkip.toFixed(1)}h ago`);
+      } else if (CONFIG.VAULT_SEED_STAKE_GHS > remForVaults) {
+        holds.push(`VAULT_CAP: ${ladderId} Step 1 needs GHS ${CONFIG.VAULT_SEED_STAKE_GHS.toFixed(2)} > remaining GHS ${remForVaults.toFixed(2)}`);
+      } else {
+        actions.push({
+          strategy: 'MODE_C_VAULT',
+          ladderId,
+          deployKey,
+          step: 1,
+          stake: CONFIG.VAULT_SEED_STAKE_GHS,
+          reason: `Launching disjoint 2nd Mode C Integer Push Vault (${ladderId}) Step 1 seed`,
+        });
+        remForVaults = round2(Math.max(0, remForVaults - CONFIG.VAULT_SEED_STAKE_GHS));
+      }
+      continue;
+    }
+
     const activeCode = ladder.active_booking_code || '';
     const bullet = activeCode
       ? db.prepare('SELECT bullet_id, status, stake, realized_pnl, potential_payout, settled_at FROM syndicate_codehub_bullets WHERE booking_code = ? ORDER BY rowid DESC LIMIT 1').get(activeCode)
       : null;
 
     if (!bullet || bullet.status === 'IN_PROGRESS' || bullet.status === 'PENDING') {
-      holds.push(`VAULT_ACTIVE: Step ${ladder.current_step} (${activeCode || 'none'}) is still IN_PROGRESS`);
+      holds.push(`VAULT_ACTIVE: ${ladderId} Step ${ladder.current_step} (${activeCode || 'none'}) is still IN_PROGRESS`);
     } else if (bullet.status === 'WON') {
       const nextStep = Number(ladder.current_step || 1) + 1;
       const profit = Number(bullet.realized_pnl || 0) > 0
         ? Number(bullet.realized_pnl)
         : Math.max(CONFIG.VAULT_SEED_STAKE_GHS, Number(bullet.potential_payout || 0) - Number(bullet.stake || 0));
       const nextStake = round2(Math.min(CONFIG.VAULT_MAX_STAKE_GHS, Math.max(CONFIG.VAULT_SEED_STAKE_GHS, profit)));
-      const deployKey = `VAULT_STEP_${nextStep}_AFTER_${activeCode}`;
+      const deployKey = `${ladderId === 'VAULT_LADDER_V1' ? 'VAULT' : ladderId}_STEP_${nextStep}_AFTER_${activeCode}`;
       const existing = db.prepare('SELECT status FROM syndicate_auto_deployments WHERE deploy_key = ?').get(deployKey);
 
-      if (existing) {
+      if (existing && (existing.status === 'PLACED' || existing.status === 'PENDING')) {
         holds.push(`VAULT_LOCKED: ${deployKey} already recorded (${existing.status})`);
-      } else if (nextStake > dailyRemaining) {
-        holds.push(`VAULT_CAP: Step ${nextStep} needs GHS ${nextStake.toFixed(2)} > daily remaining GHS ${dailyRemaining.toFixed(2)}`);
+      } else if (nextStake > remForVaults) {
+        holds.push(`VAULT_CAP: ${ladderId} Step ${nextStep} needs GHS ${nextStake.toFixed(2)} > remaining GHS ${remForVaults.toFixed(2)}`);
       } else {
         actions.push({
           strategy: 'MODE_C_VAULT',
+          ladderId,
           deployKey,
           step: nextStep,
           stake: nextStake,
-          reason: `Step ${ladder.current_step} (${activeCode}) WON; ratcheting house money to Step ${nextStep}`,
+          reason: `${ladderId} Step ${ladder.current_step} (${activeCode}) WON; ratcheting house money to Step ${nextStep}`,
         });
+        remForVaults = round2(Math.max(0, remForVaults - nextStake));
       }
     } else if (bullet.status === 'LOST' || bullet.status === 'CASHED_OUT') {
       const settledMs = bullet.settled_at ? Date.parse(bullet.settled_at) : 0;
       const hoursSince = settledMs ? (now.getTime() - settledMs) / 3600000 : CONFIG.VAULT_LOSS_COOLDOWN_HOURS;
-      const deployKey = `VAULT_RESET_STEP1_AFTER_${activeCode}`;
+      const deployKey = `${ladderId === 'VAULT_LADDER_V1' ? 'VAULT' : ladderId}_RESET_STEP1_AFTER_${activeCode}`;
       const existing = db.prepare('SELECT status FROM syndicate_auto_deployments WHERE deploy_key = ?').get(deployKey);
 
-      if (existing) {
+      if (existing && (existing.status === 'PLACED' || existing.status === 'PENDING')) {
         holds.push(`VAULT_RESET_LOCKED: ${deployKey} already recorded (${existing.status})`);
       } else if (hoursSince < CONFIG.VAULT_LOSS_COOLDOWN_HOURS) {
-        holds.push(`VAULT_COOLDOWN: ${activeCode} ${bullet.status} ${hoursSince.toFixed(1)}h ago (< ${CONFIG.VAULT_LOSS_COOLDOWN_HOURS}h)`);
-      } else if (CONFIG.VAULT_SEED_STAKE_GHS > dailyRemaining) {
-        holds.push(`VAULT_RESET_CAP: daily remaining GHS ${dailyRemaining.toFixed(2)} < GHS ${CONFIG.VAULT_SEED_STAKE_GHS.toFixed(2)}`);
+        holds.push(`VAULT_COOLDOWN: ${ladderId} (${activeCode}) ${bullet.status} ${hoursSince.toFixed(1)}h ago (< ${CONFIG.VAULT_LOSS_COOLDOWN_HOURS}h)`);
+      } else if (CONFIG.VAULT_SEED_STAKE_GHS > remForVaults) {
+        holds.push(`VAULT_RESET_CAP: remaining GHS ${remForVaults.toFixed(2)} < GHS ${CONFIG.VAULT_SEED_STAKE_GHS.toFixed(2)}`);
       } else {
         actions.push({
           strategy: 'MODE_C_VAULT',
+          ladderId,
           deployKey,
           step: 1,
           stake: CONFIG.VAULT_SEED_STAKE_GHS,
-          reason: `Previous Vault (${activeCode}) ${bullet.status}; resetting cleanly to Step 1 seed`,
+          reason: `${ladderId} (${activeCode}) ${bullet.status}; resetting cleanly to Step 1 seed`,
         });
+        remForVaults = round2(Math.max(0, remForVaults - CONFIG.VAULT_SEED_STAKE_GHS));
       }
     }
   }
@@ -384,6 +417,7 @@ async function main() {
             'syndicate/deploy_mode_c_vault.js',
             `--step=${action.step}`,
             `--stake=${action.stake.toFixed(2)}`,
+            `--ladder=${action.ladderId || 'VAULT_LADDER_V1'}`,
             '--live',
           ]);
           if (dep.status !== 0) {
