@@ -127,6 +127,14 @@ def needs_portfolio_replenish(now_utc: dt.datetime):
                 if b and b[0] == "WON":
                     reasons.append(("MODE_C_VAULT", f"{lid} Step {ladder[0]} ({ladder[1]}) WON -> advance to Step {int(ladder[0]) + 1}"))
 
+        for strat in ("MODE_C_BOOST", "MODE_C_SURGE"):
+            cnt = cur.execute(
+                "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS' AND wave_group_id = ?",
+                (strat,),
+            ).fetchone()[0]
+            if cnt < 1:
+                reasons.append((strat, f"{strat} slot open (0/1)"))
+
         x100_cnt = cur.execute(
             "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS' AND total_odds >= 25.0"
         ).fetchone()[0]

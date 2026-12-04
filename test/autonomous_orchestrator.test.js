@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
 const { CONFIG, evaluatePortfolioPlan } = require('../syndicate/autonomous_orchestrator');
 
-function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 2, vaultCode = 'C2P3EB', vaultPnl = 0, x100Count = 2, includeV2 = true } = {}) {
+function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 2, vaultCode = 'C2P3EB', vaultPnl = 0, x100Count = 2, includeV2 = true, includeVariants = true } = {}) {
   const db = new DatabaseSync(':memory:');
   db.exec(`
     CREATE TABLE syndicate_wallets (id INTEGER PRIMARY KEY, liquid_balance REAL);
@@ -15,7 +15,7 @@ function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 
     );
     CREATE TABLE syndicate_codehub_bullets (
       bullet_id TEXT PRIMARY KEY, booking_code TEXT, stake REAL, total_odds REAL,
-      potential_payout REAL, status TEXT, realized_pnl REAL, settled_at TEXT
+      potential_payout REAL, status TEXT, realized_pnl REAL, settled_at TEXT, wave_group_id TEXT DEFAULT ''
     );
   `);
   db.prepare('INSERT INTO syndicate_wallets VALUES (1, ?)').run(balance);
@@ -23,7 +23,7 @@ function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 
     "INSERT INTO syndicate_vault_ladders VALUES ('VAULT_LADDER_V1', 3.0, 2.9, 3.0, ?, 100.0, ?, 'ACTIVE', '2026-11-25T17:38:00Z')"
   ).run(vaultStep, vaultCode);
   db.prepare(
-    'INSERT INTO syndicate_codehub_bullets VALUES (?, ?, 2.90, 1.99, 5.78, ?, ?, ?)'
+    "INSERT INTO syndicate_codehub_bullets VALUES (?, ?, 2.90, 1.99, 5.78, ?, ?, ?, 'VAULT_LADDER_V1')"
   ).run('VAULT_B1', vaultCode, vaultStatus, vaultPnl, vaultStatus === 'IN_PROGRESS' ? null : '2026-11-26T22:00:00Z');
 
   if (includeV2) {
@@ -31,13 +31,22 @@ function makeMemDb({ balance = 162.67, vaultStatus = 'IN_PROGRESS', vaultStep = 
       "INSERT INTO syndicate_vault_ladders VALUES ('VAULT_LADDER_V2', 2.0, 2.0, 0.0, 1, 100.0, 'V2ACT1', 'ACTIVE', '2026-12-04T09:00:00Z')"
     ).run();
     db.prepare(
-      "INSERT INTO syndicate_codehub_bullets VALUES ('VAULT_B2', 'V2ACT1', 2.00, 1.95, 3.90, 'IN_PROGRESS', 0.0, NULL)"
+      "INSERT INTO syndicate_codehub_bullets VALUES ('VAULT_B2', 'V2ACT1', 2.00, 1.95, 3.90, 'IN_PROGRESS', 0.0, NULL, 'VAULT_LADDER_V2')"
+    ).run();
+  }
+
+  if (includeVariants) {
+    db.prepare(
+      "INSERT INTO syndicate_codehub_bullets VALUES ('BOOST_B1', 'BST001', 2.00, 4.10, 8.20, 'IN_PROGRESS', 0.0, NULL, 'MODE_C_BOOST')"
+    ).run();
+    db.prepare(
+      "INSERT INTO syndicate_codehub_bullets VALUES ('SURGE_B1', 'SRG001', 2.00, 8.50, 17.00, 'IN_PROGRESS', 0.0, NULL, 'MODE_C_SURGE')"
     ).run();
   }
 
   for (let i = 1; i <= x100Count; i++) {
     db.prepare(
-      'INSERT INTO syndicate_codehub_bullets VALUES (?, ?, 3.0, 120.0, 360.0, ?, 0.0, NULL)'
+      "INSERT INTO syndicate_codehub_bullets VALUES (?, ?, 3.0, 120.0, 360.0, ?, 0.0, NULL, '')"
     ).run(`X100_${i}`, `CODE${i}`, 'IN_PROGRESS');
   }
   return db;
@@ -100,5 +109,13 @@ test('SKIPPED_NO_CANDIDATE cools down for 3h then retries automatically', () => 
   const afterCooldown = evaluatePortfolioPlan(db, new Date('2026-11-27T06:30:00Z'));
   assert.equal(afterCooldown.actions.length, 1);
   assert.equal(afterCooldown.actions[0].strategy, 'MODE_A_X100');
+  db.close();
+});
+
+test('queues MODE_C_BOOST and MODE_C_SURGE when open within daily cap', () => {
+  const db = makeMemDb({ balance: 169.96, vaultStatus: 'IN_PROGRESS', x100Count: 2, includeV2: true, includeVariants: false });
+  const plan = evaluatePortfolioPlan(db, new Date('2026-12-04T13:00:00Z'));
+  assert.equal(plan.actions.length, 2);
+  assert.deepEqual(plan.actions.map(a => a.strategy), ['MODE_C_BOOST', 'MODE_C_SURGE']);
   db.close();
 });

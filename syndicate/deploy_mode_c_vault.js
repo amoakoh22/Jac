@@ -77,12 +77,16 @@ function selectModeCVaultLegs(activeIds) {
   const ranked = Array.from(bestByEvent.values()).sort(
     (a, b) => (b.singleRtp - a.singleRtp) || (b.nonLossProb - a.nonLossProb)
   );
-  // Prefer odds >= 1.22 first (like ELVXWA: 1.23, 1.27, 1.23) so 3F hits >= 1.80x
+  // Prefer elite >=98.8% RTP + >=1.22 odds first to squeeze Football vig near 0%
+  const eliteRtp = ranked.filter(l => l.odds >= 1.22 && Number(l.singleRtp || 0) >= 0.988);
   const sweet = ranked.filter(l => l.odds >= 1.22);
-  const chosen = (sweet.length >= LEGS_COUNT ? sweet.slice(0, LEGS_COUNT) : ranked.slice(0, LEGS_COUNT))
-    .sort((a, b) => a.startTime - b.startTime);
+  const chosen = (
+    eliteRtp.length >= LEGS_COUNT
+      ? eliteRtp.slice(0, LEGS_COUNT)
+      : (sweet.length >= LEGS_COUNT ? sweet.slice(0, LEGS_COUNT) : ranked.slice(0, LEGS_COUNT))
+  ).sort((a, b) => a.startTime - b.startTime);
 
-  return { chosen, totalQualified: ranked.length, sweetCount: sweet.length };
+  return { chosen, totalQualified: ranked.length, sweetCount: sweet.length, eliteRtpCount: eliteRtp.length };
 }
 
 (async () => {

@@ -190,6 +190,47 @@ function evaluatePortfolioPlan(db, now = new Date()) {
     }
   }
 
+  // --- Engine 1B: Mode C-Boost (5F-7F) & Mode C-Surge (8F-10F) 1.00x Full-Bonus +EV ---
+  for (const variantCfg of [
+    { strategy: 'MODE_C_BOOST', variant: 'boost', stake: CONFIG.VAULT_SEED_STAKE_GHS, label: 'Mode C-Boost (5F-7F Full-Bonus +EV)' },
+    { strategy: 'MODE_C_SURGE', variant: 'surge', stake: CONFIG.VAULT_SEED_STAKE_GHS, label: 'Mode C-Surge (8F-10F Full-Bonus +EV)' },
+  ]) {
+    const activeVar = db.prepare(
+      `SELECT booking_code FROM syndicate_codehub_bullets
+       WHERE status = 'IN_PROGRESS' AND wave_group_id = ?`
+    ).all(variantCfg.strategy);
+
+    if (activeVar.length >= 1) {
+      holds.push(`${variantCfg.strategy}_ACTIVE: ${activeVar.map(r => r.booking_code).join(', ')} IN_PROGRESS`);
+      continue;
+    }
+
+    const deployKey = `${variantCfg.strategy}_${today}`;
+    const existing = db.prepare('SELECT status, created_at FROM syndicate_auto_deployments WHERE deploy_key = ?').get(deployKey);
+    const isLocked = existing && (existing.status === 'PLACED' || existing.status === 'PENDING');
+    const hoursSinceSkip = existing && existing.created_at
+      ? (now.getTime() - Date.parse(existing.created_at)) / 3600000
+      : CONFIG.SKIP_RETRY_COOLDOWN_HOURS;
+
+    if (isLocked) {
+      holds.push(`${variantCfg.strategy}_LOCKED: ${deployKey} already ${existing.status}`);
+    } else if (existing && hoursSinceSkip < CONFIG.SKIP_RETRY_COOLDOWN_HOURS) {
+      holds.push(`${variantCfg.strategy}_COOLDOWN: ${deployKey} (${existing.status}) ${hoursSinceSkip.toFixed(1)}h ago`);
+    } else if (variantCfg.stake > remForVaults) {
+      holds.push(`${variantCfg.strategy}_CAP: needs GHS ${variantCfg.stake.toFixed(2)} > remaining GHS ${remForVaults.toFixed(2)}`);
+    } else {
+      actions.push({
+        strategy: variantCfg.strategy,
+        variant: variantCfg.variant,
+        deployKey,
+        step: 1,
+        stake: variantCfg.stake,
+        reason: `Scanning ${variantCfg.label} (1.00x full-bonus sports, strictly +EV)`,
+      });
+      remForVaults = round2(Math.max(0, remForVaults - variantCfg.stake));
+    }
+  }
+
   // --- Engine 2: Mode A x100+ +EV Jackpot Replenisher ---
   const activeX100 = db.prepare(
     `SELECT booking_code, total_odds FROM syndicate_codehub_bullets
@@ -437,6 +478,16 @@ async function main() {
           } else {
             recordDeployRow(db, action, 'SKIPPED_NO_CANDIDATE', '', 'No qualifying Mode C 3F integer-push candidate found');
             console.log('  [SKIP] No qualifying Mode C Vault candidate met strict RTP/push filters.');
+          }
+        } else if (action.strategy === 'MODE_C_BOOST' || action.strategy === 'MODE_C_SURGE') {
+          const { runVariant } = require('./deploy_mode_c_variants');
+          const out = await runVariant({ variant: action.variant, stake: action.stake, live: true });
+          if (out.placed) {
+            recordDeployRow(db, action, 'PLACED', out.bookingCode, out.reason);
+            console.log(`  [PLACED] ${action.strategy}: ${out.bookingCode}`);
+          } else {
+            recordDeployRow(db, action, 'SKIPPED_NO_CANDIDATE', '', out.reason);
+            console.log(`  [SKIP] ${action.strategy}: ${out.reason}`);
           }
         } else if (action.strategy === 'MODE_A_X100') {
           const out = await deployModeAX100(action, true);
