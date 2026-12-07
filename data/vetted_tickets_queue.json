@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "doctrine": "POST_MORTEM_REFLECTION_DEC7 (Profit is the ONLY KPI; zero blind formula bets; LLM-vetted tactical edge only)",
+  "risk_controls": {
+    "all_in_breakeven_ghs": 262.83,
+    "hard_floor_ghs": 140.0,
+    "drawdown_brake_pct": 0.15,
+    "high_water_mark_ghs": 174.23,
+    "max_single_ticket_pct": 0.12,
+    "max_daily_vetted_stake_ghs": 35.0
+  },
+  "tickets": []
+}

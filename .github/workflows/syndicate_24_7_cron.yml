@@ -82,7 +82,7 @@ jobs:
           python3 syndicate/reconcile_live_audit.py
           python3 syndicate/closed_loop_learner.py
           python3 syndicate/capital_ledger.py
-          AUTO_DEPLOY=1 node syndicate/autonomous_orchestrator.js --live
+          AUTO_DEPLOY=1 node syndicate/execute_vetted_queue.js --live
 
       - name: Update Liveness Status & Render KPI Terminal
         if: always() && steps.gate.outputs.should_run == 'true'
@@ -104,7 +104,7 @@ jobs:
           sqlite3 data/syndicate_ledger.sqlite "PRAGMA integrity_check;" | grep -qx "ok"
           git config user.name "Jac Autonomous Engine"
           git config user.email "jac-syndicate@users.noreply.github.com"
-          git add data/syndicate_ledger.sqlite data/syndicate_heuristics.json status.json docs/status.json syndicate/syndicate_terminal.html index.html docs/index.html
+          git add data/syndicate_ledger.sqlite data/syndicate_heuristics.json data/vetted_tickets_queue.json status.json docs/status.json syndicate/syndicate_terminal.html index.html docs/index.html
           if ! git diff --staged --quiet; then
             git commit -m "chore(jac-24-7-cron): live telemetry, ledger & terminal sync"
             git pull --rebase -X theirs origin main

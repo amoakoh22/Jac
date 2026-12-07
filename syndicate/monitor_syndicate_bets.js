@@ -390,10 +390,11 @@ async function executeCashoutOnPage(page, item) {
       //  - MOONSHOT: Hold 100% risk-free for x100+ Jackpot unless >= 85% equity or >= GHS 150!
       const stakeVal = Number(item.stake || 0);
       const isSoloMidHarvest = role === 'SOLO' && !anyLiveLeg && stakeVal > 0 && Number(item.total_odds || 0) >= 15 && cashoutOffer >= stakeVal * 3.5;
+      const isTacticalProfitLock = role === 'TACTICAL_VETTED' && !anyLiveLeg && equity >= 0.88;
       const triggerCashout = AUTO_CASHOUT && cashoutOffer > 0 && (
         (item.kind === 'TICKET' && (equity >= 0.92 || cashoutOffer >= 100.0)) ||
         (item.kind === 'BULLET' && role === 'HARVESTER' && !anyLiveLeg && cashoutOffer >= pairTarget) ||
-        (item.kind === 'BULLET' && isSoloMidHarvest) ||
+        (item.kind === 'BULLET' && (isSoloMidHarvest || isTacticalProfitLock)) ||
         (item.kind === 'BULLET' && role !== 'HARVESTER' && (equity >= 0.85 || cashoutOffer >= 150.0))
       );
 

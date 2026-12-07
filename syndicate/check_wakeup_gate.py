@@ -99,73 +99,24 @@ def last_sync_age_minutes(now_utc: dt.datetime):
         return None
 
 
-def needs_portfolio_replenish(now_utc: dt.datetime):
-    if not os.path.exists(DB):
+def has_vetted_queue_ready(now_utc: dt.datetime):
+    qpath = os.path.join(BASE, "data", "vetted_tickets_queue.json")
+    if not os.path.exists(qpath):
         return False, ""
     try:
-        conn = sqlite3.connect(DB, timeout=10.0)
-        cur = conn.cursor()
-        bal_row = cur.execute("SELECT liquid_balance FROM syndicate_wallets WHERE id = 1").fetchone()
-        bal = float(bal_row[0]) if bal_row and bal_row[0] is not None else 0.0
-        if bal < 120.0:
-            conn.close()
-            return False, ""
-
-        reasons = []
-        for lid in ("VAULT_LADDER_V1", "VAULT_LADDER_V2"):
-            ladder = cur.execute(
-                "SELECT current_step, active_booking_code FROM syndicate_vault_ladders WHERE ladder_id = ?",
-                (lid,),
-            ).fetchone()
-            if not ladder:
-                reasons.append(("MODE_C_VAULT", f"{lid} not initialized -> launch Step 1"))
-            elif ladder[1]:
-                b = cur.execute(
-                    "SELECT status FROM syndicate_codehub_bullets WHERE booking_code = ? ORDER BY rowid DESC LIMIT 1",
-                    (ladder[1],),
-                ).fetchone()
-                if b and b[0] == "WON":
-                    reasons.append(("MODE_C_VAULT", f"{lid} Step {ladder[0]} ({ladder[1]}) WON -> advance to Step {int(ladder[0]) + 1}"))
-
-        for strat in ("MODE_C_BOOST", "MODE_C_SURGE"):
-            cnt = cur.execute(
-                "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS' AND wave_group_id = ?",
-                (strat,),
-            ).fetchone()[0]
-            if cnt < 1:
-                reasons.append((strat, f"{strat} slot open (0/1)"))
-
-        x100_cnt = cur.execute(
-            "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS' AND total_odds >= 25.0"
-        ).fetchone()[0]
-        if x100_cnt < 2:
-            reasons.append(("MODE_A_X100", f"jackpot active slots {x100_cnt}/2"))
-
-        if reasons:
-            # Respect 3h cooldown per strategy if that strategy already attempted recently
-            tbl = cur.execute(
-                "SELECT name FROM sqlite_master WHERE type='table' AND name='syndicate_auto_deployments'"
-            ).fetchone()
-            filtered_reasons = []
-            if tbl:
-                for strat, msg in reasons:
-                    recent = cur.execute(
-                        "SELECT created_at FROM syndicate_auto_deployments WHERE strategy = ? ORDER BY created_at DESC LIMIT 1",
-                        (strat,),
-                    ).fetchone()
-                    if recent and recent[0]:
-                        last_dt = dt.datetime.fromisoformat(recent[0].replace("Z", "+00:00"))
-                        if (now_utc - last_dt).total_seconds() < 10800:
-                            continue
-                    filtered_reasons.append(msg)
-            else:
-                filtered_reasons = [msg for _, msg in reasons]
-
-            conn.close()
-            if filtered_reasons:
-                return True, "; ".join(filtered_reasons)
-            return False, ""
-        conn.close()
+        q = json.load(open(qpath, encoding="utf-8"))
+        ready = []
+        for t in q.get("tickets") or []:
+            if t.get("status") != "QUEUED":
+                continue
+            exp = t.get("expires_utc")
+            if exp:
+                exp_dt = dt.datetime.fromisoformat(exp.replace("Z", "+00:00"))
+                if exp_dt <= now_utc:
+                    continue
+            ready.append(t.get("id") or "VETTED")
+        if ready:
+            return True, f"{len(ready)} LLM-vetted ticket(s) queued: {', '.join(ready)}"
     except Exception:
         pass
     return False, ""
@@ -174,6 +125,10 @@ def needs_portfolio_replenish(now_utc: dt.datetime):
 def evaluate(now_utc: dt.datetime, event_name: str = "schedule", respect_gate: bool = False):
     if event_name == "workflow_dispatch" and not respect_gate:
         return True, "MANUAL_DISPATCH", "Triggered manually via workflow_dispatch", None
+
+    vq_needed, vq_reason = has_vetted_queue_ready(now_utc)
+    if vq_needed:
+        return True, "VETTED_QUEUE_READY", vq_reason, None
 
     events = collect_active_kickoffs()
     active_hits = []
@@ -196,11 +151,7 @@ def evaluate(now_utc: dt.datetime, event_name: str = "schedule", respect_gate: b
             upcoming[0][0].strftime("%Y-%m-%dT%H:%MZ") if upcoming else None,
         )
 
-    rep_needed, rep_reason = needs_portfolio_replenish(now_utc)
     next_win = upcoming[0][0].strftime("%Y-%m-%dT%H:%MZ") if upcoming else None
-    if rep_needed:
-        return True, "REPLENISH_READY", f"Autonomous opportunity open: {rep_reason}", next_win
-
     age_min = last_sync_age_minutes(now_utc)
     next_desc = f"{upcoming[0][2]} {upcoming[0][3]} (window opens {next_win})" if upcoming else "none"
 
