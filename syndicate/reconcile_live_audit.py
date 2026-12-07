@@ -47,7 +47,7 @@ def main():
     c.execute("PRAGMA busy_timeout=15000;")
     now = datetime.datetime.utcnow().isoformat()
 
-    # 1. Open bets
+    # 1. Open bets (also auto-ingest any placed slip missing from SQLite)
     open_bets = (d.get("open") or {}).get("data", {}).get("cashAbleBets") or []
     for b in open_bets:
         code = b.get("shareCode")
@@ -55,6 +55,35 @@ def main():
             continue
         co = (b.get("cashOut") or {}).get("maxCashOutAmount")
         b_stake = float(b.get("stake") or b.get("originStake") or 0.0)
+        exists = c.execute(
+            "SELECT bullet_id FROM syndicate_codehub_bullets WHERE booking_code=? AND (ABS(stake - ?) < 0.05 OR ? = 0)",
+            (code, b_stake, b_stake),
+        ).fetchone()
+        if not exists and b_stake > 0:
+            sels = b.get("selections") or []
+            pot = float(b.get("potentialWinnings") or b.get("maxWin") or b.get("totalPotentialWin") or 0.0)
+            tot_odds = round(pot / b_stake, 2) if pot > 0 else 1.0
+            bid = f"CH_TACTICAL_SYNC_{code}"
+            c.execute(
+                """INSERT OR IGNORE INTO syndicate_codehub_bullets
+                   (bullet_id, derived_from_code, stake, total_odds, potential_payout, legs_count, status,
+                    booking_code, created_at, settled_at, realized_pnl, cashout_value, wave_group_id, ticket_role, pair_total_stake, wave_plan_json)
+                   VALUES (?, 'LIVE_OPEN_SYNC', ?, ?, ?, ?, 'IN_PROGRESS', ?, ?, '', 0.0, ?, 'TACTICAL_VETTED', 'TACTICAL_VETTED', 0.0, '')""",
+                (bid, b_stake, tot_odds, pot, len(sels), code, now, float(co or 0.0)),
+            )
+            for idx, x in enumerate(sels, 1):
+                h, a = x.get("home") or "", x.get("away") or ""
+                mn = f"{h} vs {a}".strip()
+                sel_txt = f"{x.get('marketDesc','')}: {x.get('outcomeDesc','')} @{x.get('odds','')}".strip()
+                est = x.get("estimateStartTime")
+                ko = datetime.datetime.utcfromtimestamp(est / 1000.0).strftime("%Y-%m-%d %H:%M") if est else ""
+                st = {1: "WON", 2: "LOST", 3: "VOID"}.get(x.get("status"), "IN_PROGRESS")
+                c.execute(
+                    """INSERT OR IGNORE INTO syndicate_creator_anchor_ledger
+                       (ledger_id, bullet_id, booking_code, creator_name, source_code, match_name, selection, kickoff_gmt, status, updated_at)
+                       VALUES (?, ?, ?, 'LLM-Vetted Tactical', ?, ?, ?, ?, ?, ?)""",
+                    (f"{bid}_L{idx:02d}", bid, code, x.get("tournament") or "", mn, sel_txt, ko, st, now),
+                )
         if co is not None:
             if b_stake > 0:
                 c.execute(

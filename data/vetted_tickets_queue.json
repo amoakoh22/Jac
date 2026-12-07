@@ -13,7 +13,7 @@
     {
       "id": "TACTICAL_20261208_UCL_ANCHOR",
       "title": "UCL Home Fortress Anchor (Villarreal + Bayern Munich)",
-      "status": "QUEUED",
+      "status": "PLACED",
       "stake_ghs": 15,
       "min_combined_odds": 1.35,
       "estimated_ev": 0.988,
@@ -42,7 +42,11 @@
           "selection": "1X2: Home (Bayern Munich)",
           "minOdds": 1.14
         }
-      ]
+      ],
+      "placed_at": "2026-12-07T05:35:28Z",
+      "live_odds": 1.4,
+      "potential_win": 21.06,
+      "result_note": "Confirmed live via SportyBet wallet debit (GHS 174.23 -> 159.23, 2 open API orders); booking code auto-syncs on next cycle"
     }
   ]
 }
