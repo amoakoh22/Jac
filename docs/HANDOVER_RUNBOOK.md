@@ -1,6 +1,8 @@
 # Jac 24/7 Disaster Recovery & Handover Runbook
 
 > **Principle:** The devbox VM is 100% disposable. **GitHub (`amoakoh22/Jac` `origin/main`) + GitHub Secrets + Google Apps Script** are the single source of truth. Zero critical state lives only on a VM.
+>
+> **Mandatory Operating Laws (Read First on Every Handover):** [POST_MORTEM_REFLECTION_DEC7.md](./POST_MORTEM_REFLECTION_DEC7.md) — **Profit is the ONLY KPI.** Never celebrate green cron uptime on an underwater account, never force bets without genuine edge, always enforce hard profit-locks on winning streaks, and surface drawdowns honestly and early.
 
 ## 1. Live Production Architecture (Runs With Zero VM & Zero Chat Tokens)
 1. **Scheduler (Google Apps Script — `JacSyndicate`):**
