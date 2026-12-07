@@ -13,7 +13,7 @@
     {
       "id": "TACTICAL_20261208_UCL_ANCHOR",
       "title": "UCL Home Fortress Anchor (Villarreal + Bayern Munich)",
-      "status": "ABORTED",
+      "status": "QUEUED",
       "stake_ghs": 15,
       "min_combined_odds": 1.35,
       "estimated_ev": 0.988,
@@ -42,8 +42,7 @@
           "selection": "1X2: Home (Bayern Munich)",
           "minOdds": 1.14
         }
-      ],
-      "result_note": "PLACEMENT_UNCONFIRMED: {\"success\":false,\"code\":null,\"stake\":null,\"potentialWin\":null}"
+      ]
     }
   ]
 }

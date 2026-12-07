@@ -158,29 +158,83 @@ async function placeVettedTicketLive(ticket) {
       throw new Error(`COMBINED_ODDS_LOW: live=${liveCombinedOdds.toFixed(3)} < min=${minCombined}`);
     }
 
-    // 2. Inject into SportyBet mobile betslip cleanly
-    await S.clearBetslip(page);
-    const wapItems = verifiedLegs.map(v => v.wap_item);
-    await page.evaluate((items) => {
-      localStorage.setItem('wapBetslips', JSON.stringify(items));
-      localStorage.setItem('wap_last_betslip_mode', items.length > 1 ? '1' : '0');
-    }, wapItems);
-
-    await page.goto('https://www.sportybet.com/gh/m/', { waitUntil: 'domcontentloaded', timeout: 35000 });
+    // 2. Proven SportyBet mobile betslip injection & confirmation flow
+    await page.goto('https://www.sportybet.com/gh/m/sport/football/', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForTimeout(2500);
 
-    // Open betslip drawer
+    await page.evaluate((items) => {
+      localStorage.setItem('wapBetslips', JSON.stringify(items));
+    }, verifiedLegs.map(v => v.wap_item));
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(3500);
+
     await page.evaluate(() => {
-      const el = document.querySelector('[data-op="betslip-icon"], .m-betslip-icon, [class*="betslip-entry"], [class*="betslip-count"]');
-      if (el) el.click();
+      const icon = document.querySelector('.betslip-theme-icon') || document.querySelector('.m-betslip-Balls');
+      if (icon) icon.click();
     });
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(2200);
 
     await assertBetslipCheckboxesUnchecked(page);
+    const slipCount = await S.getSlipCount(page);
+    if (slipCount > 0 && slipCount !== verifiedLegs.length) {
+      throw new Error(`SLIP_COUNT_MISMATCH: got ${slipCount}, expected ${verifiedLegs.length}`);
+    }
+
+    const stakeNum = Number(ticket.stake_ghs);
+    await page.evaluate(() => {
+      const el = document.querySelector('[data-op="betslip-stake-amount"]')
+        || document.querySelector('.m-stake-input, .stake-input, [data-op*="stake-amount"]');
+      if (el) { el.scrollIntoView({ block: 'center' }); el.click(); }
+    });
+    await page.waitForTimeout(700);
+    await S.typeStakeOnKeyboard(page, stakeNum.toFixed(2));
+    await page.waitForTimeout(1400);
+
     const quote = await scrapeBetslipQuote(page);
-    const stakeStr = Number.isInteger(ticket.stake_ghs) ? String(ticket.stake_ghs) : Number(ticket.stake_ghs).toFixed(2);
-    const receipt = await S.placeMulti(page, stakeStr, `vetted_${ticket.id}_receipt.png`);
-    await page.waitForTimeout(2000);
+    let confirmVisible = false;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      await page.evaluate(() => {
+        const btn = document.querySelector('[data-op="betslip-placebet"]');
+        if (btn) btn.click();
+      });
+      await page.waitForTimeout(2000);
+      confirmVisible = await page.evaluate(() =>
+        Array.from(document.querySelectorAll('button, div, span, a')).some(
+          e => e.offsetParent !== null && (e.innerText || '').trim().toLowerCase() === 'confirm'
+        )
+      );
+      if (confirmVisible) break;
+    }
+    if (!confirmVisible) throw new Error('CONFIRM_MODAL_NOT_VISIBLE');
+
+    await assertBetslipCheckboxesUnchecked(page);
+    await page.evaluate(() => {
+      const btns = Array.from(document.querySelectorAll('button, div, span, a')).filter(
+        e => e.offsetParent !== null && (e.innerText || '').trim().toLowerCase() === 'confirm'
+      );
+      if (btns.length) btns[btns.length - 1].click();
+    });
+
+    await page.waitForTimeout(6000);
+    const shotPath = path.join(S.SCREENSHOT_DIR, `vetted_${ticket.id}_receipt.png`);
+    await page.screenshot({ path: shotPath, fullPage: true });
+
+    const receipt = await page.evaluate(() => {
+      const full = document.body ? document.body.innerText : '';
+      const idx = full.indexOf('Bet Successful');
+      const text = idx >= 0 ? full.slice(idx) : full;
+      const codeMatch = text.match(/Booking\s+Code[\s\S]{0,40}?\b([A-Z0-9]{6})\b/i)
+        || text.match(/\b([A-Z0-9]{6})\b/)
+        || full.match(/([A-Z0-9]{6})\s*Custom Code/i);
+      const potMatch = text.match(/Potential\s*Win[\s\S]{0,30}?([0-9,]+\.[0-9]{2})/i);
+      return {
+        success: /Bet Successful|Submission Successful/i.test(full),
+        booking_code: codeMatch ? codeMatch[1] : null,
+        potential_win: potMatch ? parseFloat(potMatch[1].replace(/,/g, '')) : null,
+      };
+    });
+
+    await page.waitForTimeout(1500);
     const postSess = await S.readSession(page);
     await S.persistState(context);
 
@@ -188,7 +242,7 @@ async function placeVettedTicketLive(ticket) {
       throw new Error(`PLACEMENT_UNCONFIRMED: ${JSON.stringify(receipt || {}).slice(0, 200)}`);
     }
 
-    const finalStake = Number(ticket.stake_ghs);
+    const finalStake = stakeNum;
     const finalPotWin = receipt.potential_win || quote.potentialWin || round2(finalStake * liveCombinedOdds);
     const dateTag = new Date().toISOString().slice(0, 10).replace(/-/g, '');
 
