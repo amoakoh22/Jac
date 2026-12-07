@@ -3,18 +3,18 @@
   "doctrine": "POST_MORTEM_REFLECTION_DEC7 (Profit is the ONLY KPI; zero blind formula bets; LLM-vetted tactical edge only)",
   "risk_controls": {
     "all_in_breakeven_ghs": 262.83,
-    "hard_floor_ghs": 140.0,
+    "hard_floor_ghs": 140,
     "drawdown_brake_pct": 0.15,
     "high_water_mark_ghs": 174.23,
     "max_single_ticket_pct": 0.12,
-    "max_daily_vetted_stake_ghs": 35.0
+    "max_daily_vetted_stake_ghs": 35
   },
   "tickets": [
     {
       "id": "TACTICAL_20261208_UCL_ANCHOR",
       "title": "UCL Home Fortress Anchor (Villarreal + Bayern Munich)",
-      "status": "QUEUED",
-      "stake_ghs": 15.0,
+      "status": "ABORTED",
+      "stake_ghs": 15,
       "min_combined_odds": 1.35,
       "estimated_ev": 0.988,
       "expires_utc": "2026-12-08T17:30:00Z",
@@ -42,7 +42,8 @@
           "selection": "1X2: Home (Bayern Munich)",
           "minOdds": 1.14
         }
-      ]
+      ],
+      "result_note": "PLACEMENT_UNCONFIRMED: {\"success\":false,\"code\":null,\"stake\":null,\"potentialWin\":null}"
     }
   ]
 }
