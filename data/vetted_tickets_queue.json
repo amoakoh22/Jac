@@ -9,5 +9,40 @@
     "max_single_ticket_pct": 0.12,
     "max_daily_vetted_stake_ghs": 35.0
   },
-  "tickets": []
+  "tickets": [
+    {
+      "id": "TACTICAL_20261208_UCL_ANCHOR",
+      "title": "UCL Home Fortress Anchor (Villarreal + Bayern Munich)",
+      "status": "QUEUED",
+      "stake_ghs": 15.0,
+      "min_combined_odds": 1.35,
+      "estimated_ev": 0.988,
+      "expires_utc": "2026-12-08T17:30:00Z",
+      "tactical_rationale": "Staggered home-only UCL mismatches (17:45Z -> 20:00Z, zero away-favorite risk, 0% overlap with EX8QBD): Villarreal (98.7% RTP, 82.3% prob) hosts Azerbaijani underdogs Sabah Masazir; Bayern Munich (99.0% RTP, 84.6% prob) hosts Slavia Prague at Allianz Arena. Combined ~69.6% win probability.",
+      "legs": [
+        {
+          "eventId": "sr:match:74166052",
+          "matchName": "Villarreal vs Sabah Masazir",
+          "league": "UEFA Champions League",
+          "kickoff_gmt": "2026-12-08 17:45",
+          "marketId": "1",
+          "outcomeId": "1",
+          "specifier": null,
+          "selection": "1X2: Home (Villarreal)",
+          "minOdds": 1.16
+        },
+        {
+          "eventId": "sr:match:74166062",
+          "matchName": "Bayern Munich vs Slavia Prague",
+          "league": "UEFA Champions League",
+          "kickoff_gmt": "2026-12-08 20:00",
+          "marketId": "1",
+          "outcomeId": "1",
+          "specifier": null,
+          "selection": "1X2: Home (Bayern Munich)",
+          "minOdds": 1.14
+        }
+      ]
+    }
+  ]
 }
