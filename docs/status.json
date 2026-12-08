@@ -1,10 +1,10 @@
 {
-  "last_synced_utc": "2026-12-08T15:04:47Z",
+  "last_synced_utc": "2026-12-08T18:05:41Z",
   "source": "github_actions",
-  "consecutive_cloud_failures": 1,
-  "last_cloud_run_utc": "2026-12-08T15:04:47Z",
-  "last_cloud_status": "failed",
-  "last_cloud_error": "Engine step outcome=skipped (check GitHub Actions logs for IP/session block)",
+  "consecutive_cloud_failures": 0,
+  "last_cloud_run_utc": "2026-12-08T18:05:41Z",
+  "last_cloud_status": "ok",
+  "last_cloud_error": "",
   "alert_active": false,
   "alert_message": ""
 }
