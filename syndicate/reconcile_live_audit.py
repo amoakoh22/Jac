@@ -75,7 +75,7 @@ def main():
                 h, a = x.get("home") or "", x.get("away") or ""
                 mn = f"{h} vs {a}".strip()
                 sel_txt = f"{x.get('marketDesc','')}: {x.get('outcomeDesc','')} @{x.get('odds','')}".strip()
-                est = x.get("estimateStartTime")
+                est = x.get("estimateStartTime") or x.get("startTime") or x.get("matchStartTime")
                 ko = datetime.datetime.utcfromtimestamp(est / 1000.0).strftime("%Y-%m-%d %H:%M") if est else ""
                 st = {1: "WON", 2: "LOST", 3: "VOID"}.get(x.get("status"), "IN_PROGRESS")
                 c.execute(
