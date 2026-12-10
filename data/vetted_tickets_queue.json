@@ -47,6 +47,51 @@
       "live_odds": 1.4,
       "potential_win": 21.06,
       "result_note": "Confirmed live via SportyBet wallet debit (GHS 174.23 -> 159.23, 2 open API orders); booking code auto-syncs on next cycle"
+    },
+    {
+      "id": "TACTICAL_20261210_UEL_PUSH_SHIELD",
+      "title": "UEL/UECL 3F Integer Push-Shield Anchor (Freiburg, Copenhagen, Lyon Under 4.0)",
+      "status": "QUEUED",
+      "stake_ghs": 10.0,
+      "min_combined_odds": 1.65,
+      "estimated_ev": 0.99,
+      "expires_utc": "2026-12-10T17:30:00Z",
+      "tactical_rationale": "Zero straight 1X2 favorites; 100% integer Under 4.0 push-shielded (exact 4 goals = VOID, not loss; 7W-2L proven structure). Staggered 17:45Z (Freiburg vs Panathinaikos, Copenhagen vs Lugano) -> 20:00Z (Lyon vs Union SG) for clean mid-flight profit-lock.",
+      "legs": [
+        {
+          "eventId": "sr:match:74173362",
+          "matchName": "Freiburg vs Panathinaikos",
+          "league": "UEFA Conference League",
+          "kickoff_gmt": "2026-12-10 17:45",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.17
+        },
+        {
+          "eventId": "sr:match:74173350",
+          "matchName": "Copenhagen vs Lugano",
+          "league": "UEFA Conference League",
+          "kickoff_gmt": "2026-12-10 17:45",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.19
+        },
+        {
+          "eventId": "sr:match:74173124",
+          "matchName": "Lyon vs Union Gilloise",
+          "league": "UEFA Europa League",
+          "kickoff_gmt": "2026-12-10 20:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.16
+        }
+      ]
     }
   ]
 }
