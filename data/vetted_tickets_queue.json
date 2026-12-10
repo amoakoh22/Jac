@@ -51,8 +51,8 @@
     {
       "id": "TACTICAL_20261210_UEL_PUSH_SHIELD",
       "title": "UEL/UECL 3F Integer Push-Shield Anchor (Freiburg, Copenhagen, Lyon Under 4.0)",
-      "status": "QUEUED",
-      "stake_ghs": 10.0,
+      "status": "PLACED",
+      "stake_ghs": 10,
       "min_combined_odds": 1.65,
       "estimated_ev": 0.99,
       "expires_utc": "2026-12-10T17:30:00Z",
@@ -91,7 +91,12 @@
           "selection": "Over/Under: Under 4.0",
           "minOdds": 1.16
         }
-      ]
+      ],
+      "booking_code": "EESWX1",
+      "placed_at": "2026-12-10T06:25:37.329Z",
+      "live_odds": 1.77,
+      "potential_win": 17.86,
+      "result_note": "Placed EESWX1 @ 1.77x -> GHS 17.86"
     }
   ]
 }
