@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-12-09T23:38:57Z",
+  "last_updated": "2026-12-10T03:53:28Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
