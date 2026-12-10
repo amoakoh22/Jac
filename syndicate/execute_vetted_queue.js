@@ -72,29 +72,31 @@ function evaluateVettedQueue(queueObj, balance, now = new Date()) {
       continue;
     }
 
-    if (balance - stake < effectiveFloor) {
-      skipped.push({
-        id: t.id,
-        reason: `PROFIT_LOCK_FLOOR: balance ${balance.toFixed(2)} - stake ${stake.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`,
-      });
-      continue;
-    }
+    if (!t.user_override_risk_guards) {
+      if (balance - stake < effectiveFloor) {
+        skipped.push({
+          id: t.id,
+          reason: `PROFIT_LOCK_FLOOR: balance ${balance.toFixed(2)} - stake ${stake.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`,
+        });
+        continue;
+      }
 
-    const maxAllowedSingle = round2(balance * maxPct);
-    if (stake > maxAllowedSingle + 0.01) {
-      skipped.push({
-        id: t.id,
-        reason: `MAX_SINGLE_PCT: stake ${stake.toFixed(2)} > ${(maxPct * 100).toFixed(0)}% of balance (${maxAllowedSingle.toFixed(2)})`,
-      });
-      continue;
-    }
+      const maxAllowedSingle = round2(balance * maxPct);
+      if (stake > maxAllowedSingle + 0.01) {
+        skipped.push({
+          id: t.id,
+          reason: `MAX_SINGLE_PCT: stake ${stake.toFixed(2)} > ${(maxPct * 100).toFixed(0)}% of balance (${maxAllowedSingle.toFixed(2)})`,
+        });
+        continue;
+      }
 
-    if (spentToday + stake > maxDaily + 0.01) {
-      skipped.push({
-        id: t.id,
-        reason: `DAILY_CAP: spent ${spentToday.toFixed(2)} + ${stake.toFixed(2)} > daily max ${maxDaily.toFixed(2)}`,
-      });
-      continue;
+      if (spentToday + stake > maxDaily + 0.01) {
+        skipped.push({
+          id: t.id,
+          reason: `DAILY_CAP: spent ${spentToday.toFixed(2)} + ${stake.toFixed(2)} > daily max ${maxDaily.toFixed(2)}`,
+        });
+        continue;
+      }
     }
 
     if (!Array.isArray(t.legs) || t.legs.length < 1) {
