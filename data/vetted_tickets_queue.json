@@ -101,8 +101,8 @@
     {
       "id": "USER_REQ_20261210_50F_101",
       "title": "50F @1.01 Ultra-Low-Vig Tail Fortress (User-Requested C36TTY Clone)",
-      "status": "QUEUED",
-      "stake_ghs": 2.0,
+      "status": "PLACED",
+      "stake_ghs": 2,
       "min_combined_odds": 1.55,
       "estimated_ev": 0.565,
       "expires_utc": "2026-12-10T17:00:00Z",
@@ -658,7 +658,12 @@
           "selection": "Rio Ave FC Over/Under: Under 3.5 @1.01 (Prob 97.31%, RTP 98.28%)",
           "minOdds": 1.01
         }
-      ]
+      ],
+      "booking_code": "960QWE",
+      "placed_at": "2026-12-10T06:30:50.570Z",
+      "live_odds": 1.64,
+      "potential_win": 3.29,
+      "result_note": "Placed 960QWE @ 1.64x -> GHS 3.29"
     }
   ]
 }
