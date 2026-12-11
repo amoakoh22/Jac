@@ -63,7 +63,7 @@ def main():
             sels = b.get("selections") or []
             pot = float(b.get("potentialWinnings") or b.get("maxWin") or b.get("totalPotentialWin") or 0.0)
             tot_odds = round(pot / b_stake, 2) if pot > 0 else 1.0
-            bid = f"CH_TACTICAL_SYNC_{code}"
+            bid = f"CH_TACTICAL_SYNC_{code}_{int(round(b_stake * 100))}"
             c.execute(
                 """INSERT OR IGNORE INTO syndicate_codehub_bullets
                    (bullet_id, derived_from_code, stake, total_odds, potential_payout, legs_count, status,
