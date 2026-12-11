@@ -43,9 +43,10 @@ function computeEffectiveFloor(rc, balance) {
   return { hwm, effectiveFloor: Math.max(hardFloor, profitLockFloor) };
 }
 
-function evaluateVettedQueue(queueObj, balance, now = new Date()) {
+function evaluateVettedQueue(queueObj, balance, now = new Date(), inPlayStake = 0) {
   const rc = queueObj.risk_controls || {};
-  const { hwm, effectiveFloor } = computeEffectiveFloor(rc, balance);
+  const totalEquity = round2(Number(balance || 0) + Number(inPlayStake || 0));
+  const { hwm, effectiveFloor } = computeEffectiveFloor(rc, totalEquity);
   const today = now.toISOString().slice(0, 10);
   const maxDaily = Number(rc.max_daily_vetted_stake_ghs || 35.0);
   const maxPct = Number(rc.max_single_ticket_pct || 0.12);
@@ -73,19 +74,27 @@ function evaluateVettedQueue(queueObj, balance, now = new Date()) {
     }
 
     if (!t.user_override_risk_guards) {
-      if (balance - stake < effectiveFloor) {
+      if (totalEquity - stake < effectiveFloor) {
         skipped.push({
           id: t.id,
-          reason: `PROFIT_LOCK_FLOOR: balance ${balance.toFixed(2)} - stake ${stake.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`,
+          reason: `PROFIT_LOCK_FLOOR: equity ${totalEquity.toFixed(2)} - stake ${stake.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`,
         });
         continue;
       }
 
-      const maxAllowedSingle = round2(balance * maxPct);
+      if (balance - stake < 120.0) {
+        skipped.push({
+          id: t.id,
+          reason: `LIQUID_CASH_FLOOR: liquid ${balance.toFixed(2)} - stake ${stake.toFixed(2)} < 120.00`,
+        });
+        continue;
+      }
+
+      const maxAllowedSingle = round2(totalEquity * maxPct);
       if (stake > maxAllowedSingle + 0.01) {
         skipped.push({
           id: t.id,
-          reason: `MAX_SINGLE_PCT: stake ${stake.toFixed(2)} > ${(maxPct * 100).toFixed(0)}% of balance (${maxAllowedSingle.toFixed(2)})`,
+          reason: `MAX_SINGLE_PCT: stake ${stake.toFixed(2)} > ${(maxPct * 100).toFixed(0)}% of equity (${maxAllowedSingle.toFixed(2)})`,
         });
         continue;
       }
@@ -294,10 +303,12 @@ async function main() {
 
   const db = new DatabaseSync(DB_PATH);
   const wRow = db.prepare('SELECT liquid_balance FROM syndicate_wallets WHERE id = 1').get();
+  const ipRow = db.prepare("SELECT COALESCE(SUM(stake), 0) AS ip FROM syndicate_codehub_bullets WHERE status = 'IN_PROGRESS'").get();
   db.close();
   const balance = wRow ? Number(wRow.liquid_balance || 0) : 0;
+  const inPlay = ipRow ? Number(ipRow.ip || 0) : 0;
 
-  const evalRes = evaluateVettedQueue(queueObj, balance, new Date());
+  const evalRes = evaluateVettedQueue(queueObj, balance, new Date(), inPlay);
   let dirty = false;
 
   if (evalRes.hwm > Number(queueObj.risk_controls?.high_water_mark_ghs || 0)) {

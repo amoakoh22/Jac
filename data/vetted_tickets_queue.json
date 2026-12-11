@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1232,6 +1232,51 @@
       "live_odds": 1.64,
       "potential_win": 32.89,
       "result_note": "Placed 960QWE @ 1.64x -> GHS 32.89"
+    },
+    {
+      "id": "TACTICAL_20261212_WKND_PUSH_SHIELD",
+      "title": "Weekend 3F Defensive Push-Shield (Sheffield Utd/Burnley, Lecce/Sassuolo, Brest/Troyes Under 4.0)",
+      "status": "QUEUED",
+      "stake_ghs": 10.0,
+      "min_combined_odds": 1.65,
+      "estimated_ev": 0.99,
+      "expires_utc": "2026-12-12T14:45:00Z",
+      "tactical_rationale": "0% overlap with 960QWE; 100% integer Under 4.0 push-shielded (8W-2L proven structure, +GHS 11.32). Staggered Saturday kickoffs (15:00Z -> 17:00Z -> 19:45Z) across three cagey defensive profiles: Sheffield Utd vs Burnley, Lecce vs Sassuolo, Brest vs Troyes.",
+      "legs": [
+        {
+          "eventId": "sr:match:72340168",
+          "matchName": "Sheffield United vs Burnley",
+          "league": "Championship",
+          "kickoff_gmt": "2026-12-12 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.17
+        },
+        {
+          "eventId": "sr:match:71945480",
+          "matchName": "Lecce vs Sassuolo",
+          "league": "Serie A",
+          "kickoff_gmt": "2026-12-12 17:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.17
+        },
+        {
+          "eventId": "sr:match:72036350",
+          "matchName": "Brest vs Troyes",
+          "league": "Ligue 1",
+          "kickoff_gmt": "2026-12-12 19:45",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.16
+        }
+      ]
     }
   ]
 }
