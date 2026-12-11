@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1236,8 +1236,8 @@
     {
       "id": "TACTICAL_20261212_WKND_PUSH_SHIELD",
       "title": "Weekend 3F Defensive Push-Shield (Sheffield Utd/Burnley, Lecce/Sassuolo, Brest/Troyes Under 4.0)",
-      "status": "QUEUED",
-      "stake_ghs": 10.0,
+      "status": "PLACED",
+      "stake_ghs": 10,
       "min_combined_odds": 1.65,
       "estimated_ev": 0.99,
       "expires_utc": "2026-12-12T14:45:00Z",
@@ -1276,7 +1276,12 @@
           "selection": "Over/Under: Under 4.0",
           "minOdds": 1.16
         }
-      ]
+      ],
+      "booking_code": "AWRRTN",
+      "placed_at": "2026-12-11T14:45:35.557Z",
+      "live_odds": 1.76,
+      "potential_win": 18.01,
+      "result_note": "Placed AWRRTN @ 1.76x -> GHS 18.01"
     }
   ]
 }
