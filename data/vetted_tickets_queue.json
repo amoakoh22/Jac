@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1282,6 +1282,51 @@
       "live_odds": 1.76,
       "potential_win": 18.01,
       "result_note": "Placed AWRRTN @ 1.76x -> GHS 18.01"
+    },
+    {
+      "id": "TACTICAL_20261215_MIDWEEK_CUP_PUSH_SHIELD",
+      "title": "Midweek 3F Cup Push-Shield (Bologna/Palermo, Palace/Sunderland, Napoli/Fiorentina Under 4.0)",
+      "status": "QUEUED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.62,
+      "estimated_ev": 0.99,
+      "expires_utc": "2026-12-15T19:45:00Z",
+      "tactical_rationale": "0% overlap with 960QWE; 100% integer Under 4.0 push-shielded (9W-2L proven core edge, +GHS 19.33, +47.3% ROI). Three highest-RTP (95.8%-96.4%) Tier-1 domestic knockout ties staggered across Tue-Wed nights: Coppa Italia Bologna vs Palermo (1.20), EFL Cup QF Crystal Palace vs Sunderland (1.14), Coppa Italia Napoli vs Fiorentina (1.26).",
+      "legs": [
+        {
+          "eventId": "sr:match:74741752",
+          "matchName": "Bologna vs Palermo FC",
+          "league": "Coppa Italia",
+          "kickoff_gmt": "2026-12-15 20:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.16
+        },
+        {
+          "eventId": "sr:match:76166264",
+          "matchName": "Crystal Palace vs Sunderland AFC",
+          "league": "EFL Cup",
+          "kickoff_gmt": "2026-12-16 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.11
+        },
+        {
+          "eventId": "sr:match:74748306",
+          "matchName": "Napoli vs Fiorentina",
+          "league": "Coppa Italia",
+          "kickoff_gmt": "2026-12-16 20:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.22
+        }
+      ]
     }
   ]
 }
