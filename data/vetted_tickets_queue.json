@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1336,7 +1336,7 @@
     {
       "id": "USER_REQ_20261216_50F_101",
       "title": "User-Requested Fresh 50F @ 1.01 Clone (0% Overlap, Settles by Dec 22, GHS 20)",
-      "status": "QUEUED",
+      "status": "PLACED",
       "stake_ghs": 20,
       "min_combined_odds": 1.6,
       "estimated_ev": 0.633,
@@ -1893,7 +1893,12 @@
           "selection": "Away Team to Win Both Halves: No @1.01 (Prob 97.32%, RTP 92.14%)",
           "minOdds": 1.01
         }
-      ]
+      ],
+      "booking_code": "922C2U",
+      "placed_at": "2026-12-16T03:45:13.502Z",
+      "live_odds": 1.64,
+      "potential_win": 32.89,
+      "result_note": "Placed 922C2U @ 1.64x -> GHS 32.89"
     }
   ]
 }
