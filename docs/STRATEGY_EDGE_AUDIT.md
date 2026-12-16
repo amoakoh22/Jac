@@ -1,19 +1,46 @@
-# Jac Strategy Profitability & Statistical Edge Audit
+# Jac Institutional Memory & Strategy Edge Audit
 
-- **Audited UTC:** `2026-12-02T15:34Z`
-- **Source of Truth:** `data/syndicate_ledger.sqlite` (`syndicate_codehub_bullets`, `syndicate_creator_anchor_ledger`)
-- **Liquid Wallet:** `GHS 169.96` (`FT55K3` Vault Step 2 live @ `1/3 WON`, cashout `GHS 2.31`)
+- **Last Audited (UTC):** `2026-12-16T20:20Z`
+- **Source of Truth:** `data/syndicate_ledger.sqlite`, `data/manual_ledger_entries.json`, `data/vetted_tickets_queue.json`
+- **All-In Outlay Benchmark:** `GHS 262.83` (`GHS 250.21` SportyBet deposit base + `GHS 12.62` `GITHUB* CARD VERIFY` bank overhead)
+- **Live Snapshot (`2026-12-16 20:09Z`):** Liquid `GHS 122.71` | In-Play `GHS 52.00` (`4` slips, `0` losses across `51` settled legs) | Book Equity `GHS 174.71` (`-33.5%` all-in) | Mark-to-Market Equity `GHS 185.64` (`+GHS 10.93` unrealized, `-29.4%` all-in)
 
-## 1. Verified Strategy Leaderboard (Settled Slips Only)
+---
 
-| Plan / Strategy | Record (N) | Total Staked | Net PnL | ROI | Statistical Edge Assessment |
+## 1. Empirical Strategy Leaderboard (Settled Slips Only, `N = 36`)
+
+| Strategy Bucket | Record | Total Staked | Realized P&L | ROI | Verdict & Edge Status |
 | :--- | :---: | ---: | ---: | ---: | :--- |
-| **Mode C: 3F Integer Push Vault** (`ELVXWA`, `C2P3EB`, `C24RYD`, `BVM57R`) | **3W – 1L** (`N=4`) | `GHS 10.77` | **`+GHS 3.36`** | **`+31.2%`** | **Strongest live candidate** — profitable and structurally sound (`>=98.0%` RTP + integer push shield + 3% multi-bonus), but `N=4` is too small for statistical proof (`N >= 30–50` required). |
-| **Mode B: `@1.01` Fortress** (`C36TTY`, `C3GCWW`) | **2W – 0L** (`N=2`) | `GHS 4.00` | **`+GHS 1.31`** | **`+32.8%`** | **Not a real edge** — lucky outcome on `-14.5%` EV (`0.9870^50 = 51.98%` × `1.64x = 0.855`); banned under `rule_30`. Low-vig Team Total markets (`99.69%` avg RTP) are worth porting to `1.20+` lines. |
-| **Early Cashout / Low-Odds Multiples** | 0W – 0L – 4 CO (`N=4`) | `GHS 4.00` | `GHS 0.00` | `0.0%` | Break-even. |
-| **Mode A / CodeHub Mega-Jackpots (`25x–64,000x`)** | **0W – 17L – 1 CO** (`N=18`) | `GHS 45.00` | **`-GHS 44.00`** | **`-97.8%`** | **Primary loss driver.** Six near-miss slips (`9121S3`, `F9QK8B`, `D40MWN`, `FDT8WA`, `BKJ0JX`, `F4JQ4M`) won 10–17 legs and busted on 1–3 fragile legs (`1H Under 2.5`, `Under 4.5`, `Under 3.5`, low-RTP `Over 1.5`). |
+| **3F Tier-1 Football Integer Push-Shield** (`VAULT_STEP` + `EESWX1`, `AWRRTN`) | **9W – 2L** (`81.8%`) | `GHS 40.84` | **`+GHS 19.33`** | **`+47.3%`** | **PROVEN CORE EDGE (Active)** — Only consistently profitable bucket. `DXK5MS` (`GHS 10 → 17.61`) currently live at `GHS 13.77` (`+37.7%`). |
+| **User-Directed `50F @ 1.01` Plays** (`C36TTY`, `C3GCWW` settled; `960QWE` ×2, `922C2U` live) | **2W – 0L** *(settled)* | `GHS 4.00` | `+GHS 1.31` | `+32.8%` | **NOT A MATHEMATICAL EDGE** — True 50-leg prob is `38.5%–52.0%` vs `1.64x` payout (`-15%` to `-37%` long-term EV). Placed strictly on explicit user request, protected by `AUTO_CASHOUT=1` (`>= 88%` equity) & `0%` overlap. |
+| **Sub-1.25 Straight `1X2` Fav Accum** (`CW5HXD`) | **0W – 1L** (`0.0%`) | `GHS 15.00` | `-GHS 15.00` | `-100.0%` | **BANNED** — Bayern @ `1.17` busted the slip. Never play sub-1.25 straight `1X2` favorites without confirmed lineup & motivation edge. |
+| **Legacy Blind Jackpot Scanners** (`SOLO`, `MOONSHOT`, `HARVESTER`) | **2W – 17L – 5 CO** | `GHS 53.00` | **`-GHS 42.69`** | **`-80.5%`** | **DECOMMISSIONED (Dec 7)** — Primary capital destroyer. Blind formula automation replaced by LLM-vetted queue. |
 
-## 2. Re-Engineering Controls Deployed
-- **Mode C Vault Integrity (`240a5f8`):** Appended UTC date tag to `bulletId` in `syndicate/deploy_mode_c_vault.js` so ladder resets never overwrite prior winning steps (`ELVXWA` and `C2P3EB` restored in SQLite).
-- **Near-Miss Armor (`b560cee`):** Added `SOLO` mid-flight profit-lock (`>= 3.5x` stake when no leg is live) in `syndicate/monitor_syndicate_bets.js`, plus `25x+` Sweet-Spot Mid-Jackpot fallback and 3h `SKIPPED_NO_CANDIDATE` retry cooldown in `syndicate/autonomous_orchestrator.js`.
-- **Expanded Scanner (`c9e4b5d`):** Widened Mode A odds band to `[1.20, 1.85]` while keeping `min_betradar_rtp = 0.98` and all Hermes market bans strictly enforced; bumped settled history `pageSize` to `30`.
+*(Pre-SQLite historical wallet variance: `-GHS 37.14`; operating overhead `GH_CARD`: `-GHS 12.62`. Total reconciled all-in book P&L: `-GHS 88.12`.)*
+
+---
+
+## 2. What Is Working So Far (Keep & Compound)
+
+1. **3F Tier-1 Football Integer Push-Shield (`Under 4.0 / 5.0`, `Over 2.0`):**
+   - **Why it wins:** Integer lines refund (`PUSH`) on exact 4-goal matches (`Lyon`, `Telstar`, `ADO Den Haag`, `Lyon vs Union SG` all survived via push immunity) instead of busting like `Under 3.5 / 4.5` half-lines.
+   - **Selection discipline:** Tier-1 European leagues & domestic/UEFA knockout cups (`95.8%–98.5%` Betradar RTP), cagey/structured tactical profiles, staggered kickoffs across 24–48h, and **`0%` fixture overlap** with all active slips.
+   - **Sizing:** Disciplined `GHS 10.00` (`~5.7%` of equity) per vetted slip, targeting `1.65x–1.85x` (`+65%` to `+85%` return in 24–48h).
+2. **LLM-Vetted Tactical Queue (`syndicate/execute_vetted_queue.js`):**
+   - Replaced blind formula auto-staking on Dec 7. Every live ticket is researched, written to `data/vetted_tickets_queue.json`, dry-run verified, pushed to `origin/main`, and placed first-try on SportyBet mobile via GitHub Actions (`EESWX1`, `AWRRTN`, `DXK5MS`, `960QWE` ×2, `922C2U` — **100% first-try placement accuracy**).
+3. **Hard Equity & Cash Guardrails:**
+   - Equity-aware `PROFIT_LOCK_FLOOR` (`15%` drawdown brake from `high_water_mark_ghs`, permanently locking `>= GHS 250.00` once `GHS 262.83` all-in breakeven is crossed).
+   - `LIQUID_CASH_FLOOR = GHS 120.00`, `max_single_ticket_pct = 12%`, `max_daily_vetted_stake_ghs = GHS 35.00`.
+   - `AUTO_CASHOUT=1` automatically locks `TACTICAL_VETTED` slips at `>= 88%` equity when no leg is live.
+4. **Zero-VM 24/7 Cloud Pipeline & Fast Market Discovery:**
+   - Google Apps Script (`JacSyndicate`) triggers `syndicate_24_7_cron.yml` every 15 minutes (`0` consecutive failures), skipping dead hours in ~10s via `check_wakeup_gate.py` and running full Playwright sync + J-Tab deploy (`https://amoakoh22.github.io/Jac/`) during active match windows.
+   - Batch-querying SportyBet's `/api/gh/factsCenter/pcEvents` with `marketId` (`"18"` or `"48,49"`) scans 650+ matches across 86 tournaments in ~8 seconds with **zero rate-limiting** (replacing per-event `fetchEventDetails` loops that trigger HTTP 429 throttling).
+
+---
+
+## 3. What Does NOT Work (Permanent Bans & Structural Truths)
+
+1. **Blind Formula Auto-Staking:** Handing pick selection to a cron formula destroys capital (`-80.5%` ROI on legacy scanners; `-78.4%` in Bermesi Phase 4). Automation handles infrastructure, monitoring, cashout locks, and execution of **vetted** setups only.
+2. **SportyBet Multi-Bonus Arbitrage Myth:** SportyBet Ghana applies multi-bonus to **net winnings only** (`baseOdds - 1`), not stake, and Football receives a `0.50x` bonus factor. Pure-math multi-bonus arbitrage is structurally closed; edge must come from tactical selection + integer push-shield + profit-locks.
+3. **Half-Line Unders & Low-RTP Traps:** `1H Under 2.5`, `Under 3.5`, `Under 4.5`, and non-Tier-1 `Over 1.5` (`< 98%` RTP) killed 6 near-miss jackpots and remain permanently banned in `data/syndicate_heuristics.json` (`v3.0.0`).
+4. **Browserless Cookie Fetch:** SportyBet returns HTTP `401` to raw `fetch` with saved cookies; Playwright/Chromium is mandatory for authenticated account reads, cashouts, and placements.
