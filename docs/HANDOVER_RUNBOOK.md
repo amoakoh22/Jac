@@ -48,16 +48,17 @@
 
 ---
 
-## 3. Current Portfolio & Accounting Snapshot (`2026-12-16T20:20Z`)
+## 3. Current Portfolio & Accounting Snapshot (`2026-12-19T16:36Z`)
 
-- **All-In Outlay:** `GHS 262.83` (`250.21` wallet deposit + `12.62` `GITHUB* CARD VERIFY` in `data/manual_ledger_entries.json`)
-- **Liquid Wallet:** `GHS 122.71` | **In-Play Capital (4 slips):** `GHS 52.00` → `GHS 86.68` max payout
-- **Book Equity:** `GHS 174.71` (`-33.5%` all-in) | **Mark-to-Market Equity:** `GHS 185.64` (`-29.4%` all-in)
-- **Active Positions (`0` losses across `51` settled legs):**
-  1. **`DXK5MS`** (`3F Cup Push-Shield`, `GHS 10.00 @ 1.76x → 17.61`): `1/3 WON`, deciding 2 legs live tonight (`Palace vs Sunderland`, `Napoli vs Fiorentina`), live cashout `GHS 13.77` (`+37.7%`).
-  2. **`960QWE` × 2** (`50F @ 1.01`, `GHS 22.00 → 36.18`): `42/50 WON`, live cashout `GHS 29.16` (`+32.5%`), next wave Fri Dec 18 (`AUTO_CASHOUT=1` armed at `>= 88%` equity).
-  3. **`922C2U`** (`50F @ 1.01`, `GHS 20.00 → 32.89`): `8/50 WON`, settles by Mon Dec 22 (`0%` overlap with `960QWE` & `DXK5MS`).
-- **Risk Guardrails (`data/vetted_tickets_queue.json`):** `HWM = 174.71`, `drawdown_brake = 15%` (`148.50` floor), `hard_floor = 140.00`, `LIQUID_CASH_FLOOR = 120.00`, permanent `>= 250.00` principal lock once `262.83` breakeven is crossed.
+- **All-In Outlay:** `GHS 262.83` (`250.21` wallet deposit + `12.62` cloud CI overhead in `data/manual_ledger_entries.json`)
+- **Liquid Wallet:** `GHS 120.32` | **In-Play Capital (5 slips):** `GHS 62.00` → `GHS 100.09` max payout
+- **Book Equity:** `GHS 182.32` (`-30.6%` all-in)
+- **Active Positions (`0` losses across `79` settled legs on active slips):**
+  1. **`ER55VZ`** (`Mode-C 3F Push-Shield Slot #1`, `GHS 10.00 @ 1.69x → 16.85`): `0/3` settled (in-play Sat–Sun).
+  2. **`9GN6HW`** (`Mode-C 3F Push-Shield Slot #2`, `GHS 10.00 @ 1.42x → 14.17`): `0/3` settled (in-play Sat–Sun).
+  3. **`960QWE` × 2** (`50F @ 1.01 Full-Ride`, `GHS 22.00 → 36.18`): **`45/50 WON | 0 LOST`**, held to 100% settlement.
+  4. **`922C2U`** (`50F @ 1.01 Full-Ride`, `GHS 20.00 → 32.89`): **`34/50 WON | 0 LOST`**, held to 100% settlement (finishes Dec 22).
+- **Risk Guardrails (`data/jac_core_doctrine.json`):** `HWM = 182.32`, `drawdown_brake = 15%` (`154.97` floor), `hard_floor = 140.00`, `LIQUID_CASH_FLOOR = 120.00`, permanent `>= 250.00` principal lock once `262.83` breakeven is crossed.
 
 ---
 
@@ -65,7 +66,7 @@
 
 | Asset | Where It Lives | Backup / Recovery |
 | :--- | :--- | :--- |
-| Code, workflows, tests (`43/43` Node), heuristics (`v3.0.0`), vetted queue | `origin/main` | `git clone https://github.com/amoakoh22/Jac.git` |
+| Code, workflows, tests (`57/57` Node), Agent Evals (`npm run eval`), core doctrine, live RSI config | `origin/main` | `git clone https://github.com/amoakoh22/Jac.git` |
 | SQLite ledger (`data/syndicate_ledger.sqlite`) & manual entries (`data/manual_ledger_entries.json`) | Committed to `origin/main` every active cycle | `PRAGMA integrity_check` gated before every push |
 | SportyBet credentials & session cookies | GitHub Secrets: `SPORTYBET_PHONE`, `SPORTYBET_PASSWORD`, `JACK_AUTHENTICATED_STATE_JSON` | Auto-hydrated into `runtime/` on every GH Actions run |
 | External 15m cron trigger | Google Apps Script (`script.google.com` → `JacSyndicate`) | Independent of VM and GitHub `schedule` |

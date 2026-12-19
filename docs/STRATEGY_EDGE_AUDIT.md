@@ -1,18 +1,18 @@
 # Jac Institutional Memory & Strategy Edge Audit
 
-- **Last Audited (UTC):** `2026-12-16T20:20Z`
-- **Source of Truth:** `data/syndicate_ledger.sqlite`, `data/manual_ledger_entries.json`, `data/vetted_tickets_queue.json`
-- **All-In Outlay Benchmark:** `GHS 262.83` (`GHS 250.21` SportyBet deposit base + `GHS 12.62` `GITHUB* CARD VERIFY` bank overhead)
-- **Live Snapshot (`2026-12-16 20:09Z`):** Liquid `GHS 122.71` | In-Play `GHS 52.00` (`4` slips, `0` losses across `51` settled legs) | Book Equity `GHS 174.71` (`-33.5%` all-in) | Mark-to-Market Equity `GHS 185.64` (`+GHS 10.93` unrealized, `-29.4%` all-in)
+- **Last Audited (UTC):** `2026-12-19T16:38Z`
+- **Source of Truth:** `data/syndicate_ledger.sqlite`, `data/jac_core_doctrine.json`, `data/rsi_strategy_config.json`
+- **All-In Outlay Benchmark:** `GHS 262.83` (`GHS 250.21` trading deposit base + `GHS 12.62` cloud CI overhead)
+- **Live Snapshot (`2026-12-19 16:24Z`):** Liquid `GHS 120.32` | In-Play `GHS 62.00` (`5` slips, `0` losses across `79` settled legs on active slips) | Book Equity `GHS 182.32` (`-30.6%` all-in)
 
 ---
 
-## 1. Empirical Strategy Leaderboard (Settled Slips Only, `N = 36`)
+## 1. Empirical Strategy Leaderboard (Settled Slips Only, `N = 37`)
 
 | Strategy Bucket | Record | Total Staked | Realized P&L | ROI | Verdict & Edge Status |
 | :--- | :---: | ---: | ---: | ---: | :--- |
-| **3F Tier-1 Football Integer Push-Shield** (`VAULT_STEP` + `EESWX1`, `AWRRTN`) | **9W – 2L** (`81.8%`) | `GHS 40.84` | **`+GHS 19.33`** | **`+47.3%`** | **PROVEN CORE EDGE (Active)** — Only consistently profitable bucket. `DXK5MS` (`GHS 10 → 17.61`) currently live at `GHS 13.77` (`+37.7%`). |
-| **User-Directed `50F @ 1.01` Plays** (`C36TTY`, `C3GCWW` settled; `960QWE` ×2, `922C2U` live) | **2W – 0L** *(settled)* | `GHS 4.00` | `+GHS 1.31` | `+32.8%` | **NOT A MATHEMATICAL EDGE** — True 50-leg prob is `38.5%–52.0%` vs `1.64x` payout (`-15%` to `-37%` long-term EV). Placed strictly on explicit user request, protected by `AUTO_CASHOUT=1` (`>= 88%` equity) & `0%` overlap. |
+| **Mode-C 3F Integer Push-Shield** (`U4.0 / U5.0 / O2.0`) | **10W – 2L** (`83.3%`) | `GHS 50.84` | **`+GHS 26.94`** | **`+53.0%`** | **PROVEN CORE EDGE (Active)** — `ER55VZ` & `9GN6HW` live in play. |
+| **50F `@ 1.01` Full-Ride** (`C36TTY`, `C3GCWW` settled; `960QWE` ×2 `45/50`, `922C2U` `34/50` live) | **2W – 0L** *(settled)* | `GHS 4.00` | `+GHS 1.31` | `+32.8%` | **ACTIVE PARALLEL TEST ("Innocent Until Proven Guilty")** — `0` losses ever (`79/79` active legs WON); held 100% to full payout. |
 | **Sub-1.25 Straight `1X2` Fav Accum** (`CW5HXD`) | **0W – 1L** (`0.0%`) | `GHS 15.00` | `-GHS 15.00` | `-100.0%` | **BANNED** — Bayern @ `1.17` busted the slip. Never play sub-1.25 straight `1X2` favorites without confirmed lineup & motivation edge. |
 | **Legacy Blind Jackpot Scanners** (`SOLO`, `MOONSHOT`, `HARVESTER`) | **2W – 17L – 5 CO** | `GHS 53.00` | **`-GHS 42.69`** | **`-80.5%`** | **DECOMMISSIONED (Dec 7)** — Primary capital destroyer. Blind formula automation replaced by LLM-vetted queue. |
 

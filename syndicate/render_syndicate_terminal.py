@@ -857,27 +857,20 @@ def generate_html():
         </div>
     </div>
 
-    <!-- Plain-English Public Visitor Guide -->
-    <div style="background:linear-gradient(135deg, rgba(16,185,129,0.09), rgba(0,243,255,0.06)); border:1px solid rgba(0,243,255,0.28); border-radius:8px; padding:16px 20px; margin-bottom:18px; line-height:1.55;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <strong style="font-size:14px; color:#f8fafc; letter-spacing:0.3px;">Welcome to Jac — Plain-English Guide for Visitors</strong>
-            <span style="font-family:var(--mono-font); font-size:11px; color:#94a3b8;">Open-Source Quant Research · 100% Public Audited Ledger · Zero Private Credentials Stored</span>
-        </div>
-        <p style="margin:0 0 10px 0; font-size:13px; color:#cbd5e1;">
-            <strong>What is this page?</strong> Jac is an open-source, self-improving AI sports research engine that runs 24/7 in the cloud. Every deposit, operating fee, active bet, win, and loss is audited publicly here in real time — no hidden losses, no black boxes.
-        </p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12px; color:#cbd5e1;">
+    <!-- System Overview -->
+    <div style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(0,243,255,0.05)); border:1px solid rgba(0,243,255,0.24); border-radius:8px; padding:14px 18px; margin-bottom:18px; line-height:1.5;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; font-size:12px; color:#cbd5e1;">
             <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
-                <div style="color:#10b981; font-weight:700; margin-bottom:3px;">1. Core Edge: 3-Match Push-Shield</div>
-                Picks 3 top European football games to stay <strong>Under 4.0 Goals</strong>. 0–3 goals = <strong>WIN</strong>; exactly 4 goals = <strong>REFUND (Push)</strong>; only 5+ goals loses. Held to 100% full payout.
+                <div style="color:#10b981; font-weight:700; margin-bottom:3px;">Mode-C 3F Integer Push-Shield</div>
+                3 top European football matches on integer goal lines (<strong>Under 4.0 / 5.0, Over 2.0</strong>). Exact-line totals refund instead of losing. Held to 100% settlement.
             </div>
             <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
-                <div style="color:#38bdf8; font-weight:700; margin-bottom:3px;">2. 50-Match Full-Ride Slips</div>
-                Ultra-safe 50-match football slips held all the way to 100% settlement (zero early cashout fee leakage) to prove full realized return.
+                <div style="color:#38bdf8; font-weight:700; margin-bottom:3px;">50F Full-Ride Tracker</div>
+                50-match low-odds football slips held to 100% settlement with zero early cashout fees, tracked alongside Mode-C to prove full realized return.
             </div>
             <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
-                <div style="color:#fbbf24; font-weight:700; margin-bottom:3px;">3. Cloud AI Scientist (RSI Loop)</div>
-                Twice daily, a cloud AI scientist audits our database, tracks odds movement (early vs. matchday), bans losing leagues, and researches new compounding edges.
+                <div style="color:#fbbf24; font-weight:700; margin-bottom:3px;">24/7 Cloud RSI &amp; Audited Ledger</div>
+                Every deposit, operating fee, active position, and outcome is logged publicly in SQLite and audited twice daily by the Cloud AI Quant Scientist.
             </div>
         </div>
     </div>
@@ -1029,8 +1022,8 @@ def generate_html():
         svg_chart = f"""
         <div style="background: rgba(0,0,0,0.28); border: 1px solid var(--card-border); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px;">
             <div style="display:flex; justify-content:space-between; font-family:var(--mono-font); font-size:11px; color:var(--text-muted); margin-bottom:6px;">
-                <span>CAPITAL BALANCE CURVE (35 VERIFIED SPORTYBET POCKET STATEMENTS: NOV 14 – NOV 21)</span>
-                <span>Peak: <strong style="color:var(--accent-green);">250.21 GHS</strong> (Nov 14 Deposit) ➔ Current Liquid: <strong style="color:var(--accent-cyan);">{wallet["balance"]:.2f} GHS</strong> (+{total_active_exposure:.2f} GHS In-Play = <strong style="color:var(--accent-gold);">{total_account_equity:.2f} GHS</strong> Equity)</span>
+                <span>CAPITAL BALANCE CURVE ({len(capital_txs)} AUDITED LEDGER ENTRIES)</span>
+                <span>Base: <strong style="color:var(--accent-green);">250.21 GHS</strong> ➔ Liquid: <strong style="color:var(--accent-cyan);">{wallet["balance"]:.2f} GHS</strong> (+{total_active_exposure:.2f} GHS In-Play = <strong style="color:var(--accent-gold);">{total_account_equity:.2f} GHS</strong> Equity)</span>
             </div>
             <svg viewBox="0 0 {w} {h}" style="width:100%; height:135px; display:block;">
                 <defs>
@@ -1049,7 +1042,7 @@ def generate_html():
         """
 
     html += f"""
-    <!-- Top Key Metrics (Plain-English Public Accounting) -->
+    <!-- Top Key Metrics -->
     <div class="grid-stats">
         <div class="stat-card" style="border-top: 2px solid var(--accent-green);">
             <div class="stat-label">Total Trading Capital Base</div>

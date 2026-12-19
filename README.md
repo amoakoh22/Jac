@@ -1,112 +1,117 @@
-# Jac — Autonomous Quantitative Sports Research & Execution Engine
+# Jac
 
-[![Live Public Dashboard](https://img.shields.io/badge/Live_Dashboard-GitHub_Pages-00c896?style=for-the-badge&logo=github)](https://amoakoh22.github.io/Jac/)
-[![Cloud 24/7 Engine](https://img.shields.io/github/actions/workflow/status/amoakoh22/Jac/syndicate_24_7_cron.yml?label=24%2F7%20Cloud%20Engine&style=for-the-badge)](https://github.com/amoakoh22/Jac/actions/workflows/syndicate_24_7_cron.yml)
-[![Cloud LLM RSI Scientist](https://img.shields.io/github/actions/workflow/status/amoakoh22/Jac/jac_rsi_scientist.yml?label=RSI%20AI%20Scientist&style=for-the-badge)](https://github.com/amoakoh22/Jac/actions/workflows/jac_rsi_scientist.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
+[![Live Dashboard](https://img.shields.io/badge/Dashboard-Live-10b981?style=flat-square&logo=github)](https://amoakoh22.github.io/Jac/)
+[![24/7 Cloud Engine](https://img.shields.io/github/actions/workflow/status/amoakoh22/Jac/syndicate_24_7_cron.yml?label=Cloud%20Engine&style=flat-square)](https://github.com/amoakoh22/Jac/actions/workflows/syndicate_24_7_cron.yml)
+[![RSI Scientist](https://img.shields.io/github/actions/workflow/status/amoakoh22/Jac/jac_rsi_scientist.yml?label=RSI%20Scientist&style=flat-square)](https://github.com/amoakoh22/Jac/actions/workflows/jac_rsi_scientist.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=flat-square)](./LICENSE)
 
-> **Jac** is an open-source, transparent, 24/7 autonomous quantitative research and sports-market execution engine powered by a **two-layer Recursive Self-Improvement (RSI) architecture** — combining deterministic risk-guarded execution with a cloud-native AI Quant Scientist (`Gemini 3.8 Flash`), longitudinal Closing Line Value (CLV) tracking, and a real-time public transparency dashboard.
+**Autonomous quantitative sports research and execution engine with a public audited ledger, Closing Line Value (CLV) tracker, and cloud-native Recursive Self-Improvement (RSI) loop.**
 
-**[View the Live Public Dashboard → https://amoakoh22.github.io/Jac/](https://amoakoh22.github.io/Jac/)**
-
----
-
-## Plain-English Overview (For Non-Technical Visitors)
-
-Most sports betting bots are black boxes that hide their losses behind marketing hype. **Jac is built in public with 100% transparent accounting** — every single deposit, operating fee, open slip, win, and loss is logged in an open SQLite database and published automatically to our [Live Dashboard](https://amoakoh22.github.io/Jac/).
-
-### How Jac Works in 3 Simple Steps
-1. **Find Proven Mathematical Edges (Not Random Guesses):**
-   - Jac focuses on **3-Match Integer Push-Protected Football Slips (`Under 4.0 Goals`)** across top European leagues (`LaLiga`, `Premier League`, `Serie A`, `Bundesliga`, `Championship`).
-   - *Why "Push-Protected"?* If a match ends with 0–3 goals, we **WIN**. If it ends with exactly 4 goals (e.g., `2–2` or `3–1`), the stake on that leg is **refunded (PUSH)** instead of losing. Only 5+ goals loses.
-   - Alongside our core 3-Match strategy, Jac also runs select **50-Match Full-Ride Slips** held to 100% settlement so every strategy is proved honestly on full payout.
-2. **Protect Capital With Hard-Coded Guardrails:**
-   - Jac enforces strict automated brakes that **cannot** be bypassed by AI prompts: a liquid cash floor (`GHS 120.00`), a `15%` drawdown brake from peak equity, a `12%` maximum stake per slip, and a permanent principal lock once all-in breakeven is crossed.
-   - Zero early cashout fee leakage on standard `3F` and `50F` slips — cashout is strictly reserved for `15x–100x+` asymmetric moonshots.
-3. **Learn & Evolve 24/7 in the Cloud (Recursive Self-Improvement):**
-   - Every active cycle captures live pre-match odds snapshots to measure whether early odds or matchday odds pay better (**CLV — Closing Line Value**).
-   - Twice daily, Jac's **Cloud LLM RSI Scientist** audits the entire SQLite ledger, exposes hidden leaks (such as underperforming leagues), and proposes new high-asymmetry profit innovations toward our long-term compounding mission.
+[Live Dashboard](https://amoakoh22.github.io/Jac/) · [Daily AI Quant Brief](docs/RSI_DAILY_BRIEF.md) · [Strategy Edge Audit](docs/STRATEGY_EDGE_AUDIT.md) · [Security Policy](SECURITY.md)
 
 ---
 
-## System Architecture
+## Overview
+
+Jac runs 24/7 on GitHub Actions to research European football markets, execute risk-guarded positions, track pre-match odds movement, and publish every deposit, fee, active slip, and settled outcome transparently to an open SQLite ledger and live dashboard.
+
+- **Transparent Accounting:** Every transaction — including initial deposits and cloud billing overhead — is recorded in [`data/syndicate_ledger.sqlite`](data/syndicate_ledger.sqlite) and rendered live at [amoakoh22.github.io/Jac](https://amoakoh22.github.io/Jac/).
+- **Hard Risk Guardrails:** Enforces an immutable liquid cash floor (`GHS 120.00`), a `15%` equity drawdown brake, a permanent `GHS 250.00` principal lock after breakeven, a `12%` single-slip stake cap, and `0%` match overlap across concurrent slips.
+- **Automated Self-Calibration & Evals:** Collects longitudinal pre-match odds snapshots across 7 lead-time windows, runs a twice-daily Cloud LLM Quant Scientist (`Gemini`), gates every parameter change through `57` unit tests + a 4-pillar Agent Eval suite, and rolls back automatically on any regression.
+
+---
+
+## Architecture
 
 ```mermaid
-flowchart LR
-    GAS["Google Apps Script\n(15m Trigger)"] -->|workflow_dispatch| GATE["Zero-Chromium Gate\n(check_wakeup_gate.py)"]
-    GATE -->|Active Window / Open Slot| L1["Layer 1: Live Execution Engine\n(GitHub Actions + Playwright)"]
-    L1 --> CLV["CLV Odds-Drift Collector\n(clv_odds_tracker.js)"]
-    L1 --> EVO["Empirical Circuit Breaker\n(edge_evolution_engine.js)"]
-    EVO --> PS["Autonomous 3F Push-Shield\n(autonomous_push_shield.js)"]
-    PS --> EXEC["Risk-Guarded Executor\n(execute_vetted_queue.js)"]
-    EXEC --> DB[("SQLite Ledger\n& JSON Telemetry")]
-    DB --> PAGES["Public Live Dashboard\n(GitHub Pages)"]
-    DB -->|2x Daily Audit| L2["Layer 2: Cloud LLM RSI Scientist\n(Gemini 3.8 Flash)"]
-    L2 -->|Daily Quant Brief & HIGH Alerts| BRIEF["docs/RSI_DAILY_BRIEF.md\n& GitHub Issues"]
-    BRIEF -.->|Verified Upgrades| L1
+flowchart TD
+    GAS["Google Apps Script 15m Trigger"] --> GATE["Zero-Chromium Wakeup Gate"]
+    GATE --> L1["Layer 1: 24/7 Cloud Execution Engine"]
+    L1 --> CLV["CLV Pre-Match Odds Tracker"]
+    L1 --> EVO["Empirical Circuit Breaker & League Filter"]
+    EVO --> PS["Mode-C 3F Push-Shield Scanner"]
+    PS --> EXEC["Risk-Guarded Order Executor"]
+    EXEC --> DB[("Public SQLite Ledger")]
+    DB --> PAGES["Live GitHub Pages Dashboard"]
+    DB --> L2["Layer 2: 2x Daily Cloud LLM RSI Scientist"]
+    L2 --> IMP["Bounded Auto-Implementer & 4-Pillar Evals"]
+    IMP --> CFG["Live Strategy Config"]
+    CFG --> PS
 ```
 
 ---
 
-## Core Strategy & Transparent Ledger
+## Active Strategies
 
-All figures are audited directly from [`data/syndicate_ledger.sqlite`](data/syndicate_ledger.sqlite) and [`docs/STRATEGY_EDGE_AUDIT.md`](docs/STRATEGY_EDGE_AUDIT.md):
-
-| Strategy Bucket | Current Role | Cashout Policy | Key Mechanism |
-| :--- | :--- | :--- | :--- |
-| **3F Tier-1 Integer Push-Shield** (`Under 4.0`) | **Core Proven Edge** (`10W–2L`, `+53.0%` ROI) | Hold to 100% settlement (`0%` vig leak) | Integer push immunity + `<= 30h` vig-cliff filter + `2–3` disjoint slots |
-| **50F `@ 1.01` Full-Ride** | User-Directed Asymmetry Test | Hold to 100% settlement (full profit proof) | `0%` overlap with active slips; tracked transparently |
-| **Legacy Blind Jackpot Scanners** | **Decommissioned (Dec 7)** | `>= 15x` profit-lock only | Replaced after `-80.5%` ROI post-mortem |
+| Bucket | Structure | Markets | Settlement Policy | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mode-C 3F Push-Shield** | 3-match European Tier-1 slips (`1.65x–2.00x`) | Integer lines: `Under 4.0`, `Under 5.0`, `Over 2.0` (exact line refunds) | Hold to 100% settlement (`0%` cashout fee leak) | **Core Edge** (`10W–2L`, `+53.0%` ROI) |
+| **50F Full-Ride** | 50-match low-odds football slips (`~1.64x`) | `Underdog to Win Both Halves: No @ 1.01` | Hold to 100% settlement (full empirical proof) | **Active Parallel Test** (`2/2` settled WON) |
+| **Asymmetric Moonshots** | High-multiplier slips (`>= 15x / 100x+`) | Strict `>= 98%` RTP filter | Profit-lock cashout enabled (`>= 3.5x` stake) | **Decommissioned** (Dec 7 doctrine pivot) |
 
 ---
 
-## Repository Map
+## Repository Structure
 
 ```text
 Jac/
 ├── .github/workflows/
-│   ├── syndicate_24_7_cron.yml   # Layer 1: 24/7 execution, monitoring, CLV & dashboard sync
-│   └── jac_rsi_scientist.yml     # Layer 2: 2x daily Cloud LLM RSI Scientist (Gemini 3.8 Flash)
+│   ├── syndicate_24_7_cron.yml      # Layer 1: 24/7 monitoring, CLV capture, execution & Pages sync
+│   └── jac_rsi_scientist.yml        # Layer 2: 2x daily Cloud LLM RSI audit, auto-promoter & evals
+├── data/
+│   ├── jac_core_doctrine.json       # Immutable risk floors & strategy rules (anti-drift anchor)
+│   ├── rsi_strategy_config.json     # Live bounded strategy parameters evolved by Cloud RSI
+│   ├── agent_eval_scorecard.json    # Latest 4-pillar Agent Eval & anti-drift scorecard
+│   ├── clv_timing_research.json     # Cross-sectional & longitudinal pre-match vig/CLV study
+│   └── syndicate_ledger.sqlite      # Public audited SQLite ledger
 ├── syndicate/
-│   ├── edge_evolution_engine.js  # Empirical survival auditor, league auto-ban & circuit breaker
-│   ├── clv_odds_tracker.js       # Longitudinal pre-match odds-drift & vig-cliff collector
-│   ├── autonomous_push_shield.js # Zero-overlap Tier-1 3F Push-Shield discovery engine
-│   ├── execute_vetted_queue.js   # Risk-guarded SportyBet order executor
-│   ├── monitor_syndicate_bets.js # Live settlement & multiplier-aware cashout monitor
-│   ├── rsi_scientist.js          # Cloud LLM RSI Scientist (recursive memory & safety wall)
-│   └── render_syndicate_terminal.py # Public GitHub Pages dashboard generator
-├── data/                         # Public SQLite ledger, heuristics, CLV & RSI archives (0 secrets)
-├── docs/                         # Edge Audit, RSI Daily Brief, Handover Runbook & Post-Mortems
-├── test/                         # Automated Node.js test suite (52/52 passing)
-├── SECURITY.md                   # Public security policy & secret isolation guarantee
-└── LICENSE                       # MIT License
+│   ├── autonomous_push_shield.js    # Mode-C 3F integer push-shield discovery engine
+│   ├── execute_vetted_queue.js      # Hard-guarded order placement executor
+│   ├── monitor_syndicate_bets.js    # Live settlement & multiplier-aware cashout monitor
+│   ├── clv_odds_tracker.js          # Zero-Chromium pre-match odds-drift collector
+│   ├── edge_evolution_engine.js     # Empirical survival auditor & circuit breaker
+│   ├── rsi_scientist.js             # Cloud LLM Quant Scientist (Gemini API)
+│   ├── rsi_auto_implementer.js      # Test- & eval-gated parameter promoter with atomic rollback
+│   ├── run_agent_evals.js           # 4-pillar Agent Evals & adversarial trap benchmark
+│   └── render_syndicate_terminal.py # Static HTML generator for GitHub Pages
+├── docs/                            # Strategy Audit, RSI Daily Brief, Post-Mortem & Runbook
+└── test/                            # Automated Node.js unit & eval test suite
 ```
 
 ---
 
-## Key Documentation
-
-- **[Live Public Dashboard (GitHub Pages)](https://amoakoh22.github.io/Jac/)** — Plain-English live wallet, active tickets, and AI Scientist brief
-- **[Cloud LLM RSI Daily Quant Brief](docs/RSI_DAILY_BRIEF.md)** — Latest autonomous adversarial audit from Gemini 3.8 Flash
-- **[Strategy Edge Audit & Institutional Memory](docs/STRATEGY_EDGE_AUDIT.md)** — Empirical win rates, CLV vig-cliff proof, and permanent rules
-- **[Dec 7 Post-Mortem Doctrine](docs/POST_MORTEM_REFLECTION_DEC7.md)** — The 5 non-negotiable operating laws governing Jac
-- **[24/7 Handover & Cold-Start Runbook](docs/HANDOVER_RUNBOOK.md)** — Complete operations & disaster-recovery playbook
-
----
-
-## Local Verification & Quickstart
+## Quickstart
 
 ```bash
-git clone https://github.com/amoakoh22/Jac.git && cd Jac
+git clone https://github.com/amoakoh22/Jac.git
+cd Jac
 npm ci
-npm test                          # Runs the full unit & guardrail test suite
-node syndicate/rsi_scientist.js --dry-run
+npm test                 # Run unit & guardrail tests
+npm run eval:strict      # Run 4-pillar Agent Evals & anti-drift suite
+```
+
+Dry-run the scanners locally without placing live orders:
+
+```bash
 node syndicate/autonomous_push_shield.js --dry-run
+node syndicate/rsi_scientist.js --dry-run
 ```
 
 ---
 
-## Security & Responsible Research Notice
+## Documentation
 
-- **Zero Credentials in Git:** All account credentials, session tokens, and API keys (`SPORTYBET_PHONE`, `SPORTYBET_PASSWORD`, `JACK_AUTHENTICATED_STATE_JSON`, `GEMINI_API_KEY`) live exclusively inside encrypted GitHub Secrets. See [SECURITY.md](SECURITY.md).
-- **Disclaimer:** This repository is an open-source quantitative research and software engineering project published for educational transparency. Sports betting carries real financial risk; never wager money you cannot afford to lose.
+- [Live Audited Dashboard](https://amoakoh22.github.io/Jac/)
+- [Daily Cloud AI Quant Brief](docs/RSI_DAILY_BRIEF.md)
+- [Strategy Edge Audit](docs/STRATEGY_EDGE_AUDIT.md)
+- [Dec 7 Post-Mortem Doctrine](docs/POST_MORTEM_REFLECTION_DEC7.md)
+- [24/7 Operations & Handover Runbook](docs/HANDOVER_RUNBOOK.md)
+- [Contributing Guide](CONTRIBUTING.md)
+
+---
+
+## Security & Disclaimer
+
+All credentials, session states, and API keys are stored exclusively in encrypted GitHub Actions Secrets and never committed to git. See [SECURITY.md](SECURITY.md).
+
+This repository is an open-source quantitative research and software engineering project published for transparency. Sports wagering carries real financial risk; never risk capital you cannot afford to lose.
