@@ -141,6 +141,7 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
     repo_code_files: syndicateFiles.sort(),
+    live_rsi_strategy_config: safeReadJson(path.join(ROOT_DIR, 'data', 'rsi_strategy_config.json'), {}),
     prior_rsi_memory: priorSummaries,
   };
 }
@@ -155,6 +156,7 @@ function buildScientistPrompt(packet) {
     '  3. RESPECT FULL-RIDE MANDATE: NEVER recommend cashing out 3F Push-Shields or 50F @ 1.01 slips. Cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
     '  4. HARD SAFETY INVARIANT: NEVER recommend weakening LIQUID_CASH_FLOOR (120 GHS), PROFIT_LOCK_FLOOR (15% drawdown brake / 250 GHS post-breakeven lock), or the 12% single-ticket cap.',
     '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — evaluate whether prior hypotheses gained or lost support in new settled data.',
+    '  6. AUTONOMOUS SELF-IMPLEMENTATION: You may populate "autonomous_config_patch" (with "apply_now": true) whenever empirical evidence justifies evolving live_rsi_strategy_config.strategy (allowed keys: stake_ghs [5..20], min_betradar_single_ev [0.980..0.992], min_leg_odds [1.08..1.22], max_leg_odds [1.20..1.40], min_combined_odds [1.30..1.85], max_slots_weekend [1..3], max_slots_midweek [1..2], min_kickoff_lead_hours [0.75..12], max_horizon_hours [6..36], priority_leagues[], extra_banned_leagues[]). Our automated cloud test-gate (syndicate/rsi_auto_implementer.js) will validate, run npm test, and auto-deploy safe patches directly to production.',
     '',
     'Analyze the live empirical telemetry JSON below and respond with ONLY valid JSON (no markdown fences) matching this exact schema:',
     '{',
@@ -167,6 +169,10 @@ function buildScientistPrompt(packet) {
     '  "new_edge_hypotheses": [',
     '    { "title": "hypothesis name", "market_or_mechanism": "specific SportyBet market/rule", "why_it_could_work": "quantitative rationale", "how_to_backtest": "exact data/SQL test before risking money" }',
     '  ],',
+    '  "autonomous_config_patch": {',
+    '    "apply_now": false,',
+    '    "rationale": "why this live parameter evolution improves expected profit"',
+    '  },',
     '  "proposed_code_upgrades": [',
     '    { "file": "syndicate/...", "change": "exact code/rule improvement", "expected_ev_impact": "quantified impact", "requires_human_approval": true }',
     '  ],',

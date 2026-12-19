@@ -67,15 +67,41 @@ const CONFIG = Object.freeze({
   MAX_SLOTS_MIDWEEK: 2,                  // Mon-Thu
 });
 
+const STRATEGY_CONFIG_PATH = path.join(ROOT_DIR, 'data', 'rsi_strategy_config.json');
+
+function loadLiveStrategyConfig() {
+  let overrides = {};
+  try {
+    if (fs.existsSync(STRATEGY_CONFIG_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(STRATEGY_CONFIG_PATH, 'utf8'));
+      overrides = parsed?.strategy || {};
+    }
+  } catch {}
+  return {
+    stakeGhs: Number(overrides.stake_ghs || CONFIG.STAKE_GHS),
+    minBetradarEv: Number(overrides.min_betradar_single_ev || CONFIG.MIN_BETRADAR_SINGLE_EV),
+    minLegOdds: Number(overrides.min_leg_odds || CONFIG.MIN_LEG_ODDS),
+    maxLegOdds: Number(overrides.max_leg_odds || CONFIG.MAX_LEG_ODDS),
+    minCombinedOdds: Number(overrides.min_combined_odds || CONFIG.MIN_COMBINED_ODDS),
+    maxSlotsWeekend: Number(overrides.max_slots_weekend || CONFIG.MAX_SLOTS_WEEKEND),
+    maxSlotsMidweek: Number(overrides.max_slots_midweek || CONFIG.MAX_SLOTS_MIDWEEK),
+    minKickoffLeadHours: Number(overrides.min_kickoff_lead_hours || (CONFIG.MIN_KICKOFF_LEAD_MS / 3600000)),
+    maxHorizonHours: Number(overrides.max_horizon_hours || (CONFIG.MAX_HORIZON_MS / 3600000)),
+    priorityLeagues: Array.isArray(overrides.priority_leagues) ? overrides.priority_leagues : ['LaLiga', 'Premier League', 'Serie A', 'Championship'],
+    extraBannedLeagues: Array.isArray(overrides.extra_banned_leagues) ? overrides.extra_banned_leagues : ['Eredivisie'],
+  };
+}
+
 function getDynamicHorizonWindow() {
+  const liveCfg = loadLiveStrategyConfig();
   const clvPath = path.join(ROOT_DIR, 'data', 'clv_timing_research.json');
   try {
     if (fs.existsSync(clvPath)) {
       const clv = JSON.parse(fs.readFileSync(clvPath, 'utf8'));
       const pol = clv?.rsi_entry_timing_policy;
-      if (pol && Number(pol.recommended_min_hours) > 0 && Number(pol.recommended_max_hours) > Number(pol.recommended_min_hours)) {
+      if (pol && String(pol.mode || '').startsWith('RSI_LONGITUDINAL_') && Number(pol.recommended_min_hours) > 0 && Number(pol.recommended_max_hours) > Number(pol.recommended_min_hours)) {
         return {
-          mode: pol.mode || 'RSI_CLV',
+          mode: pol.mode,
           minLeadMs: Number(pol.recommended_min_hours) * 3600 * 1000,
           maxHorizonMs: Number(pol.recommended_max_hours) * 3600 * 1000,
         };
@@ -83,15 +109,15 @@ function getDynamicHorizonWindow() {
     }
   } catch {}
   return {
-    mode: 'CROSS_SECTIONAL_VIG_CLIFF_30H',
-    minLeadMs: CONFIG.MIN_KICKOFF_LEAD_MS,
-    maxHorizonMs: CONFIG.MAX_HORIZON_MS,
+    mode: 'RSI_STRATEGY_CONFIG',
+    minLeadMs: liveCfg.minKickoffLeadHours * 3600 * 1000,
+    maxHorizonMs: liveCfg.maxHorizonHours * 3600 * 1000,
   };
 }
 
-function getMaxSlotsForDate(now = new Date()) {
+function getMaxSlotsForDate(now = new Date(), liveCfg = loadLiveStrategyConfig()) {
   const dow = now.getUTCDay(); // 0=Sun, 5=Fri, 6=Sat
-  return (dow === 0 || dow === 5 || dow === 6) ? CONFIG.MAX_SLOTS_WEEKEND : CONFIG.MAX_SLOTS_MIDWEEK;
+  return (dow === 0 || dow === 5 || dow === 6) ? liveCfg.maxSlotsWeekend : liveCfg.maxSlotsMidweek;
 }
 
 function loadActiveState(dbPath = DB_PATH, queuePath = QUEUE_PATH) {
@@ -203,6 +229,12 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
   const seen = new Set();
   const cands = [];
 
+  const liveCfg = loadLiveStrategyConfig();
+  const minOdds = liveCfg.minLegOdds;
+  const maxOdds = liveCfg.maxLegOdds;
+  const minEv = liveCfg.minBetradarEv;
+  const prioSet = new Set((liveCfg.priorityLeagues || []).map(x => String(x).toLowerCase()));
+
   for (let i = 0; i < TIER1_PUSH_SHIELD_TOURNAMENTS.length; i += 4) {
     const chunk = TIER1_PUSH_SHIELD_TOURNAMENTS.slice(i, i + 4);
     const body = chunk.map(tid => ({ sportId: 'sr:sport:1', marketId: '18', tournamentId: [[tid]] }));
@@ -245,11 +277,14 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
           const uOdds = parseFloat(under.odds);
           const oOdds = parseFloat(over.odds);
           const pWin = parseFloat(under.probability || 0);
-          if (!(uOdds >= CONFIG.MIN_LEG_ODDS && uOdds <= CONFIG.MAX_LEG_ODDS)) continue;
+          if (!(uOdds >= minOdds && uOdds <= maxOdds)) continue;
           if (!(pWin > 0 && pWin < 1)) continue;
 
-          const singleEv = pWin * uOdds;
-          if (singleEv < CONFIG.MIN_BETRADAR_SINGLE_EV) continue;
+          const rawEv = pWin * uOdds;
+          if (rawEv < minEv) continue;
+          const isPriority = prioSet.has(league.toLowerCase());
+          // Small +0.0015 ranking bonus for empirically proven priority leagues (LaLiga/EPL/Serie A/Championship)
+          const singleEv = rawEv + (isPriority ? 0.0015 : 0);
 
           cands.push({
             eventId: ev.eventId,
@@ -261,7 +296,9 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
             uOdds,
             oOdds,
             pWin,
+            rawEv,
             singleEv,
+            isPriority,
           });
         }
       }
@@ -289,6 +326,7 @@ function stampScanMetadata(report, now, note) {
 }
 
 async function runAutonomousPushShield({ queueMode = false, now = new Date() } = {}) {
+  const liveCfg = loadLiveStrategyConfig();
   const report = buildEdgeEvolutionReport(DB_PATH, now);
   if (report.circuit_breaker.active) {
     const msg = `CIRCUIT_BREAKER_PAUSED: ${report.circuit_breaker.reason}`;
@@ -298,7 +336,7 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
   }
 
   const state = loadActiveState(DB_PATH, QUEUE_PATH);
-  const maxSlots = getMaxSlotsForDate(now);
+  const maxSlots = getMaxSlotsForDate(now, liveCfg);
   if (state.activePushShieldSlots >= maxSlots) {
     const msg = `SLOTS_FULL: ${state.activePushShieldSlots}/${maxSlots} Push-Shield slots already active`;
     console.log(`[AutoPushShield] ${msg}`);
@@ -309,14 +347,15 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
   const rc = state.queueObj.risk_controls || {};
   const totalEquity = Math.round((state.balance + state.inPlayStake) * 100) / 100;
   const { effectiveFloor } = computeEffectiveFloor(rc, totalEquity);
+  const stakeGhs = liveCfg.stakeGhs;
 
-  if (state.balance - CONFIG.STAKE_GHS < CONFIG.LIQUID_CASH_FLOOR) {
-    const msg = `LIQUID_FLOOR_HOLD: balance GHS ${state.balance.toFixed(2)} - ${CONFIG.STAKE_GHS.toFixed(2)} < ${CONFIG.LIQUID_CASH_FLOOR.toFixed(2)}`;
+  if (state.balance - stakeGhs < CONFIG.LIQUID_CASH_FLOOR) {
+    const msg = `LIQUID_FLOOR_HOLD: balance GHS ${state.balance.toFixed(2)} - ${stakeGhs.toFixed(2)} < ${CONFIG.LIQUID_CASH_FLOOR.toFixed(2)}`;
     console.log(`[AutoPushShield] ${msg}`);
     return { ok: true, action: 'HOLD', reason: msg };
   }
-  if (totalEquity - CONFIG.STAKE_GHS < effectiveFloor) {
-    const msg = `PROFIT_LOCK_HOLD: equity GHS ${totalEquity.toFixed(2)} - ${CONFIG.STAKE_GHS.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`;
+  if (totalEquity - stakeGhs < effectiveFloor) {
+    const msg = `PROFIT_LOCK_HOLD: equity GHS ${totalEquity.toFixed(2)} - ${stakeGhs.toFixed(2)} < floor ${effectiveFloor.toFixed(2)}`;
     console.log(`[AutoPushShield] ${msg}`);
     return { ok: true, action: 'HOLD', reason: msg };
   }
@@ -334,13 +373,14 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
   const bannedSet = new Set([
     ...(report.static_banned_leagues || []),
     ...(report.auto_banned_leagues || []),
+    ...(liveCfg.extraBannedLeagues || []),
   ]);
 
   const candidates = await fetchLiveUnder4Candidates(state, bannedSet, now);
-  const picked = selectBestDisjointTriple(candidates, CONFIG.MIN_COMBINED_ODDS);
+  const picked = selectBestDisjointTriple(candidates, liveCfg.minCombinedOdds);
 
   if (!picked) {
-    const msg = `NO_ELITE_TRIPLE: found ${candidates.length} qualifying U4.0 legs (>=98.5% EV) — holding cash`;
+    const msg = `NO_ELITE_TRIPLE: found ${candidates.length} qualifying U4.0 legs (>=${(liveCfg.minBetradarEv * 100).toFixed(1)}% EV) — holding cash`;
     console.log(`[AutoPushShield] ${msg}`);
     stampScanMetadata(report, now, msg);
     return { ok: true, action: 'HOLD', reason: msg, candidatesCount: candidates.length };
@@ -356,8 +396,8 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
     id: ticketId,
     title: `Autonomous 3F Push-Shield Slot #${slotNum} (${shortMatches} Under 4.0)`,
     status: 'QUEUED',
-    stake_ghs: CONFIG.STAKE_GHS,
-    min_combined_odds: Math.max(CONFIG.MIN_COMBINED_ODDS, Math.round((picked.combOdds - 0.05) * 100) / 100),
+    stake_ghs: stakeGhs,
+    min_combined_odds: Math.max(liveCfg.minCombinedOdds, Math.round((picked.combOdds - 0.05) * 100) / 100),
     estimated_ev: Math.round(picked.combEv * 1000) / 1000,
     expires_utc: expiresUtc,
     tactical_rationale: `Autonomously discovered & self-calibrated by Jac Edge Evolution Engine (U4.0 survival ${(report.circuit_breaker.u4_survival_rate * 100).toFixed(1)}% on N=${report.circuit_breaker.u4_sample_size}; avg Betradar single-leg EV ${(picked.avgEv * 100).toFixed(2)}%; 0% overlap; staggered across ${(picked.spanMs / 3600000).toFixed(1)}h).`,

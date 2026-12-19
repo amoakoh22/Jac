@@ -37,3 +37,38 @@ test('rsi_scientist parses fenced JSON, enforces safety invariants, and renders 
   assert.match(md, /Core 3F edge is working/);
   assert.match(md, /Test Under 3.0/);
 });
+
+test('rsi_auto_implementer promotes valid bounded patches and blocks unsafe out-of-bounds overrides', () => {
+  const { validateAndSanitizePatch } = require('../syndicate/rsi_auto_implementer');
+  const cur = {
+    stake_ghs: 10,
+    min_betradar_single_ev: 0.985,
+    min_leg_odds: 1.11,
+    max_leg_odds: 1.28,
+    min_combined_odds: 1.38,
+    max_slots_weekend: 3,
+    max_slots_midweek: 2,
+    min_kickoff_lead_hours: 1.5,
+    max_horizon_hours: 30,
+    priority_leagues: ['LaLiga'],
+    extra_banned_leagues: ['Eredivisie'],
+  };
+
+  const res = validateAndSanitizePatch({
+    apply_now: true,
+    stake_ghs: 15,                 // valid within [5, 20]
+    min_betradar_single_ev: 0.988, // valid within [0.980, 0.992]
+    max_slots_weekend: 10,         // INVALID (>3) -> rejected
+    liquid_cash_floor: 0,          // IMMUTABLE -> rejected
+    extra_banned_leagues: ['Ligue 1', 'Ligue 2'], // auto-preserves Eredivisie
+  }, cur);
+
+  assert.equal(res.hasChanges, true);
+  assert.equal(res.applied.stake_ghs, 15);
+  assert.equal(res.applied.min_betradar_single_ev, 0.988);
+  assert.equal(res.applied.max_slots_weekend, undefined);
+  assert.equal(res.applied.liquid_cash_floor, undefined);
+  assert.ok(res.applied.extra_banned_leagues.includes('Eredivisie'));
+  assert.ok(res.applied.extra_banned_leagues.includes('Ligue 1'));
+  assert.ok(res.rejected.length >= 2);
+});
