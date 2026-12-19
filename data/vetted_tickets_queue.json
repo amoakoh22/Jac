@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1899,6 +1899,51 @@
       "live_odds": 1.64,
       "potential_win": 32.89,
       "result_note": "Placed 922C2U @ 1.64x -> GHS 32.89"
+    },
+    {
+      "id": "TACTICAL_20261219_WKND_PUSH_SHIELD",
+      "title": "Weekend 3F Defensive Push-Shield (Burnley/Stoke, AC Milan/Como, Alaves/Elche Under 4.0)",
+      "status": "QUEUED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.6,
+      "estimated_ev": 0.99,
+      "expires_utc": "2026-12-19T14:45:00Z",
+      "tactical_rationale": "0% overlap with 960QWE & 922C2U; 100% integer Under 4.0 push-shielded (10W-2L proven core edge, +GHS 26.94, +53.0% ROI). Highest-RTP (96.2%-96.5%) Tier-1 structured fixtures staggered across Sat 15:00Z -> Sat 17:00Z -> Sun 17:30Z (22h clean pre-Leg-3 cashout window); bypassed Sunderland/Palace due to midweek EFL Cup rematch filter.",
+      "legs": [
+        {
+          "eventId": "sr:match:72340180",
+          "matchName": "Burnley vs Stoke",
+          "league": "Championship",
+          "kickoff_gmt": "2026-12-19 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.14
+        },
+        {
+          "eventId": "sr:match:71945498",
+          "matchName": "AC Milan vs Como 1907",
+          "league": "Serie A",
+          "kickoff_gmt": "2026-12-19 17:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.17
+        },
+        {
+          "eventId": "sr:match:72478786",
+          "matchName": "Alaves vs Elche CF",
+          "league": "LaLiga",
+          "kickoff_gmt": "2026-12-20 17:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.15
+        }
+      ]
     }
   ]
 }
