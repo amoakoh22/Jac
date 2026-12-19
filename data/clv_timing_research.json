@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T14:39:01.134Z",
+  "updated_utc": "2026-12-19T14:40:48.216Z",
   "total_snapshots": 80,
   "unique_matches_tracked": 60,
   "cross_sectional_by_bucket": {
@@ -48,9 +48,9 @@
     "T_0_2H_CLOSE": {
       "n": 16,
       "avg_u4_odds": 1.3331,
-      "avg_two_way_rtp": 0.9616,
-      "avg_u4_ev": 0.9823,
-      "elite_ev_pct": 0.3125
+      "avg_two_way_rtp": 0.9617,
+      "avg_u4_ev": 0.9822,
+      "elite_ev_pct": 0.25
     }
   },
   "longitudinal_clv_vs_close": {
@@ -69,8 +69,8 @@
     "T_2_6H_vs_CLOSE": {
       "paired_matches": 10,
       "avg_odds_delta_early_minus_close": -0.009,
-      "avg_ev_delta_early_minus_close": 0,
-      "avg_rtp_delta_early_minus_close": -0.0003,
+      "avg_ev_delta_early_minus_close": 0.0002,
+      "avg_rtp_delta_early_minus_close": -0.0005,
       "early_higher_odds_pct": 0.4,
       "close_higher_odds_pct": 0.3
     }
