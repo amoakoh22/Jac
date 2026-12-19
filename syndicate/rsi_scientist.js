@@ -142,7 +142,9 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
     repo_code_files: syndicateFiles.sort(),
+    immutable_core_doctrine: safeReadJson(path.join(ROOT_DIR, 'data', 'jac_core_doctrine.json'), {}),
     live_rsi_strategy_config: safeReadJson(path.join(ROOT_DIR, 'data', 'rsi_strategy_config.json'), {}),
+    latest_agent_eval_scorecard: safeReadJson(path.join(ROOT_DIR, 'data', 'agent_eval_scorecard.json'), {}),
     prior_rsi_memory: priorSummaries,
   };
 }

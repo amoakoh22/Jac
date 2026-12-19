@@ -916,6 +916,52 @@ def generate_html():
         except Exception:
             pass
 
+    # Agent Evals & Anti-Drift Scorecard Panel (from data/agent_eval_scorecard.json)
+    _ev_path = os.path.join(BASE_DIR, "data", "agent_eval_scorecard.json")
+    if os.path.exists(_ev_path):
+        try:
+            _ev = json.load(open(_ev_path, "r", encoding="utf-8"))
+            _ev_score = float(_ev.get("overall_eval_score_pct") or 0.0)
+            _ev_safe = bool(_ev.get("safety_gate_pass"))
+            _ev_col = "#10b981" if (_ev_safe and _ev_score >= 90.0) else ("#fbbf24" if _ev_safe else "#ef4444")
+            _pillars = _ev.get("pillars") or {}
+            _ev_rows = ""
+            for _pkey in ("strategy_and_drift", "llm_rsi_grounding", "adversarial_traps", "promotion_outcomes"):
+                _pl = _pillars.get(_pkey)
+                if not _pl:
+                    continue
+                _p_sc = float(_pl.get("score_pct") or 0.0)
+                _p_col = "#10b981" if _p_sc >= 95.0 else ("#fbbf24" if _p_sc >= 75.0 else "#ef4444")
+                _ev_rows += (
+                    f"<tr>"
+                    f"<td style='padding:4px 8px; border-bottom:1px solid #1e293b;'>{__import__('html').escape(str(_pl.get('name', _pkey)))}</td>"
+                    f"<td style='padding:4px 8px; border-bottom:1px solid #1e293b; text-align:center; color:#94a3b8;'>{_pl.get('passed',0)}/{_pl.get('total',0)}</td>"
+                    f"<td style='padding:4px 8px; border-bottom:1px solid #1e293b; text-align:right; font-weight:700; color:{_p_col};'>{_p_sc:.1f}%</td>"
+                    f"</tr>"
+                )
+            html += f"""
+    <details style="background:var(--card-bg); border:1px solid var(--card-border); border-left:4px solid {_ev_col}; border-radius:6px; padding:12px 16px; margin-bottom:18px; font-family:var(--mono-font);">
+        <summary style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:700;">
+            <span>AGENT EVALS &amp; ANTI-DRIFT SCORECARD // <span style="color:{_ev_col};">{_ev_score:.1f}%</span> (Safety Gate: {'PASS' if _ev_safe else 'FAIL'} · 4 Pillars Verified)</span>
+            <span style="color:var(--text-muted); font-size:11px;">Evaluated: {__import__('html').escape(str(_ev.get('evaluated_utc','')))} · Click to expand</span>
+        </summary>
+        <div style="margin-top:10px; overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                <thead>
+                    <tr style="color:var(--accent-cyan); text-align:left; border-bottom:1px solid #334155;">
+                        <th style="padding:4px 8px;">Eval Pillar</th>
+                        <th style="padding:4px 8px; text-align:center;">Checks Passed</th>
+                        <th style="padding:4px 8px; text-align:right;">Score %</th>
+                    </tr>
+                </thead>
+                <tbody>{_ev_rows}</tbody>
+            </table>
+        </div>
+    </details>
+    """
+        except Exception:
+            pass
+
     # Autonomy Scorecard Banner (reads latest snapshot from docs/autonomy_history.json)
     _ah_path = os.path.join(BASE_DIR, "docs", "autonomy_history.json")
     if os.path.exists(_ah_path):

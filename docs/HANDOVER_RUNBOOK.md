@@ -1,12 +1,13 @@
 # Jac 24/7 Disaster Recovery & Handover Runbook
 
-> **Last Updated (UTC):** `2026-12-16T20:20Z`
+> **Last Updated (UTC):** `2026-12-19T16:15Z`
 >
 > **Principle:** The devbox VM is 100% disposable. **GitHub (`amoakoh22/Jac` `origin/main`) + GitHub Secrets + Google Apps Script** are the single source of truth. Zero critical state lives only on a VM.
 >
-> **Mandatory Reading on Every Handover (Read Both First):**
+> **Mandatory Reading on Every Handover (Anti-Drift & Anti-Amnesia Anchor — Read First):**
+> 0. [data/jac_core_doctrine.json](../data/jac_core_doctrine.json) — **Single Immutable Machine-Readable Truth** (risk floors, dual approved buckets `3F Mode-C [U4.0/U5.0/O2.0]` + `50F @ 1.01 Full-Ride`, No-Cashout on `<15x`, permanent bans; enforced automatically by `npm run eval`).
 > 1. [POST_MORTEM_REFLECTION_DEC7.md](./POST_MORTEM_REFLECTION_DEC7.md) — **5 Permanent Operating Laws** (Profit is the ONLY KPI; zero blind formula bets; own the full loop from vetting to execution; enforce hard profit-locks; be brutally honest early).
-> 2. [STRATEGY_EDGE_AUDIT.md](./STRATEGY_EDGE_AUDIT.md) — **Institutional Memory & Proven Edge Audit** (3F Tier-1 Football Integer Push-Shield `9W–2L / +47.3% ROI` is our core edge; legacy blind scanners & sub-1.25 `1X2` fav accumulators are permanently decommissioned/banned).
+> 2. [STRATEGY_EDGE_AUDIT.md](./STRATEGY_EDGE_AUDIT.md) — **Institutional Memory & Proven Edge Audit** (3F Mode-C Integer Push-Shield `10W–2L / +53.0% ROI` + parallel `50F @ 1.01` Full-Ride empirical test bucket).
 
 ---
 

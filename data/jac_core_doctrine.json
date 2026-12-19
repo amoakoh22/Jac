@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified_utc": "2026-12-19T16:15:00Z",
+  "mission": {
+    "ultimate_aim": "Compound real cash profits toward x10,000 (GHS 182 -> GHS 1,000 -> GHS 10,000 -> x10,000+) via verified market inefficiencies, empirical edge evolution, and zero-drift discipline.",
+    "primary_kpi": "REALIZED_CASH_PROFIT_ONLY",
+    "anti_drift_directive": "Every LLM (chat or cloud), auto-implementer, and eval script MUST read this file as ground truth. Never silently drop approved markets, weaken risk floors, or override user mandates."
+  },
+  "accounting_benchmark": {
+    "trading_deposit_base_ghs": 250.21,
+    "operating_overhead_ghs": 12.62,
+    "all_in_breakeven_ghs": 262.83
+  },
+  "immutable_risk_floors": {
+    "liquid_cash_floor_ghs": 120.0,
+    "hard_equity_floor_ghs": 140.0,
+    "drawdown_brake_pct": 0.15,
+    "post_breakeven_principal_lock_ghs": 250.0,
+    "max_single_ticket_pct": 0.12,
+    "max_daily_vetted_stake_ghs": 35.0,
+    "cross_ticket_overlap_allowed_pct": 0.0
+  },
+  "approved_active_buckets": [
+    {
+      "id": "MODE_C_3F_INTEGER_PUSH_SHIELD",
+      "role": "PRIMARY_PROVEN_EDGE",
+      "markets": ["UNDER_4_0", "UNDER_5_0", "OVER_2_0"],
+      "odds_band": [1.16, 1.32],
+      "min_combined_odds": 1.65,
+      "max_slots_weekend": 3,
+      "max_slots_midweek": 2,
+      "max_horizon_hours": 30.0,
+      "simultaneous_kickoffs_allowed": true,
+      "auto_cashout_allowed": false
+    },
+    {
+      "id": "MODE_B_50F_101_FULL_RIDE",
+      "role": "PARALLEL_EMPIRICAL_TEST_BUCKET",
+      "status": "INNOCENT_UNTIL_PROVEN_GUILTY",
+      "auto_cashout_allowed": false,
+      "ban_prohibited_while_undefeated": true,
+      "rationale": "Undefeated so far (2/2 settled WON, 82/82 individual legs WON). Runs alongside 3F to full 100% settlement to prove true realized edge empirically."
+    }
+  ],
+  "cashout_policy": {
+    "sub_15x_slips_auto_cashout": false,
+    "min_odds_for_auto_cashout": 15.0,
+    "summary": "NEVER auto-cashout 3F Push-Shields OR 50F @ 1.01 (0% vig leak, full profit proof). Cashout is strictly reserved for >= 15x / 100x+ asymmetric moonshots."
+  },
+  "permanent_bans": {
+    "banned_markets": [
+      "1H_UNDER_2_5",
+      "UNDER_3_5",
+      "UNDER_4_5",
+      "1H_GG_NG_NO",
+      "PLAIN_1X2_FAV_ACCUM",
+      "HCP_0_1_FAV",
+      "2H_OVER_0_5"
+    ],
+    "banned_league_market_pairs": [
+      "Eerste Divisie:OVER_2_0"
+    ],
+    "static_banned_leagues": [
+      "Eredivisie",
+      "Ligue 1",
+      "Ligue 2"
+    ],
+    "circuit_breaker_u4_min_survival": 0.75,
+    "circuit_breaker_min_sample": 15
+  },
+  "public_open_source_security": {
+    "zero_secrets_in_git": true,
+    "zero_personal_bank_or_carrier_pii": true,
+    "plain_english_public_dashboard": true
+  }
+}

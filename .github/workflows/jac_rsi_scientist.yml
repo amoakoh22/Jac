@@ -45,12 +45,12 @@ jobs:
           fi
           node syndicate/rsi_scientist.js
 
-      - name: Auto-Implement & Test-Gate Validated RSI Strategy Upgrades
-        if: env.HAS_KEY == 'true'
-        env:
-          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
+      - name: Auto-Implement, Test-Gate & Run 4-Pillar Agent Evals
         run: |
-          node syndicate/rsi_auto_implementer.js
+          if [ -n "${{ secrets.GEMINI_API_KEY }}" ]; then
+            node syndicate/rsi_auto_implementer.js
+          fi
+          node syndicate/run_agent_evals.js
 
       - name: Open GitHub Issue on HIGH-Priority Leak or Breakthrough
         if: env.HAS_KEY == 'true'
@@ -70,19 +70,19 @@ jobs:
             fi
           fi
 
-      - name: Refresh Public GitHub Pages Dashboard With Latest RSI Brief
+      - name: Refresh Public GitHub Pages Dashboard With Latest RSI Brief & Eval Scorecard
         run: |
           python3 syndicate/render_syndicate_terminal.py
           cp syndicate/syndicate_terminal.html index.html
           mkdir -p docs
           cp syndicate/syndicate_terminal.html docs/index.html
 
-      - name: Commit & Push Updated RSI Brief, Strategy Config, CLV Telemetry & Dashboard
+      - name: Commit & Push Updated RSI Brief, Strategy Config, Agent Evals, CLV Telemetry & Dashboard
         run: |
           sqlite3 data/syndicate_ledger.sqlite "PRAGMA integrity_check;" | grep -qx "ok"
           git config user.name "Jac RSI Scientist"
           git config user.email "jac-syndicate@users.noreply.github.com"
-          git add data/syndicate_ledger.sqlite data/clv_timing_research.json data/edge_evolution_report.json data/rsi_daily_brief.json data/rsi_strategy_config.json docs/RSI_DAILY_BRIEF.md syndicate/syndicate_terminal.html index.html docs/index.html 2>/dev/null || true
+          git add data/syndicate_ledger.sqlite data/clv_timing_research.json data/edge_evolution_report.json data/rsi_daily_brief.json data/rsi_strategy_config.json data/agent_eval_scorecard.json docs/RSI_DAILY_BRIEF.md syndicate/syndicate_terminal.html index.html docs/index.html 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(rsi-scientist): autonomous LLM quant brief, CLV telemetry & public dashboard sync"
             git pull --rebase -X theirs origin main

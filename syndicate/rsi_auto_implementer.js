@@ -176,14 +176,19 @@ function runAutoImplementer({ dryRun = false, runTests = true, briefPath = BRIEF
   if (runTests) {
     const testRun = spawnSync('npm', ['test', '--silent'], { cwd: ROOT_DIR, encoding: 'utf8' });
     if (testRun.status !== 0) {
-      // Atomic rollback on any test failure
       fs.writeFileSync(configPath, originalRaw, 'utf8');
       console.error('[RSI-AutoImplementer] REGRESSION TEST FAILED — rolled back strategy config automatically.');
-      return { ok: false, action: 'ROLLED_BACK', applied, rejected };
+      return { ok: false, action: 'ROLLED_BACK_TESTS', applied, rejected };
+    }
+    const evalRun = spawnSync('node', ['syndicate/run_agent_evals.js', '--strict'], { cwd: ROOT_DIR, encoding: 'utf8' });
+    if (evalRun.status !== 0) {
+      fs.writeFileSync(configPath, originalRaw, 'utf8');
+      console.error('[RSI-AutoImplementer] AGENT EVAL GATE FAILED — rolled back strategy config automatically.');
+      return { ok: false, action: 'ROLLED_BACK_EVALS', applied, rejected };
     }
   }
 
-  console.log(`[RSI-AutoImplementer] AUTO-PROMOTED & VERIFIED (npm test PASS): ${JSON.stringify(applied)}`);
+  console.log(`[RSI-AutoImplementer] AUTO-PROMOTED & VERIFIED (npm test + Agent Evals PASS): ${JSON.stringify(applied)}`);
   return { ok: true, action: 'PROMOTED', applied, rejected };
 }
 

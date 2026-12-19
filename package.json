@@ -5,6 +5,8 @@
   "main": "syndicate/quant/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
+    "eval": "node syndicate/run_agent_evals.js",
+    "eval:strict": "node syndicate/run_agent_evals.js --strict",
     "quant:dryrun": "node syndicate/quant/index.js --mode=both --dry-run --input=runtime/postmortem_100x_universe.json --fortress-input=runtime/fortress_50fold_99pct_candidates.json"
   },
   "dependencies": {

@@ -87,7 +87,7 @@ jobs:
           AUTO_DEPLOY=1 node syndicate/autonomous_push_shield.js --queue
           AUTO_DEPLOY=1 node syndicate/execute_vetted_queue.js --live
 
-      - name: Update Liveness Status & Render KPI Terminal
+      - name: Update Liveness Status, Agent Evals & Render KPI Terminal
         if: always() && steps.gate.outputs.should_run == 'true'
         run: |
           if [ "${{ steps.engine.outcome }}" = "success" ]; then
@@ -95,6 +95,7 @@ jobs:
           else
             python3 syndicate/update_status.py --source github_actions --cloud-result failed --error "Engine step outcome=${{ steps.engine.outcome }} (check GitHub Actions logs for IP/session block)"
           fi
+          node syndicate/run_agent_evals.js || true
           python3 syndicate/render_syndicate_terminal.py
           cp syndicate/syndicate_terminal.html index.html
           mkdir -p docs
@@ -107,7 +108,7 @@ jobs:
           sqlite3 data/syndicate_ledger.sqlite "PRAGMA integrity_check;" | grep -qx "ok"
           git config user.name "Jac Autonomous Engine"
           git config user.email "jac-syndicate@users.noreply.github.com"
-          git add data/syndicate_ledger.sqlite data/syndicate_heuristics.json data/vetted_tickets_queue.json data/edge_evolution_report.json data/clv_timing_research.json status.json docs/status.json syndicate/syndicate_terminal.html index.html docs/index.html
+          git add data/syndicate_ledger.sqlite data/syndicate_heuristics.json data/vetted_tickets_queue.json data/edge_evolution_report.json data/clv_timing_research.json data/agent_eval_scorecard.json status.json docs/status.json syndicate/syndicate_terminal.html index.html docs/index.html
           if ! git diff --staged --quiet; then
             git commit -m "chore(jac-24-7-cron): live telemetry, ledger & terminal sync"
             git pull --rebase -X theirs origin main
