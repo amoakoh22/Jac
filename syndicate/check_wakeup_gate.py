@@ -122,6 +122,42 @@ def has_vetted_queue_ready(now_utc: dt.datetime):
     return False, ""
 
 
+def has_push_shield_slot_open(now_utc: dt.datetime):
+    """Wake automatically when liquid headroom >= GHS 10 above 120 floor, Push-Shield slots < cap,
+    empirical circuit breaker is GREEN, and >= 6h have passed since any prior empty scan."""
+    rep_path = os.path.join(BASE, "data", "edge_evolution_report.json")
+    if os.path.exists(rep_path):
+        try:
+            rep = json.load(open(rep_path, encoding="utf-8"))
+            if (rep.get("circuit_breaker") or {}).get("active"):
+                return False, ""
+            last_scan = rep.get("last_auto_scan_utc")
+            last_note = str(rep.get("last_auto_scan_note") or "")
+            if last_scan and last_note.startswith("NO_ELITE_TRIPLE"):
+                last_dt = dt.datetime.fromisoformat(last_scan.replace("Z", "+00:00"))
+                if (now_utc - last_dt).total_seconds() < 6 * 3600:
+                    return False, ""
+        except Exception:
+            pass
+
+    if not os.path.exists(DB):
+        return False, ""
+    try:
+        conn = sqlite3.connect(DB)
+        w = conn.execute("SELECT liquid_balance FROM syndicate_wallets ORDER BY id DESC LIMIT 1").fetchone()
+        balance = float(w[0]) if w and w[0] is not None else 0.0
+        active_ps = conn.execute(
+            "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status='IN_PROGRESS' AND legs_count=3 AND ticket_role IN ('TACTICAL_VETTED','VAULT_STEP')"
+        ).fetchone()[0]
+        conn.close()
+        max_slots = 3 if now_utc.weekday() in (4, 5, 6) else 2
+        if balance >= 130.0 and active_ps < max_slots:
+            return True, f"Liquid GHS {balance:.2f} >= 130.00 & Push-Shield slots {active_ps}/{max_slots} open"
+    except Exception:
+        pass
+    return False, ""
+
+
 def evaluate(now_utc: dt.datetime, event_name: str = "schedule", respect_gate: bool = False):
     if event_name == "workflow_dispatch" and not respect_gate:
         return True, "MANUAL_DISPATCH", "Triggered manually via workflow_dispatch", None
@@ -129,6 +165,10 @@ def evaluate(now_utc: dt.datetime, event_name: str = "schedule", respect_gate: b
     vq_needed, vq_reason = has_vetted_queue_ready(now_utc)
     if vq_needed:
         return True, "VETTED_QUEUE_READY", vq_reason, None
+
+    ps_needed, ps_reason = has_push_shield_slot_open(now_utc)
+    if ps_needed:
+        return True, "PUSH_SHIELD_SLOT_OPEN", ps_reason, None
 
     events = collect_active_kickoffs()
     active_hits = []

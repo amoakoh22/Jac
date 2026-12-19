@@ -1,0 +1,97 @@
+{
+  "updated_utc": "2026-12-19T10:55:05.741Z",
+  "circuit_breaker": {
+    "active": false,
+    "status": "GREEN",
+    "reason": "OK",
+    "u4_sample_size": 19,
+    "u4_survival_rate": 0.9474
+  },
+  "push_shield_summary": {
+    "settled_tickets": 12,
+    "won": 10,
+    "lost": 2,
+    "win_rate": 0.8333,
+    "total_staked_ghs": 50.84,
+    "realized_pnl_ghs": 26.94,
+    "roi": 0.5299
+  },
+  "markets": {
+    "OTHER": {
+      "n": 320,
+      "won": 242,
+      "push": 0,
+      "lost": 78,
+      "survival_rate": 0.7563
+    },
+    "UNDER_4_5": {
+      "n": 80,
+      "won": 67,
+      "push": 0,
+      "lost": 13,
+      "survival_rate": 0.8375
+    },
+    "OVER_1_5": {
+      "n": 71,
+      "won": 60,
+      "push": 0,
+      "lost": 11,
+      "survival_rate": 0.8451
+    },
+    "OVER_2_0": {
+      "n": 3,
+      "won": 1,
+      "push": 1,
+      "lost": 1,
+      "survival_rate": 0.6667
+    },
+    "WIN_BOTH_HALVES_NO_101": {
+      "n": 79,
+      "won": 79,
+      "push": 0,
+      "lost": 0,
+      "survival_rate": 1
+    },
+    "UNDER_3_5": {
+      "n": 20,
+      "won": 17,
+      "push": 0,
+      "lost": 3,
+      "survival_rate": 0.85
+    },
+    "UNDER_4_0": {
+      "n": 19,
+      "won": 17,
+      "push": 1,
+      "lost": 1,
+      "survival_rate": 0.9474
+    },
+    "UNDER_5_0": {
+      "n": 6,
+      "won": 4,
+      "push": 1,
+      "lost": 1,
+      "survival_rate": 0.8333
+    }
+  },
+  "static_banned_leagues": [
+    "Eredivisie",
+    "Eerste Divisie",
+    "U19",
+    "U20",
+    "U21",
+    "U23",
+    "Youth",
+    "Primavera",
+    "Women",
+    "Reserve",
+    "Amateur",
+    "National League"
+  ],
+  "auto_banned_leagues": [
+    "Bundesliga",
+    "Ligue 2"
+  ],
+  "last_auto_scan_utc": null,
+  "last_auto_scan_note": null
+}
