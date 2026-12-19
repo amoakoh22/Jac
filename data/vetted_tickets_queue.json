@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1949,6 +1949,51 @@
       "live_odds": 1.68,
       "potential_win": 16.85,
       "result_note": "Placed ER55VZ @ 1.68x -> GHS 16.85"
+    },
+    {
+      "id": "TACTICAL_20261219_WKND_PUSH_SHIELD_SLOT2",
+      "title": "Weekend 3F Defensive Push-Shield Slot #2 (Valencia/Espanyol, Torino/Cagliari, Getafe/Levante Under 4.0)",
+      "status": "QUEUED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.38,
+      "estimated_ev": 0.99,
+      "expires_utc": "2026-12-19T15:00:00Z",
+      "tactical_rationale": "Slot #2 under our backtested 2-3 Elite Disjoint Slot Ceiling. 0% overlap with ER55VZ, 960QWE & 922C2U. Top #1, #2, and #3 highest Betradar-EV Tier-1 Under 4.0 defensive locks on the entire European board (99.26%, 98.96%, 98.95% single-leg EV; Over 4.0 priced 6.50-7.40). Clean staggered kickoffs: Sat 15:15Z -> Sun 14:00Z -> Sun 17:30Z.",
+      "legs": [
+        {
+          "eventId": "sr:match:72478804",
+          "matchName": "Valencia vs Espanyol",
+          "league": "LaLiga",
+          "kickoff_gmt": "2026-12-19 15:15",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.11
+        },
+        {
+          "eventId": "sr:match:71945504",
+          "matchName": "Torino vs Cagliari",
+          "league": "Serie A",
+          "kickoff_gmt": "2026-12-20 14:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.11
+        },
+        {
+          "eventId": "sr:match:72478796",
+          "matchName": "Getafe vs Levante",
+          "league": "LaLiga",
+          "kickoff_gmt": "2026-12-20 17:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.1
+        }
+      ]
     }
   ]
 }

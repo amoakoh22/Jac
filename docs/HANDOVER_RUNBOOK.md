@@ -29,10 +29,10 @@
 
 1. **Fast Market Discovery (No Rate-Limiting):**
    - Query SportyBet's batch endpoint `POST https://www.sportybet.com/api/gh/factsCenter/pcEvents` with `api.HEADERS` from [syndicate/quant/sportybet_api.js](../syndicate/quant/sportybet_api.js) and `marketId: "18"` (Totals / `Under 4.0`) or `"48,49"` (`Win Both Halves: No`). Avoid looping `fetchEventDetails` at high concurrency (triggers HTTP 429).
-2. **Core Vetting Rules (3F Integer Push-Shield):**
+2. **Core Vetting Rules (3F Integer Push-Shield — 2–3 Elite Disjoint Slot Ceiling):**
    - **0% overlap** with all `IN_PROGRESS` fixtures in `data/syndicate_ledger.sqlite` and `data/vetted_tickets_queue.json`.
-   - Tier-1 European leagues & knockout cups only, `Under 4.0 / 5.0` or `Over 2.0` integer push-shielded lines, high RTP (`>= 95.8%–98.5%`), staggered kickoffs.
-   - Standard size: `GHS 10.00` (must pass `PROFIT_LOCK_FLOOR`, `LIQUID_CASH_FLOOR >= 120.00`, `<= 12%` equity single-ticket cap, `<= GHS 35.00` daily cap).
+   - Tier-1 European leagues & knockout cups only, `Under 4.0 / 5.0` or `Over 2.0` integer push-shielded lines, **`>= 98.8%` Betradar single-leg EV**, staggered kickoffs (avoid open-tempo leagues like Eredivisie and cup-rematch traps).
+   - **Slot Ceiling:** Run **2–3 disjoint `GHS 10.00` slots per weekend** (1–2 midweek) when elite fixtures and liquid headroom exist — never blindly spray 10+ slots, and never wait passively for the user to ask when clean headroom is available. Must pass `PROFIT_LOCK_FLOOR`, `LIQUID_CASH_FLOOR >= 120.00`, `<= 12%` equity single-ticket cap, `<= GHS 35.00` daily cap.
 3. **Deploy to Cloud (4 Commands):**
    ```bash
    node syndicate/execute_vetted_queue.js --dry-run

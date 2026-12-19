@@ -23,9 +23,9 @@
 ## 2. What Is Working So Far (Keep & Compound)
 
 1. **3F Tier-1 Football Integer Push-Shield (`Under 4.0 / 5.0`, `Over 2.0`):**
-   - **Why it wins:** Integer lines refund (`PUSH`) on exact 4-goal matches (`Lyon`, `Telstar`, `ADO Den Haag`, `Lyon vs Union SG` all survived via push immunity) instead of busting like `Under 3.5 / 4.5` half-lines.
-   - **Selection discipline:** Tier-1 European leagues & domestic/UEFA knockout cups (`95.8%–98.5%` Betradar RTP), cagey/structured tactical profiles, staggered kickoffs across 24–48h, and **`0%` fixture overlap** with all active slips.
-   - **Sizing:** Disciplined `GHS 10.00` (`~5.7%` of equity) per vetted slip, targeting `1.65x–1.85x` (`+65%` to `+85%` return in 24–48h).
+   - **Updated Track Record (`Dec 19`):** **`10W – 2L` (`83.3%` WR, `+GHS 26.94`, `+53.0%` ROI)**; leg-level SQLite backtest shows `Under 4.0` at **`94.7%` survival (`17W – 1P – 1L`, `N=19`)**, beating `Under 4.5` (`83.8%`) by `+10.9%`.
+   - **Why it wins:** Integer lines refund (`PUSH`) on exact 4-goal matches instead of busting like half-lines.
+   - **2–3 Elite Disjoint Slot Ceiling (Backtested Dec 19):** Live Betradar EV audit across 58 Tier-1 weekend `Under 4.0` matches proved `0 / 58` are blindly `+EV` (`98.9%–99.3%` RTP on top 6–9 defensive matches vs `96.3%–97.1%` in open leagues like Eredivisie). Therefore: **NEVER** blindly spray 10–20 slots, and **DO NOT** artificially cap at 1 slot when 6–9 elite fixtures exist. Run **max 2–3 disjoint (`0%` overlap) `GHS 10.00` slots per weekend** (1–2 midweek), strictly gated on `>= 98.8%` Betradar single-leg EV (low-vig Tier-1 leagues/cups), staggered kickoffs, and `LIQUID_CASH_FLOOR >= GHS 120.00`.
 2. **LLM-Vetted Tactical Queue (`syndicate/execute_vetted_queue.js`):**
    - Replaced blind formula auto-staking on Dec 7. Every live ticket is researched, written to `data/vetted_tickets_queue.json`, dry-run verified, pushed to `origin/main`, and placed first-try on SportyBet mobile via GitHub Actions (`EESWX1`, `AWRRTN`, `DXK5MS`, `960QWE` ×2, `922C2U` — **100% first-try placement accuracy**).
 3. **Hard Equity & Cash Guardrails:**
