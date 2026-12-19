@@ -33,9 +33,11 @@ const BRIEF_JSON_PATH = path.join(ROOT_DIR, 'data', 'rsi_daily_brief.json');
 const BRIEF_MD_PATH = path.join(ROOT_DIR, 'docs', 'RSI_DAILY_BRIEF.md');
 
 const DEFAULT_MODELS = [
-  process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-  'gemini-2.0-flash',
-];
+  process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  'gemini-3.8-flash',
+  'gemini-flash-latest',
+  'gemini-2.5-flash',
+].filter((v, i, a) => v && a.indexOf(v) === i);
 
 function safeReadJson(filePath, fallback) {
   try {
@@ -194,9 +196,32 @@ function validateSafetyInvariants(analysis) {
   return { safe: violations.length === 0, violations };
 }
 
+async function discoverFlashModels(apiKey) {
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    const j = await res.json();
+    const list = (j?.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(name => /gemini/i.test(name) && !/embedding|tts|imagen|veo|robotics|computer-use/i.test(name));
+    list.sort((a, b) => (/flash/i.test(b) ? 1 : 0) - (/flash/i.test(a) ? 1 : 0));
+    return list.slice(0, 6);
+  } catch {
+    return [];
+  }
+}
+
 async function callGeminiApi(prompt, apiKey, models = DEFAULT_MODELS) {
+  const tried = new Set();
+  const queue = [...models];
+  let discovered = false;
   let lastErr = null;
-  for (const model of models) {
+
+  while (queue.length > 0) {
+    const model = queue.shift();
+    if (!model || tried.has(model)) continue;
+    tried.add(model);
+
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     try {
       const res = await fetch(url, {
@@ -212,7 +237,14 @@ async function callGeminiApi(prompt, apiKey, models = DEFAULT_MODELS) {
       });
       const j = await res.json();
       if (!res.ok) {
-        lastErr = new Error(`Gemini ${model} HTTP ${res.status}: ${j?.error?.message || JSON.stringify(j).slice(0, 200)}`);
+        const msg = `Gemini ${model} HTTP ${res.status}: ${j?.error?.message || JSON.stringify(j).slice(0, 200)}`;
+        console.warn(`[RSI-Scientist] ${msg}`);
+        lastErr = new Error(msg);
+        if (queue.length === 0 && !discovered) {
+          discovered = true;
+          const found = await discoverFlashModels(apiKey);
+          for (const f of found) if (!tried.has(f)) queue.push(f);
+        }
         continue;
       }
       const text = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
@@ -222,6 +254,7 @@ async function callGeminiApi(prompt, apiKey, models = DEFAULT_MODELS) {
       }
       return { model, analysis: extractJsonObject(text) };
     } catch (err) {
+      console.warn(`[RSI-Scientist] Gemini ${model} error: ${err.message}`);
       lastErr = err;
     }
   }

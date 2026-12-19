@@ -36,7 +36,7 @@ jobs:
       - name: Run Cloud LLM RSI Scientist (Gemini Free Tier)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "::notice::GEMINI_API_KEY secret not set yet. Add a free key from aistudio.google.com/apikey to enable daily autonomous LLM RSI briefs."
