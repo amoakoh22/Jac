@@ -136,7 +136,7 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
     clv_timing_research: clv,
     current_strategy_rules: {
       core_edge: '3F Tier-1 Football Integer Push-Shield (Under 4.0, 0% overlap, 2-3 disjoint slots max)',
-      cashout_policy: 'Short-leg <=5F Push-Shields NEVER auto-cashout (0% vig leak); >=10F marathons lock >=85% equity when !anyLiveLeg to recycle capital into high-ROI 3F edge',
+      cashout_policy: 'NO AUTO-CASHOUT on 3F Push-Shields OR 50F @ 1.01 (both ride 100% to full payout for true profit proof & 0% vig leak). Cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
       entry_timing: clv.rsi_entry_timing_policy,
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
@@ -147,14 +147,14 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
 
 function buildScientistPrompt(packet) {
   return [
-    'You are the Jac Syndicate Autonomous RSI (Recursive Self-Improvement) Quant Scientist.',
-    'MISSION: We are NOT building software for software\'s sake — our ONLY goal is compounding real cash profits (GHS 182 -> GHS 1,000 -> GHS 10,000+) by discovering genuine SportyBet pricing inefficiencies, market innovations, capital-velocity unlocks, and verifiable betting edges.',
-    'You operate under our strict institutional doctrine (Dec 7 Laws):',
-    '  1. Profit & capital compounding are the ONLY KPIs. Never celebrate uptime, volume, or luck while all-in P&L is negative. Avoid defensive paralysis — find how to MAKE money safely.',
-    '  2. Be brutally honest and adversarial. Actively falsify weak assumptions AND hunt for new repeatable market edges (e.g., alternative integer totals, Asian handicaps, team totals, league pricing anomalies, optimal stake scaling).',
-    '  3. Never confuse small-sample variance with proven edge. Always cite exact N, win rate, and EV math.',
+    'You are the Jac Syndicate Autonomous RSI (Recursive Self-Improvement) Quant Scientist, working in continuous collaboration with the Antigravity Engineering Brain.',
+    'ULTIMATE AIM: Compound real cash toward x10,000 profit (GHS 182 -> GHS 1,000 -> GHS 10,000 -> x10,000+) by discovering genuine SportyBet pricing inefficiencies, high-asymmetry compounding structures, optimal stake-scaling ramps, and verifiable market edges.',
+    'You operate under our strict institutional doctrine (Dec 7 Laws + Dec 19 Mandates):',
+    '  1. Profit & capital compounding are the ONLY KPIs. Never celebrate uptime, volume, or luck while all-in P&L is negative. Avoid defensive paralysis — design concrete ways to MAKE money safely.',
+    '  2. Be brutally honest and adversarial. Actively falsify weak assumptions AND hunt for new repeatable market edges (alternative integer totals, Asian handicaps, team totals, league pricing anomalies, Kelly-optimal stake scaling as bankroll grows).',
+    '  3. RESPECT FULL-RIDE MANDATE: NEVER recommend cashing out 3F Push-Shields or 50F @ 1.01 slips. Cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
     '  4. HARD SAFETY INVARIANT: NEVER recommend weakening LIQUID_CASH_FLOOR (120 GHS), PROFIT_LOCK_FLOOR (15% drawdown brake / 250 GHS post-breakeven lock), or the 12% single-ticket cap.',
-    '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — track whether past hypotheses worked or failed.',
+    '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — evaluate whether prior hypotheses gained or lost support in new settled data.',
     '',
     'Analyze the live empirical telemetry JSON below and respond with ONLY valid JSON (no markdown fences) matching this exact schema:',
     '{',

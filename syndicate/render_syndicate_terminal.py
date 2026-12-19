@@ -841,15 +841,43 @@ def generate_html():
 
     <div class="header">
         <div class="logo-group">
-            <h1>JAC // HERMES ASYMMETRIC SYNDICATE TERMINAL</h1>
-            <p>TELECEL SPORTYBET GHANA ACCOUNT // AUTO-REFRESH 120s // 3X DAILY CODEHUB WINDOWS (06:00, 14:00, 20:00 GMT)</p>
+            <h1>JAC // OPEN-SOURCE AUTONOMOUS QUANT TERMINAL</h1>
+            <p>PUBLIC LIVE TRANSPARENCY DASHBOARD // 24/7 CLOUD ENGINE + AI RSI SCIENTIST // AUTO-REFRESH 120s</p>
         </div>
         <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-            <div class="status-badge">
-                ● 24/7 DAEMON + CREATOR TRUST ENGINE ACTIVE
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a href="https://github.com/amoakoh22/Jac" target="_blank" rel="noopener" style="font-family:var(--mono-font); font-size:11px; color:#e2e8f0; background:rgba(255,255,255,0.06); border:1px solid #334155; padding:4px 10px; border-radius:4px; text-decoration:none;">GitHub Repo</a>
+                <a href="https://github.com/amoakoh22/Jac/blob/main/docs/RSI_DAILY_BRIEF.md" target="_blank" rel="noopener" style="font-family:var(--mono-font); font-size:11px; color:#a7f3d0; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); padding:4px 10px; border-radius:4px; text-decoration:none;">AI Scientist Brief</a>
+                <a href="https://github.com/amoakoh22/Jac/blob/main/SECURITY.md" target="_blank" rel="noopener" style="font-family:var(--mono-font); font-size:11px; color:#bae6fd; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.35); padding:4px 10px; border-radius:4px; text-decoration:none;">Security Policy</a>
+                <div class="status-badge">● 24/7 CLOUD ENGINE + RSI AI ACTIVE</div>
             </div>
             <div id="jac-last-synced" data-utc="{__import__('html').escape(last_synced_utc)}" style="font-family:var(--mono-font); font-size:11px; color:var(--accent-cyan); background:rgba(0,243,255,0.08); border:1px solid rgba(0,243,255,0.35); padding:3px 9px; border-radius:4px;">
                 Last synced UTC: {__import__('html').escape(last_synced_display)} ({__import__('html').escape(sync_source)})
+            </div>
+        </div>
+    </div>
+
+    <!-- Plain-English Public Visitor Guide -->
+    <div style="background:linear-gradient(135deg, rgba(16,185,129,0.09), rgba(0,243,255,0.06)); border:1px solid rgba(0,243,255,0.28); border-radius:8px; padding:16px 20px; margin-bottom:18px; line-height:1.55;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:14px; color:#f8fafc; letter-spacing:0.3px;">Welcome to Jac — Plain-English Guide for Visitors</strong>
+            <span style="font-family:var(--mono-font); font-size:11px; color:#94a3b8;">Open-Source Quant Research · 100% Public Audited Ledger · Zero Private Credentials Stored</span>
+        </div>
+        <p style="margin:0 0 10px 0; font-size:13px; color:#cbd5e1;">
+            <strong>What is this page?</strong> Jac is an open-source, self-improving AI sports research engine that runs 24/7 in the cloud. Every deposit, operating fee, active bet, win, and loss is audited publicly here in real time — no hidden losses, no black boxes.
+        </p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; font-size:12px; color:#cbd5e1;">
+            <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
+                <div style="color:#10b981; font-weight:700; margin-bottom:3px;">1. Core Edge: 3-Match Push-Shield</div>
+                Picks 3 top European football games to stay <strong>Under 4.0 Goals</strong>. 0–3 goals = <strong>WIN</strong>; exactly 4 goals = <strong>REFUND (Push)</strong>; only 5+ goals loses. Held to 100% full payout.
+            </div>
+            <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
+                <div style="color:#38bdf8; font-weight:700; margin-bottom:3px;">2. 50-Match Full-Ride Slips</div>
+                Ultra-safe 50-match football slips held all the way to 100% settlement (zero early cashout fee leakage) to prove full realized return.
+            </div>
+            <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
+                <div style="color:#fbbf24; font-weight:700; margin-bottom:3px;">3. Cloud AI Scientist (RSI Loop)</div>
+                Twice daily, a cloud AI scientist audits our database, tracks odds movement (early vs. matchday), bans losing leagues, and researches new compounding edges.
             </div>
         </div>
     </div>
@@ -858,6 +886,35 @@ def generate_html():
         ⚠ {__import__('html').escape(alert_message)}
     </div>
     """
+
+    # Latest Cloud LLM RSI Scientist Brief Panel (from data/rsi_daily_brief.json)
+    _rsi_path = os.path.join(BASE_DIR, "data", "rsi_daily_brief.json")
+    if os.path.exists(_rsi_path):
+        try:
+            _rsi = json.load(open(_rsi_path, "r", encoding="utf-8")).get("latest") or {}
+            _rsi_an = _rsi.get("analysis") or {}
+            if _rsi_an.get("executive_verdict"):
+                _rsi_alert = str(_rsi_an.get("priority_alert") or "NONE").upper()
+                _rsi_col = "#ef4444" if _rsi_alert == "HIGH" else ("#fbbf24" if _rsi_alert == "MEDIUM" else "#10b981")
+                _rsi_hyps = "".join(
+                    f"<li style='margin-bottom:4px;'><strong>{__import__('html').escape(str(h.get('title','')))}</strong>: {__import__('html').escape(str(h.get('why_it_could_work','')))}</li>"
+                    for h in (_rsi_an.get("new_edge_hypotheses") or [])[:3]
+                )
+                html += f"""
+    <details open style="background:var(--card-bg); border:1px solid var(--card-border); border-left:4px solid {_rsi_col}; border-radius:6px; padding:12px 16px; margin-bottom:18px;">
+        <summary style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-family:var(--mono-font); font-size:12px; font-weight:700;">
+            <span>CLOUD AI RSI SCIENTIST BRIEF // <span style="color:{_rsi_col};">ALERT: {__import__('html').escape(_rsi_alert)}</span> · Model: {__import__('html').escape(str(_rsi.get('model','gemini')))}</span>
+            <span style="color:var(--text-muted); font-size:11px;">Updated: {__import__('html').escape(str(_rsi.get('generated_utc','')))} · <a href="https://github.com/amoakoh22/Jac/blob/main/docs/RSI_DAILY_BRIEF.md" target="_blank" rel="noopener" style="color:var(--accent-cyan);">Read Full Brief ↗</a></span>
+        </summary>
+        <div style="margin-top:10px; font-size:13px; color:#e2e8f0; line-height:1.5;">
+            <p style="margin:0 0 8px 0;"><strong>AI Verdict:</strong> {__import__('html').escape(str(_rsi_an.get('executive_verdict','')))}</p>
+            <p style="margin:0 0 8px 0; color:#cbd5e1;"><strong>Odds Timing (CLV) Insight:</strong> {__import__('html').escape(str(_rsi_an.get('clv_timing_insight','')))}</p>
+            {f"<div style='margin-top:6px;'><strong style='font-size:12px; color:#38bdf8;'>Active Edge Research Hypotheses:</strong><ul style='margin:4px 0 0 18px; padding:0; font-size:12px; color:#cbd5e1;'>{_rsi_hyps}</ul></div>" if _rsi_hyps else ""}
+        </div>
+    </details>
+    """
+        except Exception:
+            pass
 
     # Autonomy Scorecard Banner (reads latest snapshot from docs/autonomy_history.json)
     _ah_path = os.path.join(BASE_DIR, "docs", "autonomy_history.json")
@@ -946,32 +1003,32 @@ def generate_html():
         """
 
     html += f"""
-    <!-- Top Key Metrics (Including Capital Deposit & Foundation Preservation) -->
+    <!-- Top Key Metrics (Plain-English Public Accounting) -->
     <div class="grid-stats">
         <div class="stat-card" style="border-top: 2px solid var(--accent-green);">
-            <div class="stat-label">Capital Deposited (Base)</div>
+            <div class="stat-label">Total Trading Capital Base</div>
             <div class="stat-value" style="color: var(--accent-green);">{total_capital_base:.2f} {wallet["currency"]}</div>
-            <div class="stat-sub">+{total_deposits:.2f} GHS Telecel MoMo Deposit (Nov 14) + {opening_carryover:.2f} GHS Carryover | {total_withdrawals:.2f} GHS Withdrawn</div>
+            <div class="stat-sub">+{total_deposits:.2f} GHS Initial Deposit + {opening_carryover:.2f} GHS Carryover | {total_withdrawals:.2f} GHS Withdrawn</div>
         </div>
         <div class="stat-card" style="border-top: 2px solid var(--accent-cyan);">
-            <div class="stat-label">Telecel Liquid Wallet</div>
+            <div class="stat-label">Available Cash (Liquid Wallet)</div>
             <div class="stat-value">{wallet["balance"]:.2f} {wallet["currency"]}</div>
-            <div class="stat-sub">{capital_preserved_pct:.1f}% Liquid Cash Preserved | {total_account_equity:.2f} GHS Total Equity ({equity_preserved_pct:.1f}% incl. {total_active_exposure:.2f} GHS Live)</div>
+            <div class="stat-sub">{capital_preserved_pct:.1f}% Cash Available | {total_account_equity:.2f} GHS Total Account Value ({equity_preserved_pct:.1f}% incl. {total_active_exposure:.2f} GHS Live)</div>
         </div>
         <div class="stat-card" style="border-top: 2px solid var(--accent-gold);">
             <div class="stat-label">Cumulative Cashflow & Realized PnL</div>
             <div class="stat-value" style="color: var(--accent-gold);">{net_realized_drawdown:+.2f} {wallet["currency"]}</div>
-            <div class="stat-sub">{total_staked_all_time:.2f} GHS Total Staked | +{total_cashouts_wins:.2f} GHS Cashouts/Wins Returned | {total_active_exposure:.2f} GHS In-Play</div>
+            <div class="stat-sub">{total_staked_all_time:.2f} GHS Total Staked | +{total_cashouts_wins:.2f} GHS Returned | {total_active_exposure:.2f} GHS Currently In-Play</div>
         </div>
         <div class="stat-card" style="border-top: 2px solid var(--accent-cyan);">
-            <div class="stat-label">Active Portfolio Exposure</div>
+            <div class="stat-label">Active Capital In-Play</div>
             <div class="stat-value">{total_active_exposure:.2f} GHS</div>
-            <div class="stat-sub">{len(bullets)} Uncorrelated Monster Accumulators ({bullet_codes_str})</div>
+            <div class="stat-sub">{len(bullets)} Independent Live Slips ({bullet_codes_str})</div>
         </div>
         <div class="stat-card" style="border-top: 2px solid var(--accent-green);">
-            <div class="stat-label">Aggregate Return Potential</div>
+            <div class="stat-label">Potential Full Payout</div>
             <div class="stat-value" style="color: var(--accent-green);">{total_potential_returns:,.2f} GHS</div>
-            <div class="stat-sub">Across {len(bullets)} Live Monster Accumulators ({sum(b['legs'] for b in bullets)} Active Legs)</div>
+            <div class="stat-sub">Across {len(bullets)} Active Slips ({sum(b['legs'] for b in bullets)} Total Legs)</div>
         </div>
     </div>
 
@@ -1126,8 +1183,8 @@ def generate_html():
     <div class="section-title">Capital Deposit & Official SportyBet Pocket Transaction Ledger ({len(capital_txs)} Verified Statements)</div>
     <div class="ticket-card" style="margin-bottom: 28px; border-top: 3px solid var(--accent-green);">
         <div class="ticket-header">
-            <h3>Telecel Mobile Money Capital Injection & Chronological Running Balance Audit (Nov 14 – Nov 21, 2026)</h3>
-            <span class="ticket-meta">DEPOSITED: <strong style="color:var(--accent-green);">+{total_deposits:.2f} GHS</strong> (Trade 261114235228trd12634856) | OPENING: {opening_carryover:.2f} GHS | STAKED: -{total_staked_all_time:.2f} GHS | CASHOUTS/WINS: +{total_cashouts_wins:.2f} GHS | CURRENT LIQUID: <strong style="color:var(--accent-cyan);">{wallet["balance"]:.2f} GHS</strong></span>
+            <h3>Capital Injection &amp; Chronological Running Balance Audit</h3>
+            <span class="ticket-meta">DEPOSITED: <strong style="color:var(--accent-green);">+{total_deposits:.2f} GHS</strong> | OPENING: {opening_carryover:.2f} GHS | STAKED: -{total_staked_all_time:.2f} GHS | RETURNED: +{total_cashouts_wins:.2f} GHS | CURRENT LIQUID: <strong style="color:var(--accent-cyan);">{wallet["balance"]:.2f} GHS</strong></span>
         </div>
         <div style="padding: 12px 16px 4px 16px;">
             {svg_chart}

@@ -31,7 +31,7 @@
 3. **Hard Equity, Cash & Structure-Aware Cashout Guardrails:**
    - Equity-aware `PROFIT_LOCK_FLOOR` (`15%` drawdown brake from `high_water_mark_ghs`, permanently locking `>= GHS 250.00` once `GHS 262.83` all-in breakeven is crossed).
    - `LIQUID_CASH_FLOOR = GHS 120.00`, `max_single_ticket_pct = 12%`, `max_daily_vetted_stake_ghs = GHS 35.00`.
-   - **Structure-Aware `AUTO_CASHOUT=1`:** Short-leg core edge slips (`<= 5` legs, `< 10x` odds, e.g., 3F Push-Shield) **NEVER auto-cashout** (0% cashout vig leak). Multi-day marathons (`>= 10` legs, e.g., `50F @ 1.01`) auto-lock profit at `>= 88%` equity when no leg is live.
+   - **Multiplier-Aware `AUTO_CASHOUT=1`:** Standard and Full-Ride slips (`total_odds < 15x` — **both 3F Push-Shields AND 50F `@ 1.01`**) **NEVER auto-cashout** (`0%` vig leak, 100% full settlement proof). Auto-cashout is strictly reserved for high-multiplier asymmetric moonshots (`>= 15x / 100x+`).
 4. **Zero-VM 24/7 Cloud Pipeline & Fast Market Discovery:**
    - Google Apps Script (`JacSyndicate`) triggers `syndicate_24_7_cron.yml` every 15 minutes (`0` consecutive failures), skipping dead hours in ~10s via `check_wakeup_gate.py` and running full Playwright sync + J-Tab deploy (`https://amoakoh22.github.io/Jac/`) during active match windows.
    - Batch-querying SportyBet's `/api/gh/factsCenter/pcEvents` with `marketId` (`"18"` or `"48,49"`) scans 650+ matches across 86 tournaments in ~8 seconds with **zero rate-limiting** (replacing per-event `fetchEventDetails` loops that trigger HTTP 429 throttling).

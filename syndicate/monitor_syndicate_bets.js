@@ -291,15 +291,13 @@ async function executeCashoutOnPage(page, item) {
 }
 
 /**
- * Role- & Structure-Aware Auto-Cashout Policy (Dec 19 Reality Calibration):
- *  - Short-leg Core Edge slips (<= 5 legs & odds < 10x, e.g. 3F Push-Shield / VAULT_STEP):
- *    NEVER auto-cashout. SportyBet's 5%-10% cashout vig destroys the edge & forfeits multi-bonus;
- *    let the 94.7%-survival Under 4.0 edge settle in full.
- *  - Long-horizon multi-day slips (TACTICAL_VETTED with >= 10 legs, e.g. 50F @ 1.01):
- *    Auto-lock profit at >= 88% equity when no leg is live (eliminates multi-week drag & tail-risk).
- *  - High-odds SOLO (>= 15x): Mid-flight profit-lock at >= 3.5x stake when no leg is live.
- *  - HARVESTER: Lock >= 102% of pair total stake when no leg is live.
- *  - MOONSHOT / legacy high-odds (>= 10x or >= 10 legs): >= 85% equity or >= GHS 150.
+ * Role- & Multiplier-Aware Auto-Cashout Policy (Dec 19 Final Mandate):
+ *  - Standard & Full-Ride slips (total_odds < 15x — includes BOTH 3F Push-Shields AND 50F @ 1.01):
+ *    NEVER auto-cashout. Always hold to 100% full settlement (0% cashout vig leak; full profit proof).
+ *  - High-multiplier asymmetric slips (total_odds >= 15x, e.g. 100x+ moonshots):
+ *    - HARVESTER: Lock >= 102% of pair total stake when no leg is live.
+ *    - SOLO (>= 15x): Mid-flight profit-lock at >= 3.5x stake when no leg is live.
+ *    - MOONSHOT / high-odds (>= 15x): Lock at >= 85% equity or >= GHS 150.
  */
 function evaluateAutoCashoutDecision(item, { cashoutOffer = 0, anyLiveLeg = false, autoCashout = true } = {}) {
   if (!autoCashout || !(cashoutOffer > 0)) {
@@ -310,18 +308,17 @@ function evaluateAutoCashoutDecision(item, { cashoutOffer = 0, anyLiveLeg = fals
   const role = String(item.role || 'SOLO').toUpperCase();
   const stakeVal = Number(item.stake || 0);
   const totalOdds = Number(item.total_odds || 0);
-  const legsCount = Number(item.legs_count || item.number || (Array.isArray(item.matches) ? item.matches.length : 0));
 
   if (item.kind === 'TICKET') {
-    if (equity >= 0.92 || cashoutOffer >= 100.0) {
+    if (totalOdds >= 15.0 && (equity >= 0.92 || cashoutOffer >= 100.0)) {
       return { trigger: true, reason: 'CORE_TICKET_EQUITY_LOCK' };
     }
-    return { trigger: false, reason: 'HOLD' };
+    return { trigger: false, reason: 'FULL_SETTLEMENT_HOLD' };
   }
 
-  // Short-leg core edge slips (3F Push-Shield / VAULT_STEP): NEVER pay cashout vig!
-  if (legsCount > 0 && legsCount <= 5 && totalOdds < 10.0 && role !== 'HARVESTER') {
-    return { trigger: false, reason: 'SHORT_LEG_EDGE_HOLD_TO_SETTLEMENT' };
+  // Strictly HOLD all sub-15x slips (3F Push-Shields & 50F @ 1.01) to 100% full settlement!
+  if (totalOdds < 15.0 && role !== 'HARVESTER') {
+    return { trigger: false, reason: 'SUB_15X_HOLD_TO_FULL_SETTLEMENT' };
   }
 
   const pairTarget = Number(item.pair_total_stake || 0) > 0
@@ -331,17 +328,11 @@ function evaluateAutoCashoutDecision(item, { cashoutOffer = 0, anyLiveLeg = fals
   if (role === 'HARVESTER' && !anyLiveLeg && cashoutOffer >= pairTarget) {
     return { trigger: true, reason: 'HARVESTER_PAIR_LOCK' };
   }
-  if (role === 'TACTICAL_VETTED') {
-    if (legsCount >= 10 && !anyLiveLeg && equity >= 0.85) {
-      return { trigger: true, reason: 'LONG_HORIZON_85PCT_PROFIT_LOCK' };
-    }
-    return { trigger: false, reason: 'TACTICAL_HOLD' };
-  }
-  if (role === 'SOLO' && !anyLiveLeg && stakeVal > 0 && totalOdds >= 15 && cashoutOffer >= stakeVal * 3.5) {
+  if (role === 'SOLO' && !anyLiveLeg && stakeVal > 0 && totalOdds >= 15.0 && cashoutOffer >= stakeVal * 3.5) {
     return { trigger: true, reason: 'SOLO_3_5X_MID_HARVEST' };
   }
-  if (role !== 'HARVESTER' && (legsCount >= 10 || totalOdds >= 10.0) && (equity >= 0.85 || cashoutOffer >= 150.0)) {
-    return { trigger: true, reason: 'HIGH_ODDS_85PCT_OR_150_LOCK' };
+  if (role !== 'HARVESTER' && totalOdds >= 15.0 && (equity >= 0.85 || cashoutOffer >= 150.0)) {
+    return { trigger: true, reason: 'HIGH_MULTIPLIER_85PCT_OR_150_LOCK' };
   }
   return { trigger: false, reason: 'HOLD' };
 }

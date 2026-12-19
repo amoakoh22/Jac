@@ -17,7 +17,7 @@ DB_PATH = os.path.join(BASE_DIR, "data", "syndicate_ledger.sqlite")
 STMT_PATH = os.path.join(BASE_DIR, "runtime", "sportybet_full_statements.json")
 
 TRADE_LABELS = {
-    "DP0001": ("DEPOSIT", "Telecel Mobile Money Capital Deposit"),
+    "DP0001": ("DEPOSIT", "Initial Trading Capital Deposit"),
     "DP0002": ("DEPOSIT", "Partner Capital Deposit"),
     "WD0001": ("WITHDRAWAL", "Mobile Money Withdrawal"),
     "PB0001": ("BET_STAKE", "SportyBet Order Stake"),
@@ -115,7 +115,7 @@ def sync_capital_ledger():
         t_ref = ORDER_TO_CODE.get(oid, f"Order #{oid}" if oid else default_desc)
 
         if tcode == "DP0001":
-            notes = "Verified Telecel Mobile Money Capital Injection (+250.00 GHS)"
+            notes = "Verified Initial Trading Capital Injection (+250.00 GHS)"
         elif tcode == "CB0002":
             notes = f"Early Cashout Return on {t_ref}"
         elif tcode == "CB0001":
