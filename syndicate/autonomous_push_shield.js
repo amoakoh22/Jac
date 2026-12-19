@@ -14,8 +14,9 @@
  *        - Strict 0% fixture overlap with ALL IN_PROGRESS / QUEUED tickets in SQLite & queue.
  *   3. Fast, zero-rate-limit `pcEvents` batch scan across Tier-1 European leagues & cups.
  *   4. Requires Betradar single-leg EV (pWin * odds) >= 0.985, odds in [1.11, 1.28],
- *      combined 3F odds >= 1.38x, and staggered kickoffs (>= 90m separation across at least
- *      2 distinct kickoff waves so AUTO_CASHOUT=1 has clean inter-wave windows).
+ *      and combined 3F odds >= 1.38x. Optimizes for highest Betradar EV + fastest capital
+ *      velocity (earliest final settlement) — NO artificial kickoff staggering on 3F slips,
+ *      because 3F Push-Shields ride to full settlement with 0% cashout vig.
  *   5. Appends vetted ticket to `data/vetted_tickets_queue.json` (status: QUEUED) for
  *      `execute_vetted_queue.js --live` to execute under all hard guardrails.
  *
@@ -141,31 +142,30 @@ function normalizeTeamPair(matchName) {
 function selectBestDisjointTriple(candidates, minCombinedOdds = CONFIG.MIN_COMBINED_ODDS) {
   if (!Array.isArray(candidates) || candidates.length < 3) return null;
 
-  // Sort by highest Betradar single-leg EV, then earliest kickoff
+  // Sort by highest Betradar single-leg EV, then earliest kickoff (fastest capital velocity)
   const sorted = [...candidates].sort((a, b) => b.singleEv - a.singleEv || a.startTime - b.startTime);
 
-  // Search top 12 elite candidates for the highest-EV 3-leg combo meeting combined odds & stagger rules
+  // Search top 12 elite candidates for the highest-EV 3-leg combo meeting combined odds.
+  // NO artificial kickoff staggering: 3F Push-Shields ride to full settlement (0% cashout vig),
+  // so earlier final settlement recycles capital faster.
   const pool = sorted.slice(0, 12);
   let best = null;
   for (let i = 0; i < pool.length; i++) {
     for (let j = i + 1; j < pool.length; j++) {
       for (let k = j + 1; k < pool.length; k++) {
         const trio = [pool[i], pool[j], pool[k]].sort((a, b) => a.startTime - b.startTime);
-        // Ensure 3 distinct events & teams
         if (new Set(trio.map(x => x.eventId)).size !== 3) continue;
         const combOdds = trio[0].uOdds * trio[1].uOdds * trio[2].uOdds;
         if (combOdds < minCombinedOdds) continue;
 
-        // Require at least 90 minutes separation between earliest and latest leg (clean cashout wave)
         const spanMs = trio[2].startTime - trio[0].startTime;
-        if (spanMs < 90 * 60 * 1000) continue;
-
         const avgEv = (trio[0].singleEv + trio[1].singleEv + trio[2].singleEv) / 3;
         const combEv = trio[0].singleEv * trio[1].singleEv * trio[2].singleEv;
-        // Prefer highest average Betradar EV, tie-break by wider stagger span
-        const score = avgEv * 100 + Math.min(spanMs / (24 * 3600 * 1000), 1.5) * 0.05;
+        // Primary: highest average Betradar EV; tie-break: earliest final kickoff (higher capital velocity)
+        const hoursUntilFinal = Math.max(0, (trio[2].startTime - trio[0].startTime) / 3600000);
+        const score = avgEv * 100 - Math.min(hoursUntilFinal, 48) * 0.002;
         if (!best || score > best.score) {
-          best = { trio, combOdds, avgEv, combEv, spanMs, score };
+          best = { trio, combOdds, avgEv, combEv, spanMs, finalKickoffMs: trio[2].startTime, score };
         }
       }
     }

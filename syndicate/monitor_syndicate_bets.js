@@ -290,7 +290,65 @@ async function executeCashoutOnPage(page, item) {
   return confirmed;
 }
 
-(async () => {
+/**
+ * Role- & Structure-Aware Auto-Cashout Policy (Dec 19 Reality Calibration):
+ *  - Short-leg Core Edge slips (<= 5 legs & odds < 10x, e.g. 3F Push-Shield / VAULT_STEP):
+ *    NEVER auto-cashout. SportyBet's 5%-10% cashout vig destroys the edge & forfeits multi-bonus;
+ *    let the 94.7%-survival Under 4.0 edge settle in full.
+ *  - Long-horizon multi-day slips (TACTICAL_VETTED with >= 10 legs, e.g. 50F @ 1.01):
+ *    Auto-lock profit at >= 88% equity when no leg is live (eliminates multi-week drag & tail-risk).
+ *  - High-odds SOLO (>= 15x): Mid-flight profit-lock at >= 3.5x stake when no leg is live.
+ *  - HARVESTER: Lock >= 102% of pair total stake when no leg is live.
+ *  - MOONSHOT / legacy high-odds (>= 10x or >= 10 legs): >= 85% equity or >= GHS 150.
+ */
+function evaluateAutoCashoutDecision(item, { cashoutOffer = 0, anyLiveLeg = false, autoCashout = true } = {}) {
+  if (!autoCashout || !(cashoutOffer > 0)) {
+    return { trigger: false, reason: 'DISABLED_OR_NO_OFFER' };
+  }
+  const potential = Number(item.potential_payout || 0);
+  const equity = potential > 0 ? cashoutOffer / potential : 0;
+  const role = String(item.role || 'SOLO').toUpperCase();
+  const stakeVal = Number(item.stake || 0);
+  const totalOdds = Number(item.total_odds || 0);
+  const legsCount = Number(item.legs_count || item.number || (Array.isArray(item.matches) ? item.matches.length : 0));
+
+  if (item.kind === 'TICKET') {
+    if (equity >= 0.92 || cashoutOffer >= 100.0) {
+      return { trigger: true, reason: 'CORE_TICKET_EQUITY_LOCK' };
+    }
+    return { trigger: false, reason: 'HOLD' };
+  }
+
+  // Short-leg core edge slips (3F Push-Shield / VAULT_STEP): NEVER pay cashout vig!
+  if (legsCount > 0 && legsCount <= 5 && totalOdds < 10.0 && role !== 'HARVESTER') {
+    return { trigger: false, reason: 'SHORT_LEG_EDGE_HOLD_TO_SETTLEMENT' };
+  }
+
+  const pairTarget = Number(item.pair_total_stake || 0) > 0
+    ? Number(item.pair_total_stake) * 1.02
+    : (stakeVal || 3.0) * 1.75;
+
+  if (role === 'HARVESTER' && !anyLiveLeg && cashoutOffer >= pairTarget) {
+    return { trigger: true, reason: 'HARVESTER_PAIR_LOCK' };
+  }
+  if (role === 'TACTICAL_VETTED') {
+    if (legsCount >= 10 && !anyLiveLeg && equity >= 0.88) {
+      return { trigger: true, reason: 'LONG_HORIZON_88PCT_PROFIT_LOCK' };
+    }
+    return { trigger: false, reason: 'TACTICAL_HOLD' };
+  }
+  if (role === 'SOLO' && !anyLiveLeg && stakeVal > 0 && totalOdds >= 15 && cashoutOffer >= stakeVal * 3.5) {
+    return { trigger: true, reason: 'SOLO_3_5X_MID_HARVEST' };
+  }
+  if (role !== 'HARVESTER' && (legsCount >= 10 || totalOdds >= 10.0) && (equity >= 0.85 || cashoutOffer >= 150.0)) {
+    return { trigger: true, reason: 'HIGH_ODDS_85PCT_OR_150_LOCK' };
+  }
+  return { trigger: false, reason: 'HOLD' };
+}
+
+module.exports = { evaluateAutoCashoutDecision };
+
+if (require.main === module) (async () => {
   const portfolio = getActivePortfolio();
   const allItems = [...portfolio.tickets, ...portfolio.bullets];
   if (!allItems.length) {
@@ -378,28 +436,14 @@ async function executeCashoutOnPage(page, item) {
       const anyLiveLeg = apiOrder && Array.isArray(apiOrder.selections)
         ? apiOrder.selections.some(s => s.isSettled === 0 && s.matchStatus && s.matchStatus !== 'Not start')
         : false;
-      const role = String(item.role || 'SOLO').toUpperCase();
-      const pairTarget = Number(item.pair_total_stake || 0) > 0
-        ? Number(item.pair_total_stake) * 1.02
-        : Number(item.stake || 3.0) * 1.75;
-
-      // Role-Aware Autonomous Cashout Check:
-      //  - HARVESTER: Lock 100%+ of BOTH Twin-Pair stakes + instant profit once Wave 1 clears & 0 legs are live!
-      //  - SOLO (high-odds >= 15x): Mid-Flight Profit-Lock at >= 3.5x stake (+250% ROI) when no leg is live
-      //    (prevents 9121S3-style 12W/1L heartbreaks where GHS 12.26 cashout rides back to GHS 0.00).
-      //  - MOONSHOT: Hold 100% risk-free for x100+ Jackpot unless >= 85% equity or >= GHS 150!
-      const stakeVal = Number(item.stake || 0);
-      const isSoloMidHarvest = role === 'SOLO' && !anyLiveLeg && stakeVal > 0 && Number(item.total_odds || 0) >= 15 && cashoutOffer >= stakeVal * 3.5;
-      const isTacticalProfitLock = role === 'TACTICAL_VETTED' && !anyLiveLeg && equity >= 0.88;
-      const triggerCashout = AUTO_CASHOUT && cashoutOffer > 0 && (
-        (item.kind === 'TICKET' && (equity >= 0.92 || cashoutOffer >= 100.0)) ||
-        (item.kind === 'BULLET' && role === 'HARVESTER' && !anyLiveLeg && cashoutOffer >= pairTarget) ||
-        (item.kind === 'BULLET' && (isSoloMidHarvest || isTacticalProfitLock)) ||
-        (item.kind === 'BULLET' && role !== 'HARVESTER' && (equity >= 0.85 || cashoutOffer >= 150.0))
-      );
+      const { trigger: triggerCashout, reason: cashoutReason } = evaluateAutoCashoutDecision(item, {
+        cashoutOffer,
+        anyLiveLeg,
+        autoCashout: AUTO_CASHOUT,
+      });
 
       if (triggerCashout) {
-        console.log(`[AUTO-CASHOUT TRIGGERED] ${item.kind} ${code} offering GHS ${cashoutOffer.toFixed(2)} (${(equity * 100).toFixed(1)}% equity)!`);
+        console.log(`[AUTO-CASHOUT TRIGGERED] ${item.kind} ${code} (${cashoutReason}) offering GHS ${cashoutOffer.toFixed(2)} (${(equity * 100).toFixed(1)}% equity)!`);
         await page.goto('https://www.sportybet.com/gh/m/my_accounts/open_bets', { waitUntil: 'domcontentloaded', timeout: 35000 });
         await page.waitForTimeout(3000);
         const ok = await executeCashoutOnPage(page, item);

@@ -9,6 +9,7 @@ const {
   isLeagueBanned,
   selectBestDisjointTriple,
 } = require('../syndicate/autonomous_push_shield');
+const { evaluateAutoCashoutDecision } = require('../syndicate/monitor_syndicate_bets');
 
 test('classifyMarket separates integer push-shield lines from half-lines', () => {
   assert.equal(classifyMarket('Over/Under: Under 4 @1.2100'), 'UNDER_4_0');
@@ -37,22 +38,36 @@ test('normalizeTeamPair and isLeagueBanned enforce rematch & Eredivisie exclusio
   assert.equal(isLeagueBanned('LaLiga', 'Spain', banned), false);
 });
 
-test('selectBestDisjointTriple picks highest Betradar EV staggered triple >= 1.38x', () => {
+test('selectBestDisjointTriple allows simultaneous kickoffs and prefers highest EV + fastest settlement', () => {
   const base = Date.parse('2026-12-19T15:00:00Z');
   const cands = [
     { eventId: 'e1', matchName: 'A vs B', uOdds: 1.13, singleEv: 0.992, startTime: base },
-    { eventId: 'e2', matchName: 'C vs D', uOdds: 1.13, singleEv: 0.990, startTime: base + 120 * 60 * 1000 },
-    { eventId: 'e3', matchName: 'E vs F', uOdds: 1.11, singleEv: 0.993, startTime: base + 240 * 60 * 1000 },
-    { eventId: 'e4', matchName: 'G vs H', uOdds: 1.25, singleEv: 0.986, startTime: base + 360 * 60 * 1000 },
+    { eventId: 'e2', matchName: 'C vs D', uOdds: 1.13, singleEv: 0.990, startTime: base },
+    { eventId: 'e3', matchName: 'E vs F', uOdds: 1.11, singleEv: 0.993, startTime: base },
+    { eventId: 'e4', matchName: 'G vs H', uOdds: 1.25, singleEv: 0.986, startTime: base + 24 * 3600 * 1000 },
   ];
   const picked = selectBestDisjointTriple(cands, 1.38);
   assert.ok(picked);
-  assert.deepEqual(picked.trio.map(x => x.eventId), ['e1', 'e2', 'e3']);
+  assert.deepEqual(picked.trio.map(x => x.eventId).sort(), ['e1', 'e2', 'e3']);
+  assert.equal(picked.spanMs, 0);
   assert.ok(picked.combOdds >= 1.41);
+});
 
-  // Rejects simultaneous un-staggered triples (<90m span)
-  const sameTime = cands.slice(0, 3).map(x => ({ ...x, startTime: base }));
-  assert.equal(selectBestDisjointTriple(sameTime, 1.38), null);
+test('evaluateAutoCashoutDecision NEVER cashes out 3F Push-Shields (0% vig leak) but DOES lock 50F at >=88%', () => {
+  // 3F Push-Shield (9GN6HW / ER55VZ): even at 89% equity, must HOLD to full settlement!
+  const ps3f = { kind: 'BULLET', role: 'TACTICAL_VETTED', number: 3, stake: 10.0, total_odds: 1.42, potential_payout: 14.17 };
+  assert.equal(evaluateAutoCashoutDecision(ps3f, { cashoutOffer: 12.60, anyLiveLeg: false, autoCashout: true }).trigger, false);
+  assert.equal(evaluateAutoCashoutDecision(ps3f, { cashoutOffer: 12.60, anyLiveLeg: true, autoCashout: true }).trigger, false);
+
+  // 50F @ 1.01 marathon (960QWE): auto-locks profit at >= 88% equity when no leg is live
+  const f50 = { kind: 'BULLET', role: 'TACTICAL_VETTED', number: 50, stake: 20.0, total_odds: 1.64, potential_payout: 32.89 };
+  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 27.55, anyLiveLeg: false, autoCashout: true }).trigger, false); // 83.8% -> hold
+  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 29.10, anyLiveLeg: true, autoCashout: true }).trigger, false);  // live leg -> wait
+  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 29.10, anyLiveLeg: false, autoCashout: true }).trigger, true);  // 88.5% -> lock!
+
+  // High-odds SOLO (>=15x): mid-flight harvest at >= 3.5x stake
+  const solo = { kind: 'BULLET', role: 'SOLO', number: 15, stake: 3.0, total_odds: 90.0, potential_payout: 270.0 };
+  assert.equal(evaluateAutoCashoutDecision(solo, { cashoutOffer: 11.0, anyLiveLeg: false, autoCashout: true }).trigger, true);
 });
 
 test('buildEdgeEvolutionReport audits live SQLite ledger with GREEN circuit breaker', () => {
