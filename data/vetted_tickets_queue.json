@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1903,7 +1903,7 @@
     {
       "id": "TACTICAL_20261219_WKND_PUSH_SHIELD",
       "title": "Weekend 3F Defensive Push-Shield (Burnley/Stoke, AC Milan/Como, Alaves/Elche Under 4.0)",
-      "status": "QUEUED",
+      "status": "PLACED",
       "stake_ghs": 10,
       "min_combined_odds": 1.6,
       "estimated_ev": 0.99,
@@ -1943,7 +1943,12 @@
           "selection": "Over/Under: Under 4.0",
           "minOdds": 1.15
         }
-      ]
+      ],
+      "booking_code": "ER55VZ",
+      "placed_at": "2026-12-19T09:58:17.773Z",
+      "live_odds": 1.68,
+      "potential_win": 16.85,
+      "result_note": "Placed ER55VZ @ 1.68x -> GHS 16.85"
     }
   ]
 }
