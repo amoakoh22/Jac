@@ -1,0 +1,78 @@
+name: Jac Cloud LLM RSI Scientist (Daily Autonomous Research)
+
+on:
+  schedule:
+    - cron: '15 6 * * *' # Daily 06:15 UTC morning quant audit
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: jac-rsi-scientist
+  cancel-in-progress: false
+
+jobs:
+  rsi-scientist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Jac Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Refresh Zero-Chromium CLV Odds-Drift & Edge Evolution Telemetry
+        run: |
+          node syndicate/clv_odds_tracker.js
+          node syndicate/edge_evolution_engine.js
+
+      - name: Run Cloud LLM RSI Scientist (Gemini Free Tier)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY secret not set yet. Add a free key from aistudio.google.com/apikey to enable daily autonomous LLM RSI briefs."
+            node syndicate/rsi_scientist.js --dry-run
+            exit 0
+          fi
+          node syndicate/rsi_scientist.js
+
+      - name: Open GitHub Issue on HIGH-Priority Leak or Breakthrough
+        if: env.HAS_KEY == 'true'
+        env:
+          HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f data/rsi_daily_brief.json ]; then exit 0; fi
+          ALERT=$(node -e "const d=require('./data/rsi_daily_brief.json'); console.log(d.latest?.analysis?.priority_alert || 'NONE');")
+          echo "RSI priority_alert=$ALERT"
+          if [ "$ALERT" = "HIGH" ]; then
+            TODAY=$(date -u +%Y-%m-%d)
+            TITLE="[Jac RSI HIGH Alert] Daily Quant Brief ($TODAY)"
+            EXISTING=$(gh issue list --state open --search "$TITLE" --json number -q 'length')
+            if [ "$EXISTING" = "0" ]; then
+              gh issue create --title "$TITLE" --body-file docs/RSI_DAILY_BRIEF.md
+            fi
+          fi
+
+      - name: Commit & Push Updated RSI Brief & CLV Telemetry
+        run: |
+          sqlite3 data/syndicate_ledger.sqlite "PRAGMA integrity_check;" | grep -qx "ok"
+          git config user.name "Jac RSI Scientist"
+          git config user.email "jac-syndicate@users.noreply.github.com"
+          git add data/syndicate_ledger.sqlite data/clv_timing_research.json data/edge_evolution_report.json data/rsi_daily_brief.json docs/RSI_DAILY_BRIEF.md 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(rsi-scientist): daily autonomous LLM quant brief & CLV telemetry"
+            git pull --rebase -X theirs origin main
+            git push origin main || (git pull --rebase -X theirs origin main && git push origin main)
+          else
+            echo "No RSI updates to commit."
+          fi

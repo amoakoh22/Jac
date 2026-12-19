@@ -22,6 +22,9 @@
    - **Note:** Never run a local VM daemon alongside GitHub Actions (causes SQLite git rebase races).
 3. **Live KPI Terminal / J-Tab (GitHub Pages):**
    - https://amoakoh22.github.io/Jac/ (rendered to `index.html`, `docs/index.html`, and `syndicate/syndicate_terminal.html` on every active cycle; auto-reloads every 120s, shows red `STALE` banner if >45m old, `status.json` alert if `>= 3` consecutive cloud failures).
+4. **Cloud LLM RSI Scientist (Layer 2 — [.github/workflows/jac_rsi_scientist.yml](../.github/workflows/jac_rsi_scientist.yml)):**
+   - Runs daily (`06:15 UTC` + manual dispatch) using free-tier Google Gemini API (`GEMINI_API_KEY` GitHub Secret).
+   - Audits SQLite ledger, CLV odds-drift snapshots (`syndicate/clv_odds_tracker.js`), edge evolution report, and its own prior briefs (`data/rsi_daily_brief.json`) to publish `docs/RSI_DAILY_BRIEF.md` and open a GitHub Issue on `HIGH` priority leaks or breakthroughs. Strictly isolated from Layer 1 live money & risk guardrails.
 
 ---
 
