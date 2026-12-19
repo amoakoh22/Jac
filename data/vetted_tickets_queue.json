@@ -667,7 +667,7 @@
     },
     {
       "id": "USER_REQ_20261210_50F_101_GHS20",
-      "title": "50F @1.01 Tail Fortress (960QWE Clone \u2014 User-Directed GHS 20.00)",
+      "title": "50F @1.01 Tail Fortress (960QWE Clone — User-Directed GHS 20.00)",
       "status": "PLACED",
       "user_override_risk_guards": true,
       "stake_ghs": 20,
@@ -1953,7 +1953,7 @@
     {
       "id": "TACTICAL_20261219_WKND_PUSH_SHIELD_SLOT2",
       "title": "Weekend 3F Defensive Push-Shield Slot #2 (Valencia/Espanyol, Torino/Cagliari, Getafe/Levante Under 4.0)",
-      "status": "QUEUED",
+      "status": "PLACED",
       "stake_ghs": 10,
       "min_combined_odds": 1.38,
       "estimated_ev": 0.99,
@@ -1993,7 +1993,12 @@
           "selection": "Over/Under: Under 4.0",
           "minOdds": 1.1
         }
-      ]
+      ],
+      "booking_code": "9GN6HW",
+      "placed_at": "2026-12-19T10:44:00.981Z",
+      "live_odds": 1.42,
+      "potential_win": 14.17,
+      "result_note": "Placed 9GN6HW @ 1.42x -> GHS 14.17"
     }
   ]
 }
