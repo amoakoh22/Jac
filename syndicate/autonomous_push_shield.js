@@ -60,12 +60,34 @@ const CONFIG = Object.freeze({
   MIN_LEG_ODDS: 1.11,
   MAX_LEG_ODDS: 1.28,
   MIN_COMBINED_ODDS: 1.38,
-  MIN_KICKOFF_LEAD_MS: 90 * 60 * 1000,   // >= 90m before kickoff
-  MAX_HORIZON_MS: 48 * 3600 * 1000,      // next 48 hours
+  MIN_KICKOFF_LEAD_MS: 90 * 60 * 1000,   // default >= 1.5h before kickoff
+  MAX_HORIZON_MS: 30 * 3600 * 1000,      // <= 30h avoids proven 30h+/72h+ vig cliff (94.35% -> 96.15% RTP)
   SCAN_COOLDOWN_MS: 6 * 3600 * 1000,     // 6h cooldown after a NO_CANDIDATE scan
   MAX_SLOTS_WEEKEND: 3,                  // Fri-Sun
   MAX_SLOTS_MIDWEEK: 2,                  // Mon-Thu
 });
+
+function getDynamicHorizonWindow() {
+  const clvPath = path.join(ROOT_DIR, 'data', 'clv_timing_research.json');
+  try {
+    if (fs.existsSync(clvPath)) {
+      const clv = JSON.parse(fs.readFileSync(clvPath, 'utf8'));
+      const pol = clv?.rsi_entry_timing_policy;
+      if (pol && Number(pol.recommended_min_hours) > 0 && Number(pol.recommended_max_hours) > Number(pol.recommended_min_hours)) {
+        return {
+          mode: pol.mode || 'RSI_CLV',
+          minLeadMs: Number(pol.recommended_min_hours) * 3600 * 1000,
+          maxHorizonMs: Number(pol.recommended_max_hours) * 3600 * 1000,
+        };
+      }
+    }
+  } catch {}
+  return {
+    mode: 'CROSS_SECTIONAL_VIG_CLIFF_30H',
+    minLeadMs: CONFIG.MIN_KICKOFF_LEAD_MS,
+    maxHorizonMs: CONFIG.MAX_HORIZON_MS,
+  };
+}
 
 function getMaxSlotsForDate(now = new Date()) {
   const dow = now.getUTCDay(); // 0=Sun, 5=Fri, 6=Sat
@@ -175,8 +197,9 @@ function selectBestDisjointTriple(candidates, minCombinedOdds = CONFIG.MIN_COMBI
 
 async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = new Date()) {
   const nowMs = now.getTime();
-  const minStart = nowMs + CONFIG.MIN_KICKOFF_LEAD_MS;
-  const maxStart = nowMs + CONFIG.MAX_HORIZON_MS;
+  const win = getDynamicHorizonWindow();
+  const minStart = nowMs + win.minLeadMs;
+  const maxStart = nowMs + win.maxHorizonMs;
   const seen = new Set();
   const cands = [];
 

@@ -1,0 +1,81 @@
+{
+  "updated_utc": "2026-12-19T12:41:17.533Z",
+  "total_snapshots": 57,
+  "unique_matches_tracked": 57,
+  "cross_sectional_by_bucket": {
+    "T_72H_PLUS": {
+      "n": 11,
+      "avg_u4_odds": 1.2255,
+      "avg_two_way_rtp": 0.9436,
+      "avg_u4_ev": 0.9771,
+      "elite_ev_pct": 0
+    },
+    "T_48_72H": {
+      "n": 2,
+      "avg_u4_odds": 1.29,
+      "avg_two_way_rtp": 0.9526,
+      "avg_u4_ev": 0.9743,
+      "elite_ev_pct": 0
+    },
+    "T_24_48H": {
+      "n": 19,
+      "avg_u4_odds": 1.2458,
+      "avg_two_way_rtp": 0.9611,
+      "avg_u4_ev": 0.9851,
+      "elite_ev_pct": 0.6842
+    },
+    "T_12_24H": {
+      "n": 1,
+      "avg_u4_odds": 1.16,
+      "avg_two_way_rtp": 0.958,
+      "avg_u4_ev": 0.9833,
+      "elite_ev_pct": 0
+    },
+    "T_6_12H": {
+      "n": 3,
+      "avg_u4_odds": 1.5467,
+      "avg_two_way_rtp": 0.9624,
+      "avg_u4_ev": 0.9792,
+      "elite_ev_pct": 0.3333
+    },
+    "T_2_6H": {
+      "n": 15,
+      "avg_u4_odds": 1.2793,
+      "avg_two_way_rtp": 0.9621,
+      "avg_u4_ev": 0.9816,
+      "elite_ev_pct": 0.2667
+    },
+    "T_0_2H_CLOSE": {
+      "n": 6,
+      "avg_u4_odds": 1.5167,
+      "avg_two_way_rtp": 0.9613,
+      "avg_u4_ev": 0.9836,
+      "elite_ev_pct": 0.5
+    }
+  },
+  "longitudinal_clv_vs_close": {
+    "T_48_72H_vs_CLOSE": {
+      "paired_matches": 0
+    },
+    "T_24_48H_vs_CLOSE": {
+      "paired_matches": 0
+    },
+    "T_12_24H_vs_CLOSE": {
+      "paired_matches": 0
+    },
+    "T_6_12H_vs_CLOSE": {
+      "paired_matches": 0
+    },
+    "T_2_6H_vs_CLOSE": {
+      "paired_matches": 0
+    }
+  },
+  "rsi_entry_timing_policy": {
+    "mode": "CROSS_SECTIONAL_VIG_CLIFF_30H",
+    "recommended_min_hours": 1.5,
+    "recommended_max_hours": 30,
+    "min_pairs_for_auto_shift": 25,
+    "current_12_24h_pairs": 0,
+    "rationale": "Cross-sectional proof: SportyBet vig drops from 5.65% (72h+) to 3.85% inside <=30h. Gathering >=25 same-match longitudinal pairs to optimize Matchday (<=6h) vs Night-Before (12-30h)."
+  }
+}

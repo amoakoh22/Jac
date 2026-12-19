@@ -77,3 +77,43 @@ test('buildEdgeEvolutionReport audits live SQLite ledger with GREEN circuit brea
   assert.ok(report.circuit_breaker.u4_sample_size >= 15);
   assert.ok(report.circuit_breaker.u4_survival_rate >= 0.90);
 });
+
+test('clv_odds_tracker classifies lead-time buckets and auto-shifts RSI entry window at N>=25 pairs', () => {
+  const os = require('os');
+  const path = require('path');
+  const fs = require('fs');
+  const { DatabaseSync } = require('node:sqlite');
+  const { classifyLeadTimeBucket, ensureClvSchema, analyzeClvTiming } = require('../syndicate/clv_odds_tracker');
+
+  assert.equal(classifyLeadTimeBucket(1.2), 'T_0_2H_CLOSE');
+  assert.equal(classifyLeadTimeBucket(4.5), 'T_2_6H');
+  assert.equal(classifyLeadTimeBucket(10.0), 'T_6_12H');
+  assert.equal(classifyLeadTimeBucket(18.0), 'T_12_24H');
+  assert.equal(classifyLeadTimeBucket(36.0), 'T_24_48H');
+  assert.equal(classifyLeadTimeBucket(60.0), 'T_48_72H');
+  assert.equal(classifyLeadTimeBucket(96.0), 'T_72H_PLUS');
+
+  // Synthetic DB with 26 matches where Matchday Close beats 12-24h Early by +0.40% EV
+  const tmpDb = path.join(os.tmpdir(), `jac_clv_test_${Date.now()}.sqlite`);
+  try {
+    const db = new DatabaseSync(tmpDb);
+    ensureClvSchema(db);
+    const ins = db.prepare(`
+      INSERT INTO syndicate_odds_drift_snapshots (
+        event_id, league, country, match_name, kickoff_utc, captured_at_utc,
+        hours_to_kickoff, time_bucket, u4_odds, o4_odds, u4_prob, two_way_rtp, u4_ev
+      ) VALUES (?, 'LaLiga', 'Spain', 'A vs B', '2026-12-20T15:00:00Z', '2026-12-19T15:00:00Z', ?, ?, ?, 5.5, 0.84, 0.96, ?)
+    `);
+    for (let i = 0; i < 26; i++) {
+      ins.run(`ev_${i}`, 18.0, 'T_12_24H', 1.17, 0.9820);
+      ins.run(`ev_${i}`, 1.0, 'T_0_2H_CLOSE', 1.18, 0.9860);
+    }
+    db.close();
+
+    const rep = analyzeClvTiming(tmpDb);
+    assert.equal(rep.rsi_entry_timing_policy.mode, 'RSI_LONGITUDINAL_MATCHDAY_OPTIMAL');
+    assert.equal(rep.rsi_entry_timing_policy.recommended_max_hours, 8.0);
+  } finally {
+    if (fs.existsSync(tmpDb)) fs.unlinkSync(tmpDb);
+  }
+});
