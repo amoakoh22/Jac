@@ -59,11 +59,11 @@ test('evaluateAutoCashoutDecision NEVER cashes out 3F Push-Shields (0% vig leak)
   assert.equal(evaluateAutoCashoutDecision(ps3f, { cashoutOffer: 12.60, anyLiveLeg: false, autoCashout: true }).trigger, false);
   assert.equal(evaluateAutoCashoutDecision(ps3f, { cashoutOffer: 12.60, anyLiveLeg: true, autoCashout: true }).trigger, false);
 
-  // 50F @ 1.01 marathon (960QWE): auto-locks profit at >= 88% equity when no leg is live
+  // 50F @ 1.01 marathon (960QWE): auto-locks profit at >= 85% equity when no leg is live
   const f50 = { kind: 'BULLET', role: 'TACTICAL_VETTED', number: 50, stake: 20.0, total_odds: 1.64, potential_payout: 32.89 };
   assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 27.55, anyLiveLeg: false, autoCashout: true }).trigger, false); // 83.8% -> hold
-  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 29.10, anyLiveLeg: true, autoCashout: true }).trigger, false);  // live leg -> wait
-  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 29.10, anyLiveLeg: false, autoCashout: true }).trigger, true);  // 88.5% -> lock!
+  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 28.10, anyLiveLeg: true, autoCashout: true }).trigger, false);  // live leg -> wait
+  assert.equal(evaluateAutoCashoutDecision(f50, { cashoutOffer: 28.10, anyLiveLeg: false, autoCashout: true }).trigger, true);  // 85.4% -> lock!
 
   // High-odds SOLO (>=15x): mid-flight harvest at >= 3.5x stake
   const solo = { kind: 'BULLET', role: 'SOLO', number: 15, stake: 3.0, total_odds: 90.0, potential_payout: 270.0 };

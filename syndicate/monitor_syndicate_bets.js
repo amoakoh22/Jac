@@ -332,8 +332,8 @@ function evaluateAutoCashoutDecision(item, { cashoutOffer = 0, anyLiveLeg = fals
     return { trigger: true, reason: 'HARVESTER_PAIR_LOCK' };
   }
   if (role === 'TACTICAL_VETTED') {
-    if (legsCount >= 10 && !anyLiveLeg && equity >= 0.88) {
-      return { trigger: true, reason: 'LONG_HORIZON_88PCT_PROFIT_LOCK' };
+    if (legsCount >= 10 && !anyLiveLeg && equity >= 0.85) {
+      return { trigger: true, reason: 'LONG_HORIZON_85PCT_PROFIT_LOCK' };
     }
     return { trigger: false, reason: 'TACTICAL_HOLD' };
   }

@@ -557,10 +557,32 @@ def update_market_performance(conn):
     now = utc_now_iso()
     cursor = conn.cursor()
 
+    # Build match -> real league lookup from vetted_tickets_queue.json & CLV snapshots
+    known_leagues = {}
+    qpath = os.path.join(BASE_DIR, "data", "vetted_tickets_queue.json")
+    if os.path.exists(qpath):
+        try:
+            qdata = json.load(open(qpath, encoding="utf-8"))
+            for t in qdata.get("tickets") or []:
+                for leg in t.get("legs") or []:
+                    mn = (leg.get("matchName") or "").strip().lower()
+                    lg = (leg.get("league") or "").strip()
+                    if mn and lg:
+                        known_leagues[mn] = lg
+        except Exception:
+            pass
+    try:
+        for mn, lg in cursor.execute("SELECT DISTINCT match_name, league FROM syndicate_odds_drift_snapshots WHERE league != ''").fetchall():
+            if mn and lg:
+                known_leagues[mn.strip().lower()] = lg.strip()
+    except sqlite3.Error:
+        pass
+
     # Deduplicate settled legs per (booking_code, match_name, selection)
     anchor_rows = cursor.execute(
         """
         SELECT booking_code, match_name, selection,
+               MAX(CASE WHEN source_code IS NOT NULL AND source_code != '' AND LENGTH(source_code) != 6 THEN source_code ELSE '' END) AS src_league,
                CASE WHEN SUM(CASE WHEN status='LOST' THEN 1 ELSE 0 END) > 0 THEN 'LOST'
                     WHEN SUM(CASE WHEN status='WON' THEN 1 ELSE 0 END) > 0 THEN 'WON'
                     ELSE 'OTHER' END AS resolved_status
@@ -591,10 +613,11 @@ def update_market_performance(conn):
             if exp_prob is not None and 0.0 < exp_prob <= 1.0:
                 d["exp_probs"].append(exp_prob)
 
-    for bcode, mname, sel, st in anchor_rows:
+    for bcode, mname, sel, src_league, st in anchor_rows:
         if st not in ("WON", "LOST"):
             continue
-        lg = infer_league(mname)
+        explicit_lg = (src_league or "").strip() or known_leagues.get((mname or "").strip().lower())
+        lg = infer_league(mname, explicit_lg)
         mkey = canonicalize_market_key(sel, "", lg)
         leg_odds, leg_prob, _ = parse_telemetry_from_selection(sel)
         if leg_prob is None and leg_odds and leg_odds > 1.0:

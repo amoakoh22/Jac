@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-12-19T13:39:31Z",
+  "last_updated": "2026-12-19T13:53:31Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
@@ -129,6 +129,16 @@
           "market": "UNDER_4_5",
           "league_pattern": "Ligue 2",
           "reason": "Auto-banned by closed-loop learner (0W-2L, gap=-0.82)"
+        },
+        {
+          "market": "1X2_2UP",
+          "league_pattern": "International Clubs - UEFA Champions League",
+          "reason": "Auto-banned by closed-loop learner (3W-2L, gap=-0.18)"
+        },
+        {
+          "market": "DOUBLE_CHANCE",
+          "league_pattern": "Netherlands - Eredivisie",
+          "reason": "Auto-banned by closed-loop learner (1W-2L, gap=-0.45)"
         }
       ]
     },

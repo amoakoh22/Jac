@@ -103,6 +103,16 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
     top_hypotheses: (h.analysis?.new_edge_hypotheses || []).slice(0, 2).map(x => x.title || x),
   }));
 
+  const syndicateFiles = [];
+  for (const dir of ['syndicate', path.join('syndicate', 'quant')]) {
+    const full = path.join(ROOT_DIR, dir);
+    if (fs.existsSync(full)) {
+      for (const f of fs.readdirSync(full)) {
+        if (/\.(js|py)$/.test(f)) syndicateFiles.push(`${dir}/${f}`);
+      }
+    }
+  }
+
   return {
     generated_utc: now.toISOString(),
     accounting: {
@@ -126,10 +136,11 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
     clv_timing_research: clv,
     current_strategy_rules: {
       core_edge: '3F Tier-1 Football Integer Push-Shield (Under 4.0, 0% overlap, 2-3 disjoint slots max)',
-      cashout_policy: 'Short-leg <=5F Push-Shields NEVER auto-cashout (0% vig leak); >=10F marathons lock >=88% equity when !anyLiveLeg',
+      cashout_policy: 'Short-leg <=5F Push-Shields NEVER auto-cashout (0% vig leak); >=10F marathons lock >=85% equity when !anyLiveLeg to recycle capital into high-ROI 3F edge',
       entry_timing: clv.rsi_entry_timing_policy,
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
+    repo_code_files: syndicateFiles.sort(),
     prior_rsi_memory: priorSummaries,
   };
 }
@@ -137,12 +148,13 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
 function buildScientistPrompt(packet) {
   return [
     'You are the Jac Syndicate Autonomous RSI (Recursive Self-Improvement) Quant Scientist.',
-    'You run on a strict institutional doctrine (Dec 7 Laws):',
-    '  1. Profit is the ONLY KPI. Never celebrate uptime, volume, or luck while all-in P&L is negative.',
-    '  2. Be brutally honest and adversarial. Actively try to falsify our current strategy assumptions.',
+    'MISSION: We are NOT building software for software\'s sake — our ONLY goal is compounding real cash profits (GHS 182 -> GHS 1,000 -> GHS 10,000+) by discovering genuine SportyBet pricing inefficiencies, market innovations, capital-velocity unlocks, and verifiable betting edges.',
+    'You operate under our strict institutional doctrine (Dec 7 Laws):',
+    '  1. Profit & capital compounding are the ONLY KPIs. Never celebrate uptime, volume, or luck while all-in P&L is negative. Avoid defensive paralysis — find how to MAKE money safely.',
+    '  2. Be brutally honest and adversarial. Actively falsify weak assumptions AND hunt for new repeatable market edges (e.g., alternative integer totals, Asian handicaps, team totals, league pricing anomalies, optimal stake scaling).',
     '  3. Never confuse small-sample variance with proven edge. Always cite exact N, win rate, and EV math.',
     '  4. HARD SAFETY INVARIANT: NEVER recommend weakening LIQUID_CASH_FLOOR (120 GHS), PROFIT_LOCK_FLOOR (15% drawdown brake / 250 GHS post-breakeven lock), or the 12% single-ticket cap.',
-    '  5. Build recursively on prior_rsi_memory — do not repeat stale advice; evaluate whether prior hypotheses gained or lost support in the new data.',
+    '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — track whether past hypotheses worked or failed.',
     '',
     'Analyze the live empirical telemetry JSON below and respond with ONLY valid JSON (no markdown fences) matching this exact schema:',
     '{',

@@ -17,7 +17,7 @@ test('rsi_scientist builds ground-truth empirical packet and adversarial prompt'
   assert.ok(packet.clv_timing_research.total_snapshots >= 50);
 
   const prompt = buildScientistPrompt(packet);
-  assert.match(prompt, /Profit is the ONLY KPI/i);
+  assert.match(prompt, /Profit & capital compounding are the ONLY KPIs/i);
   assert.match(prompt, /NEVER recommend weakening LIQUID_CASH_FLOOR/i);
   assert.match(prompt, /EMPIRICAL_TELEMETRY_JSON/);
 });

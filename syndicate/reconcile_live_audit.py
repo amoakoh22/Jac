@@ -21,23 +21,31 @@ def norm(s):
 
 def update_legs(c, code, selections, now):
     rows = c.execute(
-        "SELECT ledger_id, match_name FROM syndicate_creator_anchor_ledger WHERE booking_code=?", (code,)
+        "SELECT ledger_id, match_name, source_code FROM syndicate_creator_anchor_ledger WHERE booking_code=?", (code,)
     ).fetchall()
     for x in selections or []:
         st = {1: "WON", 2: "LOST", 3: "VOID"}.get(x.get("status"))
-        if not st:
+        tourn = (x.get("tournament") or x.get("tournamentName") or "").strip()
+        if not st and not tourn:
             continue
         h, a = norm(x.get("home", "")), norm(x.get("away", ""))
-        for lid, mn in rows:
+        for lid, mn, cur_src in rows:
             parts = re.split(r"\s+vs?\s+", mn, maxsplit=1)
             if len(parts) != 2:
                 continue
             ph, pa = norm(parts[0]), norm(parts[1])
             if (ph in h or h in ph) and (pa in a or a in pa):
-                c.execute(
-                    "UPDATE syndicate_creator_anchor_ledger SET status=?, updated_at=? WHERE ledger_id=?",
-                    (st, now, lid),
-                )
+                new_src = tourn if (tourn and (not cur_src or re.fullmatch(r"[A-Z0-9]{6}", cur_src.strip()))) else cur_src
+                if st:
+                    c.execute(
+                        "UPDATE syndicate_creator_anchor_ledger SET status=?, source_code=?, updated_at=? WHERE ledger_id=?",
+                        (st, new_src or "", now, lid),
+                    )
+                elif new_src != cur_src:
+                    c.execute(
+                        "UPDATE syndicate_creator_anchor_ledger SET source_code=?, updated_at=? WHERE ledger_id=?",
+                        (new_src, now, lid),
+                    )
                 break
 
 
