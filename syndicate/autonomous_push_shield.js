@@ -87,6 +87,9 @@ function loadLiveStrategyConfig() {
     maxSlotsMidweek: Number(overrides.max_slots_midweek || CONFIG.MAX_SLOTS_MIDWEEK),
     minKickoffLeadHours: Number(overrides.min_kickoff_lead_hours || (CONFIG.MIN_KICKOFF_LEAD_MS / 3600000)),
     maxHorizonHours: Number(overrides.max_horizon_hours || (CONFIG.MAX_HORIZON_MS / 3600000)),
+    enabledIntegerMarkets: Array.isArray(overrides.enabled_integer_markets) && overrides.enabled_integer_markets.length
+      ? overrides.enabled_integer_markets
+      : ['UNDER_4_0', 'UNDER_5_0', 'OVER_2_0'],
     priorityLeagues: Array.isArray(overrides.priority_leagues) ? overrides.priority_leagues : ['LaLiga', 'Premier League', 'Serie A', 'Championship'],
     extraBannedLeagues: Array.isArray(overrides.extra_banned_leagues) ? overrides.extra_banned_leagues : ['Eredivisie'],
   };
@@ -234,6 +237,13 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
   const maxOdds = liveCfg.maxLegOdds;
   const minEv = liveCfg.minBetradarEv;
   const prioSet = new Set((liveCfg.priorityLeagues || []).map(x => String(x).toLowerCase()));
+  const enabledSet = new Set((liveCfg.enabledIntegerMarkets || ['UNDER_4_0', 'UNDER_5_0', 'OVER_2_0']).map(x => String(x).toUpperCase()));
+
+  const INTEGER_SPECS = [
+    { key: 'UNDER_4_0', specifier: 'total=4', outcomeId: '13', oppOutcomeId: '12', label: 'Over/Under: Under 4.0' },
+    { key: 'UNDER_5_0', specifier: 'total=5', outcomeId: '13', oppOutcomeId: '12', label: 'Over/Under: Under 5.0' },
+    { key: 'OVER_2_0',  specifier: 'total=2', outcomeId: '12', oppOutcomeId: '13', label: 'Over/Under: Over 2.0' },
+  ].filter(s => enabledSet.has(s.key));
 
   for (let i = 0; i < TIER1_PUSH_SHIELD_TOURNAMENTS.length; i += 4) {
     const chunk = TIER1_PUSH_SHIELD_TOURNAMENTS.slice(i, i + 4);
@@ -268,38 +278,50 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
           const pair = normalizeTeamPair(mn);
           if (pair && activeState.recentMatchPairs.has(pair)) continue; // cup-rematch filter
 
-          const u4 = (ev.markets || []).find(m => String(m.id) === '18' && m.specifier === 'total=4' && m.status === 0);
-          if (!u4) continue;
-          const over = (u4.outcomes || []).find(o => String(o.id) === '12' && o.isActive === 1);
-          const under = (u4.outcomes || []).find(o => String(o.id) === '13' && o.isActive === 1);
-          if (!over || !under) continue;
+          // Evaluate all enabled integer push-shield lines (U4.0 / U5.0 / O2.0) and pick the best EV line for this match
+          let bestLeg = null;
+          for (const spec of INTEGER_SPECS) {
+            if (spec.key === 'OVER_2_0' && /eerste divisie/i.test(league)) continue; // canonical ban
+            const mkt = (ev.markets || []).find(m => String(m.id) === '18' && m.specifier === spec.specifier && m.status === 0);
+            if (!mkt) continue;
+            const pick = (mkt.outcomes || []).find(o => String(o.id) === spec.outcomeId && o.isActive === 1);
+            const opp = (mkt.outcomes || []).find(o => String(o.id) === spec.oppOutcomeId && o.isActive === 1);
+            if (!pick || !opp) continue;
 
-          const uOdds = parseFloat(under.odds);
-          const oOdds = parseFloat(over.odds);
-          const pWin = parseFloat(under.probability || 0);
-          if (!(uOdds >= minOdds && uOdds <= maxOdds)) continue;
-          if (!(pWin > 0 && pWin < 1)) continue;
+            const uOdds = parseFloat(pick.odds);
+            const oOdds = parseFloat(opp.odds);
+            const pWin = parseFloat(pick.probability || 0);
+            if (!(uOdds >= minOdds && uOdds <= maxOdds)) continue;
+            if (!(pWin > 0 && pWin < 1)) continue;
 
-          const rawEv = pWin * uOdds;
-          if (rawEv < minEv) continue;
-          const isPriority = prioSet.has(league.toLowerCase());
-          // Small +0.0015 ranking bonus for empirically proven priority leagues (LaLiga/EPL/Serie A/Championship)
-          const singleEv = rawEv + (isPriority ? 0.0015 : 0);
+            const rawEv = pWin * uOdds;
+            if (rawEv < minEv) continue;
+            const isPriority = prioSet.has(league.toLowerCase());
+            const singleEv = rawEv + (isPriority ? 0.0015 : 0);
 
-          cands.push({
-            eventId: ev.eventId,
-            matchName: mn,
-            league,
-            country,
-            kickoff_gmt: new Date(st).toISOString().slice(0, 16).replace('T', ' '),
-            startTime: st,
-            uOdds,
-            oOdds,
-            pWin,
-            rawEv,
-            singleEv,
-            isPriority,
-          });
+            if (!bestLeg || singleEv > bestLeg.singleEv) {
+              bestLeg = {
+                eventId: ev.eventId,
+                matchName: mn,
+                league,
+                country,
+                kickoff_gmt: new Date(st).toISOString().slice(0, 16).replace('T', ' '),
+                startTime: st,
+                marketKey: spec.key,
+                marketId: '18',
+                outcomeId: spec.outcomeId,
+                specifier: spec.specifier,
+                selection: spec.label,
+                uOdds,
+                oOdds,
+                pWin,
+                rawEv,
+                singleEv,
+                isPriority,
+              };
+            }
+          }
+          if (bestLeg) cands.push(bestLeg);
         }
       }
     } catch {
@@ -394,22 +416,22 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
 
   const newTicket = {
     id: ticketId,
-    title: `Autonomous 3F Push-Shield Slot #${slotNum} (${shortMatches} Under 4.0)`,
+    title: `Autonomous 3F Mode-C Push-Shield Slot #${slotNum} (${shortMatches})`,
     status: 'QUEUED',
     stake_ghs: stakeGhs,
     min_combined_odds: Math.max(liveCfg.minCombinedOdds, Math.round((picked.combOdds - 0.05) * 100) / 100),
     estimated_ev: Math.round(picked.combEv * 1000) / 1000,
     expires_utc: expiresUtc,
-    tactical_rationale: `Autonomously discovered & self-calibrated by Jac Edge Evolution Engine (U4.0 survival ${(report.circuit_breaker.u4_survival_rate * 100).toFixed(1)}% on N=${report.circuit_breaker.u4_sample_size}; avg Betradar single-leg EV ${(picked.avgEv * 100).toFixed(2)}%; 0% overlap; staggered across ${(picked.spanMs / 3600000).toFixed(1)}h).`,
+    tactical_rationale: `Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival ${(report.circuit_breaker.u4_survival_rate * 100).toFixed(1)}% on N=${report.circuit_breaker.u4_sample_size}; avg Betradar single-leg EV ${(picked.avgEv * 100).toFixed(2)}%; 0% overlap).`,
     legs: picked.trio.map(x => ({
       eventId: x.eventId,
       matchName: x.matchName,
       league: x.league,
       kickoff_gmt: x.kickoff_gmt,
-      marketId: '18',
-      outcomeId: '13',
-      specifier: 'total=4',
-      selection: 'Over/Under: Under 4.0',
+      marketId: x.marketId || '18',
+      outcomeId: x.outcomeId || '13',
+      specifier: x.specifier || 'total=4',
+      selection: x.selection || 'Over/Under: Under 4.0',
       minOdds: Math.max(1.09, Math.round((x.uOdds - 0.03) * 100) / 100),
     })),
   };

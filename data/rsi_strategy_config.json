@@ -1,17 +1,22 @@
 {
   "schema_version": "1.0.0",
-  "updated_utc": "2026-12-19T14:45:00Z",
-  "updated_by": "initial_baseline_from_dec19_audit",
+  "updated_utc": "2026-12-19T15:42:00Z",
+  "updated_by": "restore_original_mode_c_integer_universe",
   "strategy": {
     "stake_ghs": 10.0,
-    "min_betradar_single_ev": 0.985,
-    "min_leg_odds": 1.11,
-    "max_leg_odds": 1.28,
-    "min_combined_odds": 1.38,
+    "min_betradar_single_ev": 0.983,
+    "min_leg_odds": 1.16,
+    "max_leg_odds": 1.32,
+    "min_combined_odds": 1.65,
     "max_slots_weekend": 3,
     "max_slots_midweek": 2,
     "min_kickoff_lead_hours": 1.5,
     "max_horizon_hours": 30.0,
+    "enabled_integer_markets": [
+      "UNDER_4_0",
+      "UNDER_5_0",
+      "OVER_2_0"
+    ],
     "priority_leagues": [
       "LaLiga",
       "Premier League",

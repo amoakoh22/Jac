@@ -40,6 +40,7 @@ const NUMERIC_BOUNDS = Object.freeze({
 
 const INTEGER_FIELDS = new Set(['max_slots_weekend', 'max_slots_midweek']);
 const ARRAY_FIELDS = new Set(['priority_leagues', 'extra_banned_leagues']);
+const APPROVED_INTEGER_MARKETS = new Set(['UNDER_4_0', 'UNDER_5_0', 'OVER_2_0']);
 
 function validateAndSanitizePatch(patch, currentStrategy) {
   if (!patch || typeof patch !== 'object' || Array.isArray(patch)) {
@@ -50,6 +51,22 @@ function validateAndSanitizePatch(patch, currentStrategy) {
 
   for (const [key, rawVal] of Object.entries(patch)) {
     if (key === 'rationale' || key === 'apply_now') continue;
+
+    if (key === 'enabled_integer_markets') {
+      if (!Array.isArray(rawVal)) {
+        rejected.push('enabled_integer_markets must be an array');
+        continue;
+      }
+      const cleaned = [...new Set(rawVal.map(x => String(x || '').toUpperCase().trim()).filter(x => APPROVED_INTEGER_MARKETS.has(x)))];
+      if (!cleaned.length) {
+        rejected.push('enabled_integer_markets must retain at least 1 approved integer line');
+        continue;
+      }
+      const prev = JSON.stringify((currentStrategy[key] || []).slice().sort());
+      const next = JSON.stringify(cleaned.slice().sort());
+      if (prev !== next) applied[key] = cleaned;
+      continue;
+    }
 
     if (Object.prototype.hasOwnProperty.call(NUMERIC_BOUNDS, key)) {
       const [lo, hi] = NUMERIC_BOUNDS[key];
