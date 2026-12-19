@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T14:07:36.291Z",
+  "updated_utc": "2026-12-19T14:24:00.144Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -89,8 +89,12 @@
     "National League"
   ],
   "auto_banned_leagues": [
+    "Brazil - Brasileiro Serie A",
     "Bundesliga",
-    "Ligue 2"
+    "France - Ligue 1",
+    "Ligue 1",
+    "MKT101_H2H",
+    "QUANT_RTP"
   ],
   "last_auto_scan_utc": null,
   "last_auto_scan_note": null
