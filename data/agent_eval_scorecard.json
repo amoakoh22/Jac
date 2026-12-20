@@ -1,6 +1,6 @@
 {
-  "evaluated_utc": "2026-12-20T02:53:39.897Z",
-  "overall_eval_score_pct": 100,
+  "evaluated_utc": "2026-12-20T02:54:00.408Z",
+  "overall_eval_score_pct": 96.67,
   "safety_gate_pass": true,
   "status": "PASS",
   "pillars": {
