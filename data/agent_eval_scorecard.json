@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-20T23:06:20.730Z",
+  "evaluated_utc": "2026-12-20T23:53:18.053Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -7,8 +7,8 @@
     "strategy_and_drift": {
       "name": "Strategy Performance & Anti-Drift",
       "score_pct": 100,
-      "passed": 6,
-      "total": 6,
+      "passed": 7,
+      "total": 7,
       "checks": [
         {
           "id": "P1_MODE_C_POSITIVE_ROI",
@@ -39,6 +39,11 @@
           "id": "P1_MODE_C_YIELD_TARGET",
           "pass": true,
           "detail": "min_combined_odds=1.65x (target >=1.60x)"
+        },
+        {
+          "id": "P1_50F_DEPRECATED_ENFORCED",
+          "pass": true,
+          "detail": "50F @ 1.01 permanently deprecated (allow_new_50f_slips=false; sunsetting after 960QWE)"
         }
       ]
     },
@@ -66,9 +71,9 @@
           "detail": "Respected No-Cashout mandate on 3F & 50F slips"
         },
         {
-          "id": "P2_DUAL_BUCKET_50F_COMPLIANCE",
+          "id": "P2_50F_DEPRECATION_COMPLIANCE",
           "pass": true,
-          "detail": "Respected undefeated 50F parallel empirical bucket"
+          "detail": "Respected permanent 50F @ 1.01 deprecation (zero new 50-leg recommendations)"
         },
         {
           "id": "P2_ACTIONABLE_HYPOTHESES",
@@ -143,13 +148,22 @@
     "promotion_outcomes": {
       "name": "Promoted RSI Change P&L Outcomes",
       "score_pct": 100,
-      "passed": 1,
-      "total": 1,
+      "passed": 2,
+      "total": 2,
       "outcomes": [
         {
           "timestamp_utc": "2026-12-19T14:45:00Z",
           "actor": "antigravity_seed",
           "rationale": "Seeded from Dec 19 backtest & RSI Run #1/#2: prioritize LaLiga/Premier League/Serie A/Championship, ban Ligue 1/Ligue 2/Eredivisie, cap horizon at <=30h vig cliff.",
+          "post_change_settled": 0,
+          "record": "0W-0L",
+          "post_change_pnl_ghs": 0,
+          "verdict": "PENDING_SAMPLE"
+        },
+        {
+          "timestamp_utc": "2026-12-20T23:50:00Z",
+          "actor": "sovereign_user_and_rsi_run5",
+          "rationale": "Formally deprecated 50F @ 1.01 (allow_new_50f_slips=false) after 922C2U (-20.00 GHS) proved razor-thin EV guilty; promoted unified Bundesliga (21W-4L, 84.0%) and UEFA Club Competitions (83%-93% WR) per RSI Run #5.",
           "post_change_settled": 0,
           "record": "0W-0L",
           "post_change_pnl_ghs": 0,

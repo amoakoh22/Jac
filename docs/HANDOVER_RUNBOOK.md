@@ -1,13 +1,13 @@
 # Jac 24/7 Disaster Recovery & Handover Runbook
 
-> **Last Updated (UTC):** `2026-12-19T16:15Z`
+> **Last Updated (UTC):** `2026-12-20T23:50Z`
 >
 > **Principle:** The devbox VM is 100% disposable. **GitHub (`amoakoh22/Jac` `origin/main`) + GitHub Secrets + Google Apps Script** are the single source of truth. Zero critical state lives only on a VM.
 >
 > **Mandatory Reading on Every Handover (Anti-Drift & Anti-Amnesia Anchor — Read First):**
-> 0. [data/jac_core_doctrine.json](../data/jac_core_doctrine.json) — **Single Immutable Machine-Readable Truth** (risk floors, dual approved buckets `3F Mode-C [U4.0/U5.0/O2.0]` + `50F @ 1.01 Full-Ride`, No-Cashout on `<15x`, permanent bans; enforced automatically by `npm run eval`).
+> 0. [data/jac_core_doctrine.json](../data/jac_core_doctrine.json) — **Single Immutable Machine-Readable Truth** (risk floors, active bucket `3F Mode-C [U4.0/U5.0/O2.0]`, permanent `50F @ 1.01` deprecation after `960QWE` settles, No-Cashout on `<15x`, permanent bans; enforced automatically by `npm run eval`).
 > 1. [POST_MORTEM_REFLECTION_DEC7.md](./POST_MORTEM_REFLECTION_DEC7.md) — **5 Permanent Operating Laws** (Profit is the ONLY KPI; zero blind formula bets; own the full loop from vetting to execution; enforce hard profit-locks; be brutally honest early).
-> 2. [STRATEGY_EDGE_AUDIT.md](./STRATEGY_EDGE_AUDIT.md) — **Institutional Memory & Proven Edge Audit** (3F Mode-C Integer Push-Shield `10W–2L / +53.0% ROI` + parallel `50F @ 1.01` Full-Ride empirical test bucket).
+> 2. [STRATEGY_EDGE_AUDIT.md](./STRATEGY_EDGE_AUDIT.md) — **Institutional Memory & Proven Edge Audit** (3F Mode-C Integer Push-Shield `11W–3L / +29.8% ROI`; `50F @ 1.01` formally deprecated Dec 20 after `922C2U` `-20.00 GHS`).
 
 ---
 
@@ -24,19 +24,20 @@
 3. **Live KPI Terminal / J-Tab (GitHub Pages):**
    - https://amoakoh22.github.io/Jac/ (rendered to `index.html`, `docs/index.html`, and `syndicate/syndicate_terminal.html` on every active cycle; auto-reloads every 120s, shows red `STALE` banner if >45m old, `status.json` alert if `>= 3` consecutive cloud failures).
 4. **Cloud LLM RSI Scientist (Layer 2 — [.github/workflows/jac_rsi_scientist.yml](../.github/workflows/jac_rsi_scientist.yml)):**
-   - Runs daily (`06:15 UTC` + manual dispatch) using free-tier Google Gemini API (`GEMINI_API_KEY` GitHub Secret).
-   - Audits SQLite ledger, CLV odds-drift snapshots (`syndicate/clv_odds_tracker.js`), edge evolution report, and its own prior briefs (`data/rsi_daily_brief.json`) to publish `docs/RSI_DAILY_BRIEF.md` and open a GitHub Issue on `HIGH` priority leaks or breakthroughs. Strictly isolated from Layer 1 live money & risk guardrails.
+   - Runs twice daily (`06:15 & 18:15 UTC` + 12h auto-dispatcher + manual dispatch) using free-tier Google Gemini API (`GEMINI_API_KEY` GitHub Secret).
+   - Audits SQLite ledger, CLV odds-drift snapshots (`syndicate/clv_odds_tracker.js`), edge evolution report, and its own prior briefs (`data/rsi_daily_brief.json`) to publish `docs/RSI_DAILY_BRIEF.md`, auto-promote test- & eval-gated bounded config upgrades, and open a GitHub Issue on `HIGH` priority leaks or breakthroughs. Strictly isolated from Layer 1 live money & risk guardrails.
 
 ---
 
 ## 2. How to Research, Vet & Execute New Slips (Full Loop)
 
 1. **Fast Market Discovery (No Rate-Limiting):**
-   - Query SportyBet's batch endpoint `POST https://www.sportybet.com/api/gh/factsCenter/pcEvents` with `api.HEADERS` from [syndicate/quant/sportybet_api.js](../syndicate/quant/sportybet_api.js) and `marketId: "18"` (Totals / `Under 4.0`) or `"48,49"` (`Win Both Halves: No`). Avoid looping `fetchEventDetails` at high concurrency (triggers HTTP 429).
+   - Query SportyBet's batch endpoint `POST https://www.sportybet.com/api/gh/factsCenter/pcEvents` with `api.HEADERS` from [syndicate/quant/sportybet_api.js](../syndicate/quant/sportybet_api.js) and `marketId: "18"` (Totals / `Under 4.0`). Avoid looping `fetchEventDetails` at high concurrency (triggers HTTP 429).
 2. **Core Vetting Rules (3F Integer Push-Shield — 2–3 Elite Disjoint Slot Ceiling):**
    - **0% overlap** with all `IN_PROGRESS` fixtures in `data/syndicate_ledger.sqlite` and `data/vetted_tickets_queue.json`.
-   - Tier-1 European leagues & knockout cups only, `Under 4.0 / 5.0` or `Over 2.0` integer push-shielded lines, **`>= 98.5%` Betradar single-leg EV**, **fastest capital velocity** (simultaneous kickoffs allowed & preferred when EV is equal — NEVER stagger 3F slips for cashout, and NEVER auto-cashout 3F Push-Shields; 0% cashout vig leak). Avoid open-tempo leagues (Eredivisie) and 7-day cup-rematch traps.
+   - Tier-1 European leagues & UEFA club competitions (`LaLiga`, `Serie A`, `Premier League`, `Championship`, `Bundesliga`, `UEFA Champions/Europa/Conference League`), `Under 4.0 / 5.0` or `Over 2.0` integer push-shielded lines, **`>= 98.3%` Betradar single-leg EV**, **fastest capital velocity** (simultaneous kickoffs allowed & preferred when EV is equal — NEVER stagger 3F slips for cashout, and NEVER auto-cashout 3F Push-Shields; 0% cashout vig leak). Avoid banned leagues (`Ligue 1`, `Ligue 2`, `Eredivisie`, `Brazil Serie A`) and 7-day cup-rematch traps.
    - **Slot Ceiling:** Run **2–3 disjoint `GHS 10.00` slots per weekend** (1–2 midweek) autonomously via `autonomous_push_shield.js` + `edge_evolution_engine.js`. Must pass `PROFIT_LOCK_FLOOR`, `LIQUID_CASH_FLOOR >= 120.00`, `<= 12%` equity single-ticket cap, `<= GHS 35.00` daily cap.
+   - **Zero New `50F @ 1.01` Slips:** Permanently deprecated on Dec 20 (`allow_new_50f_slips: false` in `rsi_strategy_config.json`, enforced by `P1_50F_DEPRECATED_ENFORCED` and `P2_50F_DEPRECATION_COMPLIANCE`).
 3. **Deploy to Cloud (4 Commands):**
    ```bash
    node syndicate/execute_vetted_queue.js --dry-run
@@ -48,16 +49,13 @@
 
 ---
 
-## 3. Current Portfolio & Accounting Snapshot (`2026-12-19T16:36Z`)
+## 3. Current Portfolio & Accounting Snapshot (`2026-12-20T23:50Z`)
 
 - **All-In Outlay:** `GHS 262.83` (`250.21` wallet deposit + `12.62` cloud CI overhead in `data/manual_ledger_entries.json`)
-- **Liquid Wallet:** `GHS 120.32` | **In-Play Capital (5 slips):** `GHS 62.00` → `GHS 100.09` max payout
-- **Book Equity:** `GHS 182.32` (`-30.6%` all-in)
-- **Active Positions (`0` losses across `79` settled legs on active slips):**
-  1. **`ER55VZ`** (`Mode-C 3F Push-Shield Slot #1`, `GHS 10.00 @ 1.69x → 16.85`): `0/3` settled (in-play Sat–Sun).
-  2. **`9GN6HW`** (`Mode-C 3F Push-Shield Slot #2`, `GHS 10.00 @ 1.42x → 14.17`): `0/3` settled (in-play Sat–Sun).
-  3. **`960QWE` × 2** (`50F @ 1.01 Full-Ride`, `GHS 22.00 → 36.18`): **`45/50 WON | 0 LOST`**, held to 100% settlement.
-  4. **`922C2U`** (`50F @ 1.01 Full-Ride`, `GHS 20.00 → 32.89`): **`34/50 WON | 0 LOST`**, held to 100% settlement (finishes Dec 22).
+- **Liquid Wallet:** `GHS 134.49` | **In-Play Capital (2 twin slips):** `GHS 22.00` → `GHS 36.18` max payout
+- **Book Equity:** `GHS 156.49` (`-40.5%` all-in) | **Mark-to-Market Equity:** `GHS 167.49`
+- **Active Positions:**
+  1. **`960QWE` × 2** (`Final Sunsetting 50F @ 1.01`, `GHS 22.00 → 36.18`): **`48/50 WON | 0 LOST`**, riding to 100% settlement (last 50F slip ever).
 - **Risk Guardrails (`data/jac_core_doctrine.json`):** `HWM = 182.32`, `drawdown_brake = 15%` (`154.97` floor), `hard_floor = 140.00`, `LIQUID_CASH_FLOOR = 120.00`, permanent `>= 250.00` principal lock once `262.83` breakeven is crossed.
 
 ---

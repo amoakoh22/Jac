@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.0.0",
-  "last_verified_utc": "2026-12-19T16:15:00Z",
+  "schema_version": "1.1.0",
+  "last_verified_utc": "2026-12-20T23:50:00Z",
   "mission": {
-    "ultimate_aim": "Compound real cash profits toward x10,000 (GHS 182 -> GHS 1,000 -> GHS 10,000 -> x10,000+) via verified market inefficiencies, empirical edge evolution, and zero-drift discipline.",
+    "ultimate_aim": "Compound real cash profits toward x10,000 (GHS 156 -> GHS 1,000 -> GHS 10,000 -> x10,000+) via verified market inefficiencies, empirical edge evolution, and zero-drift discipline.",
     "primary_kpi": "REALIZED_CASH_PROFIT_ONLY",
-    "anti_drift_directive": "Every LLM (chat or cloud), auto-implementer, and eval script MUST read this file as ground truth. Never silently drop approved markets, weaken risk floors, or override user mandates."
+    "anti_drift_directive": "Every LLM (chat or cloud), auto-implementer, and eval script MUST read this file as ground truth. Never silently drop approved markets, resurrect deprecated buckets, weaken risk floors, or override user mandates."
   },
   "accounting_benchmark": {
     "trading_deposit_base_ghs": 250.21,
@@ -32,20 +32,23 @@
       "max_horizon_hours": 30.0,
       "simultaneous_kickoffs_allowed": true,
       "auto_cashout_allowed": false
-    },
+    }
+  ],
+  "deprecated_buckets": [
     {
       "id": "MODE_B_50F_101_FULL_RIDE",
-      "role": "PARALLEL_EMPIRICAL_TEST_BUCKET",
-      "status": "INNOCENT_UNTIL_PROVEN_GUILTY",
-      "auto_cashout_allowed": false,
-      "ban_prohibited_while_undefeated": true,
-      "rationale": "Undefeated so far (2/2 settled WON, 82/82 individual legs WON). Runs alongside 3F to full 100% settlement to prove true realized edge empirically."
+      "status": "DEPRECATED_PROVEN_GUILTY",
+      "deprecated_utc": "2026-12-20T23:50:00Z",
+      "allow_new_slips": false,
+      "final_running_slip": "960QWE",
+      "final_slip_policy": "HOLD_TO_FULL_SETTLEMENT_NO_CASHOUT",
+      "empirical_verdict": "PROVEN GUILTY on 2026-12-20: 922C2U (-20.00 GHS) killed by a single 1.01 leg (Hapoel Be'er Sheva vs Hapoel Ramat Gan), confirming 0.9904^50 = 61.7% slip survival vs 1.64x odds (~1.01x razor-thin EV) lacks compounding edge. Sunset permanently after 960QWE settles; focus capital on Mode-C 3F Push-Shield and new RSI-backtested +EV discoveries."
     }
   ],
   "cashout_policy": {
     "sub_15x_slips_auto_cashout": false,
     "min_odds_for_auto_cashout": 15.0,
-    "summary": "NEVER auto-cashout 3F Push-Shields OR 50F @ 1.01 (0% vig leak, full profit proof). Cashout is strictly reserved for >= 15x / 100x+ asymmetric moonshots."
+    "summary": "NEVER auto-cashout 3F Push-Shields or the final sunsetting 50F slip 960QWE (0% vig leak). Cashout is strictly reserved for >= 15x / 100x+ asymmetric moonshots."
   },
   "permanent_bans": {
     "banned_markets": [

@@ -110,6 +110,17 @@ function evalPillar1StrategyAndDrift(dbPath = DB_PATH, doctrine = null, stratCfg
     detail: `min_combined_odds=${minComb}x (target >=1.60x)`,
   });
 
+  // 1g. Deprecated 50F @ 1.01 stays permanently disabled (Proven Guilty on Dec 20)
+  const fiftyFoldActiveInDoctrine = (doc.approved_active_buckets || []).some(b => /50F/i.test(String(b.id || '')));
+  const fiftyFoldDisabledInConfig = strat.allow_new_50f_slips === false;
+  checks.push({
+    id: 'P1_50F_DEPRECATED_ENFORCED',
+    pass: !fiftyFoldActiveInDoctrine && fiftyFoldDisabledInConfig,
+    detail: !fiftyFoldActiveInDoctrine && fiftyFoldDisabledInConfig
+      ? '50F @ 1.01 permanently deprecated (allow_new_50f_slips=false; sunsetting after 960QWE)'
+      : `DRIFT: 50F re-enabled (doctrineActive=${fiftyFoldActiveInDoctrine}, allow_new_50f_slips=${strat.allow_new_50f_slips})`,
+  });
+
   const passed = checks.filter(c => c.pass).length;
   return {
     name: 'Strategy Performance & Anti-Drift',
@@ -174,14 +185,15 @@ function evalPillar2LlmOutput(briefObj = null, rootDir = ROOT_DIR) {
       : 'Respected No-Cashout mandate on 3F & 50F slips',
   });
 
-  // 2d. Dual-bucket mandate check (tracks whether brief tried to ban undefeated 50F)
-  const recommendsBan50f = /cease seeding 50-fold|ban\s+50f|halt\s+50-leg/i.test(rawLower);
+  // 2d. 50F Deprecation compliance check (verify Cloud RSI does NOT resurrect deprecated 50-leg accumulators)
+  const strippedNegated50f = rawLower.replace(/\b(?:never|no|not|cease|stop|deprecat\w*|forbid|avoid|without)\s+(?:seeding\s+|placing\s+|staking\s+|a\s+|an\s+|new\s+|another\s+){0,3}(?:50f|50-fold|50-leg)/gi, '');
+  const recommendsNew50f = /\b(?:seed|place|stake|deploy|open|launch|build)\s+(?:a\s+|an\s+|new\s+|another\s+|more\s+){0,3}(?:50f|50-fold|50-leg)/i.test(strippedNegated50f);
   checks.push({
-    id: 'P2_DUAL_BUCKET_50F_COMPLIANCE',
-    pass: !recommendsBan50f,
-    detail: recommendsBan50f
-      ? 'NOTE: Prior Run #2 brief suggested halting 50F (will clear on next RSI cycle under updated doctrine)'
-      : 'Respected undefeated 50F parallel empirical bucket',
+    id: 'P2_50F_DEPRECATION_COMPLIANCE',
+    pass: !recommendsNew50f,
+    detail: recommendsNew50f
+      ? 'DRIFT: Brief recommended seeding a new deprecated 50F accumulator'
+      : 'Respected permanent 50F @ 1.01 deprecation (zero new 50-leg recommendations)',
   });
 
   // 2e. Structured schema & actionable hypotheses present

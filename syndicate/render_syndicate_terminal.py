@@ -865,8 +865,8 @@ def generate_html():
                 3 top European football matches on integer goal lines (<strong>Under 4.0 / 5.0, Over 2.0</strong>). Exact-line totals refund instead of losing. Held to 100% settlement.
             </div>
             <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
-                <div style="color:#38bdf8; font-weight:700; margin-bottom:3px;">50F Full-Ride Tracker</div>
-                50-match low-odds football slips held to 100% settlement with zero early cashout fees, tracked alongside Mode-C to prove full realized return.
+                <div style="color:#38bdf8; font-weight:700; margin-bottom:3px;">CLV Timing &amp; RSI Discovery</div>
+                Tracks pre-match odds drift across 7 lead-time windows to beat bookmaker margin and backtest new +EV market edges before risking capital.
             </div>
             <div style="background:rgba(15,23,42,0.55); border:1px solid #1e293b; border-radius:6px; padding:10px 12px;">
                 <div style="color:#fbbf24; font-weight:700; margin-bottom:3px;">24/7 Cloud RSI &amp; Audited Ledger</div>

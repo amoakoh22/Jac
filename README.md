@@ -45,8 +45,9 @@ flowchart TD
 
 | Bucket | Structure | Markets | Settlement Policy | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mode-C 3F Push-Shield** | 3-match European Tier-1 slips (`1.65x–2.00x`) | Integer lines: `Under 4.0`, `Under 5.0`, `Over 2.0` (exact line refunds) | Hold to 100% settlement (`0%` cashout fee leak) | **Core Edge** (`10W–2L`, `+53.0%` ROI) |
-| **50F Full-Ride** | 50-match low-odds football slips (`~1.64x`) | `Underdog to Win Both Halves: No @ 1.01` | Hold to 100% settlement (full empirical proof) | **Active Parallel Test** (`2/2` settled WON) |
+| **Mode-C 3F Push-Shield** | 3-match European Tier-1 slips (`1.65x–2.00x`) | Integer lines: `Under 4.0`, `Under 5.0`, `Over 2.0` (exact line refunds) | Hold to 100% settlement (`0%` cashout fee leak) | **Primary Core Edge** (`11W–3L`, `+29.8%` ROI) |
+| **RSI Research & Discovery** | Cloud LLM hypotheses + CLV timing (`<= 30h` vig cliff) | Backtested via SQLite & Betradar before live promotion | Test- & eval-gated (`57` tests + 4-pillar evals) | **Active R&D** |
+| **50F Full-Ride (`@ 1.01`)** | 50-match low-odds football slips (`~1.64x`) | `Underdog to Win Both Halves: No @ 1.01` | Final running slip (`960QWE`) rides to settlement | **Deprecated (Dec 20)** — proved unviable on `922C2U` (`-20.00 GHS`) |
 | **Asymmetric Moonshots** | High-multiplier slips (`>= 15x / 100x+`) | Strict `>= 98%` RTP filter | Profit-lock cashout enabled (`>= 3.5x` stake) | **Decommissioned** (Dec 7 doctrine pivot) |
 
 ---

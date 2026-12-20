@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.0.0",
-  "updated_utc": "2026-12-19T15:42:00Z",
-  "updated_by": "restore_original_mode_c_integer_universe",
+  "schema_version": "1.1.0",
+  "updated_utc": "2026-12-20T23:50:00Z",
+  "updated_by": "deprecate_50f_proven_guilty_focus_3f_and_rsi_rd",
   "strategy": {
+    "allow_new_50f_slips": false,
     "stake_ghs": 10.0,
     "min_betradar_single_ev": 0.983,
     "min_leg_odds": 1.16,
@@ -21,7 +22,11 @@
       "LaLiga",
       "Premier League",
       "Serie A",
-      "Championship"
+      "Championship",
+      "Bundesliga",
+      "UEFA Champions League",
+      "UEFA Europa League",
+      "UEFA Conference League"
     ],
     "extra_banned_leagues": [
       "Ligue 1",
@@ -45,6 +50,24 @@
           "Ligue 1",
           "Ligue 2",
           "Eredivisie"
+        ]
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-20T23:50:00Z",
+      "actor": "sovereign_user_and_rsi_run5",
+      "rationale": "Formally deprecated 50F @ 1.01 (allow_new_50f_slips=false) after 922C2U (-20.00 GHS) proved razor-thin EV guilty; promoted unified Bundesliga (21W-4L, 84.0%) and UEFA Club Competitions (83%-93% WR) per RSI Run #5.",
+      "changes": {
+        "allow_new_50f_slips": false,
+        "priority_leagues": [
+          "LaLiga",
+          "Premier League",
+          "Serie A",
+          "Championship",
+          "Bundesliga",
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League"
         ]
       }
     }
