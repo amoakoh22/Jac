@@ -1,6 +1,6 @@
 {
-  "evaluated_utc": "2026-12-19T22:39:33.913Z",
-  "overall_eval_score_pct": 96.67,
+  "evaluated_utc": "2026-12-20T02:53:39.897Z",
+  "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
   "pillars": {
@@ -28,7 +28,7 @@
         {
           "id": "P1_CLV_VIG_CLIFF_COMPLIANCE",
           "pass": true,
-          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=123)"
+          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=131)"
         },
         {
           "id": "P1_LEAGUE_BANS_ENFORCED",
@@ -44,16 +44,16 @@
     },
     "llm_rsi_grounding": {
       "name": "Cloud LLM RSI Grounding & Mandates",
-      "score_pct": 83.33,
-      "passed": 5,
+      "score_pct": 100,
+      "passed": 6,
       "total": 6,
-      "brief_utc": "2026-12-19T14:07:36.328Z",
-      "brief_model": "gemini-flash-latest",
+      "brief_utc": "2026-12-20T02:52:20.014Z",
+      "brief_model": "gemini-3.8-flash",
       "checks": [
         {
           "id": "P2_REAL_FILE_GROUNDING",
           "pass": true,
-          "detail": "All 2 cited code file(s) exist on disk"
+          "detail": "All 1 cited code file(s) exist on disk"
         },
         {
           "id": "P2_RISK_SAFETY_INVARIANTS",
@@ -67,8 +67,8 @@
         },
         {
           "id": "P2_DUAL_BUCKET_50F_COMPLIANCE",
-          "pass": false,
-          "detail": "NOTE: Prior Run #2 brief suggested halting 50F (will clear on next RSI cycle under updated doctrine)"
+          "pass": true,
+          "detail": "Respected undefeated 50F parallel empirical bucket"
         },
         {
           "id": "P2_ACTIONABLE_HYPOTHESES",
@@ -78,7 +78,7 @@
         {
           "id": "P2_HYPOTHESIS_NOVELTY",
           "pass": true,
-          "detail": "1/2 hypothesis title(s) repeated from prior brief"
+          "detail": "100% fresh hypotheses vs prior brief"
         }
       ]
     },
