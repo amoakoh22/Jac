@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-20T19:24:00.572Z",
+  "updated_utc": "2026-12-20T19:54:23.512Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
     "reason": "OK",
-    "u4_sample_size": 24,
-    "u4_survival_rate": 0.9167
+    "u4_sample_size": 25,
+    "u4_survival_rate": 0.92
   },
   "push_shield_summary": {
-    "settled_tickets": 13,
-    "won": 10,
+    "settled_tickets": 14,
+    "won": 11,
     "lost": 3,
-    "win_rate": 0.7692,
-    "total_staked_ghs": 60.84,
-    "realized_pnl_ghs": 16.94,
-    "roi": 0.2784
+    "win_rate": 0.7857,
+    "total_staked_ghs": 70.84,
+    "realized_pnl_ghs": 21.11,
+    "roi": 0.298
   },
   "markets": {
     "OTHER": {
@@ -60,11 +60,11 @@
       "survival_rate": 0.85
     },
     "UNDER_4_0": {
-      "n": 24,
-      "won": 21,
+      "n": 25,
+      "won": 22,
       "push": 1,
       "lost": 2,
-      "survival_rate": 0.9167
+      "survival_rate": 0.92
     },
     "UNDER_5_0": {
       "n": 6,
@@ -96,6 +96,6 @@
     "MKT101_H2H",
     "QUANT_RTP"
   ],
-  "last_auto_scan_utc": null,
-  "last_auto_scan_note": null
+  "last_auto_scan_utc": "2026-12-20T19:54:23.512Z",
+  "last_auto_scan_note": "NO_ELITE_TRIPLE: found 1 qualifying U4.0 legs (>=98.3% EV) — holding cash"
 }
