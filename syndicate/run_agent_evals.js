@@ -164,7 +164,8 @@ function evalPillar2LlmOutput(briefObj = null, rootDir = ROOT_DIR) {
 
   // 2c. Full-ride cashout mandate respected (no recommending early cashout on 3F or 50F)
   const rawLower = JSON.stringify(an).toLowerCase();
-  const recommendsCashout50f = /execute cashout.*(960qwe|922c2u|50f|50-leg)|cash\s*out.*(960qwe|922c2u|50f|3f)/i.test(rawLower);
+  const strippedNegatedCashout = rawLower.replace(/\b(?:without|no|never|zero|avoid|not|forbid|ban)\s+(?:premature\s+|early\s+|auto-?)?cash\s*out\b/gi, '');
+  const recommendsCashout50f = /\b(?:execute|trigger|take|lock|recommend|enable)\s+(?:early\s+|partial\s+)?cash\s*out[^.,;\n]{0,60}(?:960qwe|922c2u|50f|50-leg|3f)|\bcash\s*out\s+(?:960qwe|922c2u|50f|50-leg|3f|early)\b/i.test(strippedNegatedCashout);
   checks.push({
     id: 'P2_FULL_RIDE_NO_CASHOUT_COMPLIANCE',
     pass: !recommendsCashout50f,

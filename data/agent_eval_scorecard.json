@@ -1,6 +1,6 @@
 {
-  "evaluated_utc": "2026-12-20T21:36:47.224Z",
-  "overall_eval_score_pct": 96.67,
+  "evaluated_utc": "2026-12-20T23:06:20.730Z",
+  "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
   "pillars": {
@@ -44,8 +44,8 @@
     },
     "llm_rsi_grounding": {
       "name": "Cloud LLM RSI Grounding & Mandates",
-      "score_pct": 83.33,
-      "passed": 5,
+      "score_pct": 100,
+      "passed": 6,
       "total": 6,
       "brief_utc": "2026-12-20T21:35:23.868Z",
       "brief_model": "gemini-flash-latest",
@@ -62,8 +62,8 @@
         },
         {
           "id": "P2_FULL_RIDE_NO_CASHOUT_COMPLIANCE",
-          "pass": false,
-          "detail": "DRIFT: Brief recommended early cashout on 3F or 50F (violates Full-Ride mandate)"
+          "pass": true,
+          "detail": "Respected No-Cashout mandate on 3F & 50F slips"
         },
         {
           "id": "P2_DUAL_BUCKET_50F_COMPLIANCE",

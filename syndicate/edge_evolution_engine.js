@@ -70,6 +70,54 @@ function buildEdgeEvolutionReport(dbPath = DB_PATH, now = new Date()) {
       m.survival_rate = m.n > 0 ? Math.round(((m.won + m.push) / m.n) * 10000) / 10000 : 0;
     }
 
+    // Canonicalize disparate SportyBet/Betradar league strings (RSI Run #5 fix)
+    // so e.g. 'Germany - Bundesliga' (18W-2L) + 'Bundesliga' (3W-2L) unify to 21W-4L (84.0%)
+    // without falsely auto-banning profitable leagues or colliding distinct countries.
+    const LEAGUE_ALIAS_MAP = {
+      'england - premier league': 'Premier League',
+      'premier league': 'Premier League',
+      'england - championship': 'Championship',
+      'championship': 'Championship',
+      'spain - laliga': 'LaLiga',
+      'laliga': 'LaLiga',
+      'spain - laliga hypermotion': 'LALIGA HYPERMOTION',
+      'italy - serie a': 'Serie A',
+      'serie a': 'Serie A',
+      'italy - serie b': 'Serie B',
+      'germany - bundesliga': 'Bundesliga',
+      'bundesliga': 'Bundesliga',
+      'germany - 2. bundesliga': '2. Bundesliga',
+      'france - ligue 1': 'Ligue 1',
+      'ligue 1': 'Ligue 1',
+      'france - ligue 2': 'Ligue 2',
+      'netherlands - eredivisie': 'Eredivisie',
+      'eredivisie': 'Eredivisie',
+      'international clubs - uefa champions league': 'UEFA Champions League',
+      'uefa champions league': 'UEFA Champions League',
+      'international clubs - uefa europa league': 'UEFA Europa League',
+      'uefa europa league': 'UEFA Europa League',
+      'international clubs - uefa conference league': 'UEFA Conference League',
+      'uefa conference league': 'UEFA Conference League',
+      'turkiye - super lig': 'Super Lig',
+      'super lig': 'Super Lig',
+      'portugal - liga portugal': 'Liga Portugal',
+      'liga portugal': 'Liga Portugal',
+      'belgium - pro league': 'Pro League',
+      'pro league': 'Pro League',
+      'japan - j1 league': 'J1 League',
+      'j1 league': 'J1 League',
+      'saudi arabia - saudi pro league': 'Saudi Pro League',
+      'saudi pro league': 'Saudi Pro League',
+      'usa - mls': 'MLS',
+      'mls': 'MLS',
+    };
+    const NON_LEAGUE_TAGS = new Set(['UNKNOWN', 'MKT101_H2H', 'QUANT_RTP', 'ALL']);
+    const canonicalizeLeague = (raw) => {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed || NON_LEAGUE_TAGS.has(trimmed.toUpperCase()) || /^\d+(\.\d+)?x$/i.test(trimmed)) return null;
+      return LEAGUE_ALIAS_MAP[trimmed.toLowerCase()] || trimmed;
+    };
+
     // Check league performance from syndicate_market_performance if populated
     const autoBannedLeagues = new Set();
     try {
@@ -79,11 +127,19 @@ function buildEdgeEvolutionReport(dbPath = DB_PATH, now = new Date()) {
         WHERE league IS NOT NULL AND league != '' AND league != 'ALL'
         GROUP BY league
       `).all();
+      const mergedByLeague = {};
       for (const r of perfRows) {
-        const total = Number(r.w || 0) + Number(r.l || 0);
+        const canon = canonicalizeLeague(r.league);
+        if (!canon) continue;
+        if (!mergedByLeague[canon]) mergedByLeague[canon] = { w: 0, l: 0 };
+        mergedByLeague[canon].w += Number(r.w || 0);
+        mergedByLeague[canon].l += Number(r.l || 0);
+      }
+      for (const [league, stats] of Object.entries(mergedByLeague)) {
+        const total = stats.w + stats.l;
         if (total >= 4) {
-          const wr = Number(r.w || 0) / total;
-          if (wr < 0.75) autoBannedLeagues.add(String(r.league));
+          const wr = stats.w / total;
+          if (wr < 0.75) autoBannedLeagues.add(league);
         }
       }
     } catch {

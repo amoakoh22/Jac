@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-20T21:35:23.815Z",
+  "updated_utc": "2026-12-20T23:06:16.777Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -90,11 +90,7 @@
   ],
   "auto_banned_leagues": [
     "Brazil - Brasileiro Serie A",
-    "Bundesliga",
-    "France - Ligue 1",
-    "Ligue 1",
-    "MKT101_H2H",
-    "QUANT_RTP"
+    "Ligue 1"
   ],
   "last_auto_scan_utc": "2026-12-20T20:08:40.502Z",
   "last_auto_scan_note": "NO_ELITE_TRIPLE: found 1 qualifying U4.0 legs (>=98.3% EV) — holding cash"
