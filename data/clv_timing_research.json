@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-20T07:09:12.332Z",
-  "total_snapshots": 142,
-  "unique_matches_tracked": 82,
+  "updated_utc": "2026-12-20T11:24:00.105Z",
+  "total_snapshots": 161,
+  "unique_matches_tracked": 85,
   "cross_sectional_by_bucket": {
     "T_72H_PLUS": {
-      "n": 34,
-      "avg_u4_odds": 1.2594,
-      "avg_two_way_rtp": 0.9436,
-      "avg_u4_ev": 0.9767,
+      "n": 37,
+      "avg_u4_odds": 1.2557,
+      "avg_two_way_rtp": 0.9439,
+      "avg_u4_ev": 0.9769,
       "elite_ev_pct": 0
     },
     "T_48_72H": {
@@ -32,25 +32,25 @@
       "elite_ev_pct": 0.45
     },
     "T_6_12H": {
-      "n": 20,
-      "avg_u4_odds": 1.271,
-      "avg_two_way_rtp": 0.9608,
+      "n": 23,
+      "avg_u4_odds": 1.287,
+      "avg_two_way_rtp": 0.9613,
       "avg_u4_ev": 0.9845,
-      "elite_ev_pct": 0.55
+      "elite_ev_pct": 0.5652
     },
     "T_2_6H": {
-      "n": 20,
-      "avg_u4_odds": 1.318,
-      "avg_two_way_rtp": 0.9618,
-      "avg_u4_ev": 0.9817,
-      "elite_ev_pct": 0.25
+      "n": 31,
+      "avg_u4_odds": 1.2855,
+      "avg_two_way_rtp": 0.9622,
+      "avg_u4_ev": 0.9839,
+      "elite_ev_pct": 0.4839
     },
     "T_0_2H_CLOSE": {
-      "n": 23,
-      "avg_u4_odds": 1.3891,
-      "avg_two_way_rtp": 0.9617,
-      "avg_u4_ev": 0.9824,
-      "elite_ev_pct": 0.3043
+      "n": 25,
+      "avg_u4_odds": 1.3792,
+      "avg_two_way_rtp": 0.9616,
+      "avg_u4_ev": 0.9829,
+      "elite_ev_pct": 0.36
     }
   },
   "longitudinal_clv_vs_close": {
@@ -58,26 +58,36 @@
       "paired_matches": 0
     },
     "T_24_48H_vs_CLOSE": {
-      "paired_matches": 0
-    },
-    "T_12_24H_vs_CLOSE": {
-      "paired_matches": 0
-    },
-    "T_6_12H_vs_CLOSE": {
-      "paired_matches": 2,
-      "avg_odds_delta_early_minus_close": -0.065,
-      "avg_ev_delta_early_minus_close": 0.0015,
-      "avg_rtp_delta_early_minus_close": -0.002,
+      "paired_matches": 1,
+      "avg_odds_delta_early_minus_close": -0.01,
+      "avg_ev_delta_early_minus_close": 0.0034,
+      "avg_rtp_delta_early_minus_close": 0.0039,
       "early_higher_odds_pct": 0,
       "close_higher_odds_pct": 1
     },
+    "T_12_24H_vs_CLOSE": {
+      "paired_matches": 2,
+      "avg_odds_delta_early_minus_close": -0.03,
+      "avg_ev_delta_early_minus_close": 0.0013,
+      "avg_rtp_delta_early_minus_close": 0.0021,
+      "early_higher_odds_pct": 0,
+      "close_higher_odds_pct": 0.5
+    },
+    "T_6_12H_vs_CLOSE": {
+      "paired_matches": 4,
+      "avg_odds_delta_early_minus_close": -0.0475,
+      "avg_ev_delta_early_minus_close": 0.0014,
+      "avg_rtp_delta_early_minus_close": 0.0001,
+      "early_higher_odds_pct": 0,
+      "close_higher_odds_pct": 0.75
+    },
     "T_2_6H_vs_CLOSE": {
-      "paired_matches": 17,
-      "avg_odds_delta_early_minus_close": -0.0082,
-      "avg_ev_delta_early_minus_close": -0.0005,
+      "paired_matches": 19,
+      "avg_odds_delta_early_minus_close": -0.0105,
+      "avg_ev_delta_early_minus_close": -0.0006,
       "avg_rtp_delta_early_minus_close": -0.0001,
-      "early_higher_odds_pct": 0.3529,
-      "close_higher_odds_pct": 0.3529
+      "early_higher_odds_pct": 0.3158,
+      "close_higher_odds_pct": 0.4211
     }
   },
   "rsi_entry_timing_policy": {
@@ -85,7 +95,7 @@
     "recommended_min_hours": 1.5,
     "recommended_max_hours": 30,
     "min_pairs_for_auto_shift": 25,
-    "current_12_24h_pairs": 0,
+    "current_12_24h_pairs": 2,
     "rationale": "Cross-sectional proof: SportyBet vig drops from 5.65% (72h+) to 3.85% inside <=30h. Gathering >=25 same-match longitudinal pairs to optimize Matchday (<=6h) vs Night-Before (12-30h)."
   }
 }
