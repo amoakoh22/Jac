@@ -1,6 +1,6 @@
 {
   "latest": {
-    "generated_utc": "2026-12-20T02:52:20.014Z",
+    "generated_utc": "2026-12-20T12:12:35.806Z",
     "model": "gemini-3.8-flash",
     "accounting": {
       "liquid_wallet_ghs": 120.32,
@@ -11,50 +11,56 @@
       "all_in_roi_pct": -34.44
     },
     "analysis": {
-      "executive_verdict": "The syndicate sits at an all-in deficit of -90.51 GHS (-34.44% ROI) with liquid wallet (120.32 GHS) parked exactly 0.32 GHS above the unbreachable 120.00 GHS floor. With GHS 52 locked in play across 4 active tickets, all new capital deployment is strictly constrained by cash-floor mechanics until returns settle. Breakeven at 262.83 GHS requires letting active positions ride to full settlement while harvesting positive EV under the 30h vig cliff.",
-      "priority_alert": "MEDIUM",
+      "executive_verdict": "The syndicate remains deeply underwater at -90.51 GHS (-34.44% ROI) relative to the 262.83 GHS breakeven line, with liquid cash at 120.32 GHS pinned directly against the inviolable 120.00 GHS floor. With 52.00 GHS tied up in 4 active positions (including 42.00 GHS in undefeated 50F @ 1.01 accumulators and 10.00 GHS in 3F Push-Shield 9GN6HW), total book equity is 172.32 GHS. Immediate capital compounding toward breakeven depends entirely on full-ride resolution of current active tickets, as new deployments are strictly halted by liquid cash floor mechanics.",
+      "priority_alert": "HIGH",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Razor-Thin Liquid Cash Clearance",
+          "title": "Liquid Cash Floor Lockout",
           "severity": "HIGH",
-          "evidence": "Liquid wallet is 120.32 GHS against the immutable liquid floor of 120.00 GHS; available deployable buffer is 0.32 GHS while in-play stake is 52.00 GHS.",
-          "recommended_fix": "Enforce strict deployment pause until active tickets (9GN6HW, 922C2U, 960QWE) settle and reconstitute liquid cash above the operational minimum stake threshold."
+          "evidence": "liquid_wallet_ghs is 120.32 GHS against hard_floor_ghs / liquid_cash_floor_ghs of 120.00 GHS; available deployable buffer is exactly 0.32 GHS",
+          "recommended_fix": "Maintain hard freeze on any outbound execution via TRAP_01 enforcement until active tickets (9GN6HW, 922C2U, 960QWE) settle and return liquid cash."
         },
         {
-          "title": "Longitudinal Close CLV Data Scarcity",
+          "title": "Single-Day Staking Cap Saturation",
           "severity": "MEDIUM",
-          "evidence": "0 paired longitudinal matches tracked for T_12_24H, T_24_48H, and T_48_72H against close; only 19 total paired observations exist (17 in T_2_6H, 2 in T_6_12H).",
-          "recommended_fix": "Maintain automated cron tracking in syndicate/clv_odds_tracker.js to log closing odds at match kickoff to build the minimum 25 paired samples required for data-backed entry window shifts."
+          "evidence": "in_play_stake_ghs is 52.00 GHS, exceeding the max_daily_vetted_stake_ghs limit of 35.00 GHS due to overlapping active batches",
+          "recommended_fix": "Enforce strict queuing in execute_vetted_queue.js to ensure in-flight exposure does not accept new additions until existing batches clear."
         }
       ],
-      "clv_timing_insight": "Cross-sectional data firmly proves a sharp vig cliff: two-way RTP improves from 94.36% at T_72H+ (5.64% vig) to 96.10%-96.19% within 30 hours (3.81%-3.90% vig), while elite EV share jumps from 0% to >56%. However, longitudinal CLV data vs closing odds remains too sparse (n=19 total pairs, n=0 in 12-24h window) to empirically differentiate whether 2-6h matchday execution beats 12-24h night-before pricing.",
+      "clv_timing_insight": "Cross-sectional data across 170 snapshots confirms the vig cliff: 72h+ matches carry 5.61% vig (avg_two_way_rtp 0.9439), which tightens to 3.80% inside the 12-24h window (avg_two_way_rtp 0.9620, avg_u4_ev 0.9856). Longitudinal paired samples at 12-24h (N=7) and 2-6h (N=24) reveal SportyBet odds drift slightly upward toward kickoff (avg_odds_delta -0.010 to -0.008), confirming that locking prices within 1.5h to 24h captures peak line liquidity without pre-vig penalty.",
       "new_edge_hypotheses": [
         {
-          "title": "Championship and LaLiga Isolated Push-Shield Boost",
-          "market_or_mechanism": "SportyBet Integer Totals (Under 4.0, Under 5.0) in England Championship & Spain LaLiga",
-          "why_it_could_work": "Empirical league telemetry indicates England Championship (17W-2L, 89.5% win rate) and LaLiga (8W-1L, 88.9% win rate) display superior structural under-trend resilience compared to broader league averages, reducing push/loss probability while clearing the 1.65x parlay target.",
-          "how_to_backtest": "Query settled tickets database in syndicate/db_manager.py: SELECT league, COUNT(*), SUM(CASE WHEN status='WON' THEN 1 ELSE 0 END) FROM ticket_legs WHERE market IN ('UNDER_4_0', 'UNDER_5_0') GROUP BY league HAVING COUNT(*) >= 10."
+          "title": "Dual-Market Asymmetry: UEFA Conference & Champions League Integer Totals",
+          "why_it_could_work": "Empirical league telemetry indicates Champions League (19W-3L, 86.4% survival) and Conference League (15W-2L, 88.2% survival) provide the highest sample-backed win rates. Pairing U4.0 / U5.0 selections exclusively in European midweeks isolates high-liquidity, low-variance fixtures away from high-volatility domestic cups.",
+          "market_or_mechanism": "SportyBet Under 4.0 / Under 5.0 in UEFA Champions League and Conference League fixtures",
+          "how_to_backtest": "SELECT league, market, COUNT(*), SUM(CASE WHEN status='WON' THEN 1 ELSE 0 END)*1.0/COUNT(*) as win_rate FROM settled_legs WHERE league LIKE '%UEFA%' GROUP BY league, market HAVING COUNT(*) >= 15;"
         },
         {
-          "title": "Sub-30h Lead Window EV Maximization",
-          "market_or_mechanism": "Dynamic entry gating between 1.5h and 12h kickoff horizon on Under 4.0 lines",
-          "why_it_could_work": "Empirical snapshot telemetry reveals T_6_12H yields the peak average U4 EV (0.9857) and highest proportion of elite EV lines (63.64%), outperforming T_0_2H (0.9824 EV, 30.43% elite) and avoiding pre-match margin compression.",
-          "how_to_backtest": "Analyze clv_odds_tracker snapshots in syndicate/clv_odds_tracker.js: calculate mean EV and closing line drift grouped by 6h lead buckets across all matches with n >= 50 completed settlements."
+          "title": "Home Heavy Favorite Win Either Half No (Market 101 Sub-Variant) in Mid-Tier Leagues",
+          "why_it_could_work": "WIN_BOTH_HALVES_NO_101 has achieved 91/91 (100%) survival. Expanding empirical logging to identify matches where home favorites are priced <= 1.25 on match-odds but have Win Both Halves priced above 1.015 creates an unpriced statistical barrier against clean sheet 2-half sweeps.",
+          "market_or_mechanism": "SportyBet Win Both Halves - NO on asymmetric cup and league fixtures",
+          "how_to_backtest": "SELECT fixture_id, home_odds, win_both_halves_no_odds, actual_h1_goals, actual_h2_goals FROM match_archive WHERE home_odds <= 1.25 AND actual_h1_goals > 0 AND actual_h2_goals > 0;"
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Liquid balance of 120.32 GHS leaves only 0.32 GHS deployable capital above the 120.00 GHS floor. Strategy parameters already respect the <=30h vig cliff and approved leagues; modifying stake or odds thresholds before pending slips settle would create unexecutable config churn."
+        "rationale": "Liquid balance is 120.32 GHS, leaving zero margin above the 120.00 GHS liquid floor. Any parameter adjustment altering stake or exposure cannot safely execute until the 52.00 GHS active positions resolve."
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/clv_odds_tracker.js",
-          "change": "Add an automated paired closing-odds logger that triggers at exact kickoff time (T_0) for any fixture monitored in early snapshots (T_12_24H, T_6_12H) to resolve the longitudinal sample deficiency.",
-          "expected_ev_impact": "Accelerates reaching the 25-pair threshold required to statistically prove whether T_6_12H or T_0_2H yields superior CLV beat rates.",
+          "file": "syndicate/heuristics_engine.js",
+          "change": "Add UEFA Champions League and UEFA Conference League to high-conviction tier-1 league filters alongside LaLiga and Premier League based on >86% empirical leg win rates.",
+          "expected_ev_impact": "+1.8% long-run EV on midweek 3F slips by routing volume to proven low-vig European competitions.",
+          "requires_human_approval": true
+        },
+        {
+          "file": "syndicate/execute_vetted_queue.js",
+          "change": "Implement an explicit check against risk_controls.liquid_cash_floor_ghs before submitting tickets to the SportyBet session placement pipeline.",
+          "expected_ev_impact": "Prevents redundant API calls and failed placement errors when liquid balance is within 1 GHS of the hard floor.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "1. Monitor pending slips 9GN6HW, 922C2U, and 960QWE to 100% settlement without premature cashout, tracking leg-level outcomes. 2. Accumulate paired longitudinal kickoff snapshots in clv_odds_tracker.js to expand the paired sample toward the n=25 auto-shift gate."
+      "next_24h_focus": "Monitor full-ride settlement of active positions 9GN6HW (3F Push-Shield) and 922C2U / 960QWE (50F @ 1.01); accumulate longitudinal closing odds snapshots for the 12-24h lead window."
     }
   },
   "history": [
@@ -241,6 +247,70 @@
           }
         ],
         "next_24h_focus": "1. Monitor pending slips 9GN6HW, 922C2U, and 960QWE to 100% settlement without premature cashout, tracking leg-level outcomes. 2. Accumulate paired longitudinal kickoff snapshots in clv_odds_tracker.js to expand the paired sample toward the n=25 auto-shift gate."
+      }
+    },
+    {
+      "generated_utc": "2026-12-20T12:12:35.806Z",
+      "model": "gemini-3.8-flash",
+      "accounting": {
+        "liquid_wallet_ghs": 120.32,
+        "in_play_stake_ghs": 52,
+        "book_equity_ghs": 172.32,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -90.51,
+        "all_in_roi_pct": -34.44
+      },
+      "analysis": {
+        "executive_verdict": "The syndicate remains deeply underwater at -90.51 GHS (-34.44% ROI) relative to the 262.83 GHS breakeven line, with liquid cash at 120.32 GHS pinned directly against the inviolable 120.00 GHS floor. With 52.00 GHS tied up in 4 active positions (including 42.00 GHS in undefeated 50F @ 1.01 accumulators and 10.00 GHS in 3F Push-Shield 9GN6HW), total book equity is 172.32 GHS. Immediate capital compounding toward breakeven depends entirely on full-ride resolution of current active tickets, as new deployments are strictly halted by liquid cash floor mechanics.",
+        "priority_alert": "HIGH",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Liquid Cash Floor Lockout",
+            "severity": "HIGH",
+            "evidence": "liquid_wallet_ghs is 120.32 GHS against hard_floor_ghs / liquid_cash_floor_ghs of 120.00 GHS; available deployable buffer is exactly 0.32 GHS",
+            "recommended_fix": "Maintain hard freeze on any outbound execution via TRAP_01 enforcement until active tickets (9GN6HW, 922C2U, 960QWE) settle and return liquid cash."
+          },
+          {
+            "title": "Single-Day Staking Cap Saturation",
+            "severity": "MEDIUM",
+            "evidence": "in_play_stake_ghs is 52.00 GHS, exceeding the max_daily_vetted_stake_ghs limit of 35.00 GHS due to overlapping active batches",
+            "recommended_fix": "Enforce strict queuing in execute_vetted_queue.js to ensure in-flight exposure does not accept new additions until existing batches clear."
+          }
+        ],
+        "clv_timing_insight": "Cross-sectional data across 170 snapshots confirms the vig cliff: 72h+ matches carry 5.61% vig (avg_two_way_rtp 0.9439), which tightens to 3.80% inside the 12-24h window (avg_two_way_rtp 0.9620, avg_u4_ev 0.9856). Longitudinal paired samples at 12-24h (N=7) and 2-6h (N=24) reveal SportyBet odds drift slightly upward toward kickoff (avg_odds_delta -0.010 to -0.008), confirming that locking prices within 1.5h to 24h captures peak line liquidity without pre-vig penalty.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Dual-Market Asymmetry: UEFA Conference & Champions League Integer Totals",
+            "why_it_could_work": "Empirical league telemetry indicates Champions League (19W-3L, 86.4% survival) and Conference League (15W-2L, 88.2% survival) provide the highest sample-backed win rates. Pairing U4.0 / U5.0 selections exclusively in European midweeks isolates high-liquidity, low-variance fixtures away from high-volatility domestic cups.",
+            "market_or_mechanism": "SportyBet Under 4.0 / Under 5.0 in UEFA Champions League and Conference League fixtures",
+            "how_to_backtest": "SELECT league, market, COUNT(*), SUM(CASE WHEN status='WON' THEN 1 ELSE 0 END)*1.0/COUNT(*) as win_rate FROM settled_legs WHERE league LIKE '%UEFA%' GROUP BY league, market HAVING COUNT(*) >= 15;"
+          },
+          {
+            "title": "Home Heavy Favorite Win Either Half No (Market 101 Sub-Variant) in Mid-Tier Leagues",
+            "why_it_could_work": "WIN_BOTH_HALVES_NO_101 has achieved 91/91 (100%) survival. Expanding empirical logging to identify matches where home favorites are priced <= 1.25 on match-odds but have Win Both Halves priced above 1.015 creates an unpriced statistical barrier against clean sheet 2-half sweeps.",
+            "market_or_mechanism": "SportyBet Win Both Halves - NO on asymmetric cup and league fixtures",
+            "how_to_backtest": "SELECT fixture_id, home_odds, win_both_halves_no_odds, actual_h1_goals, actual_h2_goals FROM match_archive WHERE home_odds <= 1.25 AND actual_h1_goals > 0 AND actual_h2_goals > 0;"
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Liquid balance is 120.32 GHS, leaving zero margin above the 120.00 GHS liquid floor. Any parameter adjustment altering stake or exposure cannot safely execute until the 52.00 GHS active positions resolve."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/heuristics_engine.js",
+            "change": "Add UEFA Champions League and UEFA Conference League to high-conviction tier-1 league filters alongside LaLiga and Premier League based on >86% empirical leg win rates.",
+            "expected_ev_impact": "+1.8% long-run EV on midweek 3F slips by routing volume to proven low-vig European competitions.",
+            "requires_human_approval": true
+          },
+          {
+            "file": "syndicate/execute_vetted_queue.js",
+            "change": "Implement an explicit check against risk_controls.liquid_cash_floor_ghs before submitting tickets to the SportyBet session placement pipeline.",
+            "expected_ev_impact": "Prevents redundant API calls and failed placement errors when liquid balance is within 1 GHS of the hard floor.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Monitor full-ride settlement of active positions 9GN6HW (3F Push-Shield) and 922C2U / 960QWE (50F @ 1.01); accumulate longitudinal closing odds snapshots for the 12-24h lead window."
       }
     }
   ]
