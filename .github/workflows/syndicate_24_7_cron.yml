@@ -56,6 +56,26 @@ jobs:
               except Exception:
                   due = True
           if due:
+              try:
+                  out = subprocess.check_output(
+                      ["gh", "run", "list", "--workflow", "jac_rsi_scientist.yml", "-L", "1", "--json", "createdAt,status,conclusion"],
+                      text=True,
+                  )
+                  runs = json.loads(out or "[]")
+                  if runs:
+                      r = runs[0]
+                      status = str(r.get("status") or "")
+                      created = dt.datetime.fromisoformat(str(r.get("createdAt", "")).replace("Z", "+00:00"))
+                      run_age_h = (dt.datetime.now(dt.timezone.utc) - created).total_seconds() / 3600.0
+                      if status in ("queued", "in_progress", "waiting"):
+                          print(f"[RSI-Scheduler] Skipping dispatch — RSI workflow already {status} ({run_age_h:.2f}h ago).")
+                          due = False
+                      elif run_age_h < 2.0:
+                          print(f"[RSI-Scheduler] Backoff guard active — last RSI run ({r.get('conclusion')}) was {run_age_h:.2f}h ago (< 2.0h).")
+                          due = False
+              except Exception as e:
+                  print(f"[RSI-Scheduler] Run-history backoff check warning: {e}")
+          if due:
               print("[RSI-Scheduler] >=12h elapsed — dispatching jac_rsi_scientist.yml!")
               subprocess.run(["gh", "workflow", "run", "jac_rsi_scientist.yml"], check=False)
           PY

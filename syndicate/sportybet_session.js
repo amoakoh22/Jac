@@ -8,7 +8,6 @@
  *  4. Stake entry ONLY via .m-keyboard-key[data-op="betslip-keyboard-*"] keypad (never .fill())
  */
 
-const { chromium } = require('playwright-core');
 const fs = require('fs');
 const path = require('path');
 
@@ -23,6 +22,7 @@ function browserExecutable() {
 }
 
 async function launchBrowser() {
+  const { chromium } = require('playwright-core');
   const launchOpts = {
     headless: true,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--ignore-certificate-errors']
