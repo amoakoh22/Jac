@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-20T15:39:28.871Z",
+  "updated_utc": "2026-12-20T15:54:20.542Z",
   "total_snapshots": 187,
   "unique_matches_tracked": 91,
   "cross_sectional_by_bucket": {
@@ -40,15 +40,15 @@
     },
     "T_2_6H": {
       "n": 38,
-      "avg_u4_odds": 1.2842,
+      "avg_u4_odds": 1.2847,
       "avg_two_way_rtp": 0.9621,
       "avg_u4_ev": 0.9838,
       "elite_ev_pct": 0.4737
     },
     "T_0_2H_CLOSE": {
       "n": 38,
-      "avg_u4_odds": 1.3239,
-      "avg_two_way_rtp": 0.9619,
+      "avg_u4_odds": 1.3226,
+      "avg_two_way_rtp": 0.9618,
       "avg_u4_ev": 0.9841,
       "elite_ev_pct": 0.4474
     }
@@ -59,33 +59,33 @@
     },
     "T_24_48H_vs_CLOSE": {
       "paired_matches": 14,
-      "avg_odds_delta_early_minus_close": -0.0057,
+      "avg_odds_delta_early_minus_close": -0.0021,
       "avg_ev_delta_early_minus_close": 0.0003,
-      "avg_rtp_delta_early_minus_close": -0.0009,
+      "avg_rtp_delta_early_minus_close": -0.0006,
       "early_higher_odds_pct": 0.3571,
       "close_higher_odds_pct": 0.4286
     },
     "T_12_24H_vs_CLOSE": {
       "paired_matches": 15,
-      "avg_odds_delta_early_minus_close": -0.0107,
+      "avg_odds_delta_early_minus_close": -0.0073,
       "avg_ev_delta_early_minus_close": 0,
-      "avg_rtp_delta_early_minus_close": -0.0001,
+      "avg_rtp_delta_early_minus_close": 0.0002,
       "early_higher_odds_pct": 0.3333,
       "close_higher_odds_pct": 0.5333
     },
     "T_6_12H_vs_CLOSE": {
       "paired_matches": 17,
-      "avg_odds_delta_early_minus_close": -0.0118,
+      "avg_odds_delta_early_minus_close": -0.0088,
       "avg_ev_delta_early_minus_close": -0.0003,
-      "avg_rtp_delta_early_minus_close": -0.001,
-      "early_higher_odds_pct": 0.2353,
-      "close_higher_odds_pct": 0.4706
+      "avg_rtp_delta_early_minus_close": -0.0008,
+      "early_higher_odds_pct": 0.2941,
+      "close_higher_odds_pct": 0.4118
     },
     "T_2_6H_vs_CLOSE": {
       "paired_matches": 32,
-      "avg_odds_delta_early_minus_close": -0.0075,
+      "avg_odds_delta_early_minus_close": -0.0059,
       "avg_ev_delta_early_minus_close": 0.0002,
-      "avg_rtp_delta_early_minus_close": 0,
+      "avg_rtp_delta_early_minus_close": 0.0001,
       "early_higher_odds_pct": 0.3125,
       "close_higher_odds_pct": 0.375
     }
