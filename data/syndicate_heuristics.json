@@ -1,7 +1,7 @@
 {
   "version": "3.0.0",
   "name": "Hermes Asymmetric Multi-Week Syndicate Heuristics Store",
-  "last_updated": "2026-12-20T20:08:35Z",
+  "last_updated": "2026-12-20T20:24:25Z",
   "rules": {
     "rule_22_nba_spread_cap_missing_alpha": {
       "id": 22,
@@ -241,9 +241,9 @@
       },
       "OTHER_MARKET": {
         "won": 101,
-        "lost": 0,
-        "empirical_hit_rate": 1.0,
-        "penalty": 0.0012,
+        "lost": 1,
+        "empirical_hit_rate": 0.9902,
+        "penalty": 0.0036,
         "banned": false
       },
       "OVER_1_5": {
@@ -480,6 +480,12 @@
     {
       "date": "2026-12-19",
       "timestamp": "2026-12-19T16:38:56Z",
+      "event": "Closed-Loop Learner v3.0.0 Calibration",
+      "finding": "Audited all settled core tickets + Monster Bullets (+1 new leg post-mortems). Locked 12 banned markets, 12 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
+    },
+    {
+      "date": "2026-12-20",
+      "timestamp": "2026-12-20T20:24:25Z",
       "event": "Closed-Loop Learner v3.0.0 Calibration",
       "finding": "Audited all settled core tickets + Monster Bullets (+1 new leg post-mortems). Locked 12 banned markets, 12 banned market-league pairs, and upgraded Rule #29 RTP floor to 0.980 / min_ticket_ev 1.02."
     }
