@@ -402,7 +402,7 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
   const picked = selectBestDisjointTriple(candidates, liveCfg.minCombinedOdds);
 
   if (!picked) {
-    const msg = `NO_ELITE_TRIPLE: found ${candidates.length} qualifying U4.0 legs (>=${(liveCfg.minBetradarEv * 100).toFixed(1)}% EV) — holding cash`;
+    const msg = `NO_ELITE_TRIPLE: found ${candidates.length} qualifying Mode-C integer legs (U4.0/U5.0/O2.0 >=${(liveCfg.minBetradarEv * 100).toFixed(1)}% EV) — holding cash`;
     console.log(`[AutoPushShield] ${msg}`);
     stampScanMetadata(report, now, msg);
     return { ok: true, action: 'HOLD', reason: msg, candidatesCount: candidates.length };
@@ -419,7 +419,7 @@ async function runAutonomousPushShield({ queueMode = false, now = new Date() } =
     title: `Autonomous 3F Mode-C Push-Shield Slot #${slotNum} (${shortMatches})`,
     status: 'QUEUED',
     stake_ghs: stakeGhs,
-    min_combined_odds: Math.max(liveCfg.minCombinedOdds, Math.round((picked.combOdds - 0.05) * 100) / 100),
+    min_combined_odds: Math.max(Math.round((liveCfg.minCombinedOdds - 0.05) * 100) / 100, Math.round((picked.combOdds - 0.05) * 100) / 100),
     estimated_ev: Math.round(picked.combEv * 1000) / 1000,
     expires_utc: expiresUtc,
     tactical_rationale: `Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival ${(report.circuit_breaker.u4_survival_rate * 100).toFixed(1)}% on N=${report.circuit_breaker.u4_sample_size}; avg Betradar single-leg EV ${(picked.avgEv * 100).toFixed(2)}%; 0% overlap).`,

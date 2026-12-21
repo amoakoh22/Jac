@@ -280,7 +280,11 @@ async function placeVettedTicketLive(ticket) {
       }],
     }, null, 2));
 
-    spawnSync('python3', ['syndicate/record_anointed_v4.py'], { cwd: ROOT_DIR, encoding: 'utf8' });
+    const rec = spawnSync('python3', ['syndicate/record_anointed_v4.py'], { cwd: ROOT_DIR, encoding: 'utf8' });
+    if (rec.stdout) console.log(rec.stdout.trim());
+    if (rec.status !== 0 || rec.stderr) {
+      console.error(`[VettedQueue] record_anointed_v4.py exit=${rec.status}:`, (rec.stderr || '').trim());
+    }
     return {
       booking_code: receipt.booking_code,
       potential_win: finalPotWin,

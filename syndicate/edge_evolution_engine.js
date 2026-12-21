@@ -146,12 +146,16 @@ function buildEdgeEvolutionReport(dbPath = DB_PATH, now = new Date()) {
       // Table optional in test fixtures
     }
 
-    // Check Push-Shield ticket-level stats
+    // Check Push-Shield ticket-level stats (including all future autonomous 3F TACTICAL_VETTED placements)
     const pushTickets = db.prepare(`
       SELECT booking_code, stake, realized_pnl, status, ticket_role
       FROM syndicate_codehub_bullets
       WHERE status IN ('WON', 'LOST')
-        AND (ticket_role = 'VAULT_STEP' OR booking_code IN ('EESWX1', 'AWRRTN', 'DXK5MS', 'ER55VZ', '9GN6HW'))
+        AND (
+          ticket_role = 'VAULT_STEP'
+          OR (ticket_role = 'TACTICAL_VETTED' AND legs_count = 3)
+          OR booking_code IN ('EESWX1', 'AWRRTN', 'DXK5MS', 'ER55VZ', '9GN6HW')
+        )
     `).all();
 
     let psW = 0;

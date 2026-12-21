@@ -63,13 +63,25 @@ def main():
 
         cur.execute("DELETE FROM syndicate_creator_anchor_ledger WHERE bullet_id=?", (bullet_id,))
         for idx, leg in enumerate(t["legs"], 1):
-            dt_gmt = datetime.fromtimestamp(leg["startTime"] / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
-            match_name = leg.get("match") or f"{leg.get('home','')} vs {leg.get('away','')}"
+            if leg.get("startTime"):
+                dt_gmt = datetime.fromtimestamp(leg["startTime"] / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
+            else:
+                dt_gmt = str(leg.get("kickoff_gmt") or "")
+            match_name = leg.get("matchName") or leg.get("match") or f"{leg.get('home','')} vs {leg.get('away','')}".strip()
+            odds_val = float(leg.get("odds") or 1.0)
+            prob_val = float(leg.get("nonLossProb") or leg.get("prob") or (1.0 / odds_val if odds_val > 0 else 0.0))
+            rtp_val = float(leg.get("singleRtp") or leg.get("rtp") or (prob_val * odds_val))
             push_note = f", Push {leg['pPush']*100:.0f}%" if (leg.get("pPush") or 0) > 0 else ""
-            sel_str = (
-                f"[{leg.get('sportName','Sport')}] {leg.get('marketDesc','')}: {leg.get('outcomeDesc','')} "
-                f"@{leg['odds']:.2f} (Surv {leg.get('nonLossProb', leg['prob'])*100:.1f}%{push_note}, RTP {leg.get('singleRtp', leg['rtp'])*100:.1f}%)"
-            )
+            if leg.get("selection"):
+                sel_str = f"{leg['selection']} @{odds_val:.2f} (Surv {prob_val*100:.1f}%{push_note}, EV {rtp_val*100:.1f}%)"
+            else:
+                sel_str = (
+                    f"[{leg.get('sportName','Sport')}] {leg.get('marketDesc','')}: {leg.get('outcomeDesc','')} "
+                    f"@{odds_val:.2f} (Surv {prob_val*100:.1f}%{push_note}, RTP {rtp_val*100:.1f}%)"
+                )
+            country = str(leg.get("country") or "").strip()
+            league = str(leg.get("league") or "").strip()
+            source_league = f"{country} - {league}" if (country and league) else (league or country)
             lid = f"{bullet_id}_L{idx:02d}"
             cur.execute(
                 """
@@ -79,8 +91,8 @@ def main():
                 """,
                 (
                     lid, bullet_id, code,
-                    f"Anointed-v4.0 ({role})",
-                    f"{leg.get('country','')} - {leg.get('league','')}",
+                    f"Anointed-v4.0 ({role})" if role != "TACTICAL_VETTED" else "LLM-Vetted Tactical",
+                    source_league,
                     match_name, sel_str, dt_gmt, now_iso
                 ),
             )
