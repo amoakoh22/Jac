@@ -146,13 +146,48 @@ def has_push_shield_slot_open(now_utc: dt.datetime):
         conn = sqlite3.connect(DB)
         w = conn.execute("SELECT liquid_balance FROM syndicate_wallets ORDER BY id DESC LIMIT 1").fetchone()
         balance = float(w[0]) if w and w[0] is not None else 0.0
+        in_play = float(
+            conn.execute(
+                "SELECT COALESCE(SUM(stake), 0) FROM syndicate_codehub_bullets WHERE status='IN_PROGRESS'"
+            ).fetchone()[0]
+            or 0.0
+        )
         active_ps = conn.execute(
             "SELECT COUNT(*) FROM syndicate_codehub_bullets WHERE status='IN_PROGRESS' AND legs_count=3 AND ticket_role IN ('TACTICAL_VETTED','VAULT_STEP')"
         ).fetchone()[0]
         conn.close()
+
+        # Respect identical PROFIT_LOCK_HOLD floor as autonomous_push_shield.js so we don't spin up Chromium every 15m during a brake hold
+        stake_ghs = 10.0
+        cfg_path = os.path.join(BASE, "data", "rsi_strategy_config.json")
+        if os.path.exists(cfg_path):
+            try:
+                stake_ghs = float(((json.load(open(cfg_path, encoding="utf-8")).get("strategy") or {}).get("stake_ghs")) or 10.0)
+            except Exception:
+                pass
+        effective_floor = 140.0
+        qpath = os.path.join(BASE, "data", "vetted_tickets_queue.json")
+        if os.path.exists(qpath):
+            try:
+                rc = (json.load(open(qpath, encoding="utf-8")).get("risk_controls") or {})
+                hard_floor = float(rc.get("hard_floor_ghs") or 140.0)
+                hwm = float(rc.get("high_water_mark_ghs") or 0.0)
+                brake = float(rc.get("drawdown_brake_pct") or 0.15)
+                breakeven = float(rc.get("all_in_breakeven_ghs") or 262.83)
+                effective_floor = max(hard_floor, round(hwm * (1.0 - brake), 2))
+                if hwm >= breakeven:
+                    effective_floor = max(effective_floor, 250.0)
+            except Exception:
+                pass
+
+        book_equity = round(balance + in_play, 2)
         max_slots = 3 if now_utc.weekday() in (4, 5, 6) else 2
-        if balance >= 130.0 and active_ps < max_slots:
-            return True, f"Liquid GHS {balance:.2f} >= 130.00 & Push-Shield slots {active_ps}/{max_slots} open"
+        if (
+            balance - stake_ghs >= 120.0
+            and book_equity - stake_ghs >= effective_floor
+            and active_ps < max_slots
+        ):
+            return True, f"Liquid GHS {balance:.2f} & Equity GHS {book_equity:.2f} clear floors ({effective_floor:.2f}); Push-Shield slots {active_ps}/{max_slots} open"
     except Exception:
         pass
     return False, ""
