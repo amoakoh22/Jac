@@ -51,34 +51,32 @@ async function clickCashoutForOrder(page, order) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(500);
 
-  // Inspect clickable cashout buttons and pick the one matching this exact order
+  // Inspect clickable action cashout buttons ONLY (e.g. "Cashout GHS 30.00" — NEVER "How to Cashout?" or "Cashout Available")
   const step1 = await page.evaluate(({ shareCode, stakeStr, coStr, sampleHome, sampleAway }) => {
+    const isActionCashoutBtn = (txt) => /^cashout\s+(?:ghs\s*)?[0-9,]+\.[0-9]{2}$/i.test(txt);
     const allEls = Array.from(document.querySelectorAll('button, div, span, a'));
     const cashoutBtns = allEls.filter(el => {
       if (!el.offsetParent) return false;
       const txt = (el.innerText || '').replace(/\s+/g, ' ').trim();
-      if (!txt || txt.length > 60) return false;
-      if (!/cashout/i.test(txt)) return false;
-      // Exclude parent wrappers that contain a smaller Cashout button child
+      if (!isActionCashoutBtn(txt)) return false;
+      // Keep innermost leaf element
       const hasInner = Array.from(el.querySelectorAll('button, div, span, a')).some(
-        child => child !== el && child.offsetParent && /cashout/i.test((child.innerText || '').trim())
+        child => child !== el && child.offsetParent && isActionCashoutBtn((child.innerText || '').replace(/\s+/g, ' ').trim())
       );
       return !hasInner;
     });
 
     const summaries = cashoutBtns.map((btn, idx) => {
       let card = btn.parentElement;
-      for (let d = 0; d < 8 && card; d++) {
+      for (let d = 0; d < 6 && card; d++) {
         const ct = (card.innerText || '').replace(/\s+/g, ' ').trim();
-        if (ct.includes('Stake') || ct.includes('Potential') || ct.includes(stakeStr) || (shareCode && ct.includes(shareCode))) {
-          break;
-        }
+        if (ct.includes('Stake') && ct.length < 900) break;
         card = card.parentElement;
       }
-      const cardText = card ? (card.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 600) : '';
+      const cardText = card ? (card.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 500) : '';
       const btnText = (btn.innerText || '').replace(/\s+/g, ' ').trim();
       let score = 0;
-      if (coStr && (btnText.includes(coStr) || cardText.includes(coStr))) score += 5;
+      if (coStr && btnText.includes(coStr)) score += 10;
       if (stakeStr && cardText.includes(stakeStr)) score += 3;
       if (shareCode && cardText.includes(shareCode)) score += 4;
       if (sampleHome && sampleHome.length >= 4 && cardText.includes(sampleHome)) score += 2;
@@ -88,7 +86,7 @@ async function clickCashoutForOrder(page, order) {
 
     summaries.sort((a, b) => b.score - a.score);
     const best = summaries[0];
-    if (!best || best.score < 3) {
+    if (!best || best.score < 5) {
       return { clicked: false, summaries, bodyHead: (document.body?.innerText || '').slice(0, 500) };
     }
     const targetBtn = cashoutBtns[best.idx];
@@ -102,24 +100,28 @@ async function clickCashoutForOrder(page, order) {
 
   await page.waitForTimeout(2000);
 
-  // Step 2: Click SportyBet's Cashout confirmation button (Confirm Cashout / Confirm / Cashout GHS X.XX)
+  // Step 2: Click SportyBet's Cashout confirmation button (e.g. "Confirm Cashout", "Confirm", "Cashout GHS 30.00" inside drawer/dialog)
   const step2 = await page.evaluate(({ coStr }) => {
+    const matchConfirm = (t) =>
+      /^(confirm(\s+cashout)?|confirm\s+cashout\s+(ghs\s*)?[0-9.,]+|yes|ok)$/i.test(t) ||
+      (/confirm/i.test(t) && t.length <= 45) ||
+      (coStr && /cashout/i.test(t) && t.includes(coStr) && t.length <= 40);
+
     const visible = Array.from(document.querySelectorAll('button, .es-dialog-btn, .m-btn, [class*="confirm"], [class*="cashout"], div, span'))
       .filter(el => {
         if (!el.offsetParent) return false;
         const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
         if (!t || t.length > 55) return false;
         const hasInner = Array.from(el.querySelectorAll('button, div, span')).some(
-          c => c !== el && c.offsetParent && /^(confirm|confirm cashout|cashout\s+ghs|yes|ok)/i.test((c.innerText || '').trim())
+          c => c !== el && c.offsetParent && matchConfirm((c.innerText || '').replace(/\s+/g, ' ').trim())
         );
         if (hasInner) return false;
-        return /^(confirm(\s+cashout)?|cashout\s+(ghs\s*)?[0-9.,]+|yes|ok)$/i.test(t) ||
-          (coStr && /confirm/i.test(t) && t.includes(coStr));
+        return matchConfirm(t);
       })
       .map(el => ({ el, text: (el.innerText || '').replace(/\s+/g, ' ').trim(), rect: el.getBoundingClientRect() }))
       .filter(x => x.rect.width > 40 && x.rect.height > 20);
 
-    // Prefer explicit "Confirm Cashout" / "Confirm", otherwise bottom-most matching modal button
+    // Prefer explicit "Confirm..." button; otherwise bottom-most matching cashout action button inside the opened drawer
     const explicitConfirm = visible.filter(x => /confirm/i.test(x.text));
     const chosen = explicitConfirm.length > 0
       ? explicitConfirm[explicitConfirm.length - 1]
