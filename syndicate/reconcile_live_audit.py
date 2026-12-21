@@ -124,10 +124,11 @@ def main():
             continue
         bid, stake, cur_status = row
         ws = s.get("winningStatus")
-        # SportyBet winningStatus: 20 = WON, 30 = LOST, 40 = VOID/CASHED
-        new_status = {20: "WON", 30: "LOST", 40: "CASHED_OUT"}.get(ws)
+        # SportyBet winningStatus: 20 = WON, 30 = LOST, 40 = VOID/CASHED (or orderStatus/isCashOut)
+        is_cashed = bool(s.get("isCashOut") or s.get("cashOutAmount") or ws == 40)
+        new_status = "CASHED_OUT" if is_cashed else {20: "WON", 30: "LOST", 40: "CASHED_OUT"}.get(ws)
         if new_status and cur_status == "IN_PROGRESS":
-            win_amt = float(s.get("totalWinnings") or 0.0)
+            win_amt = float(s.get("cashOutAmount") or s.get("totalWinnings") or s.get("actualReturn") or 0.0)
             pnl = round(win_amt - float(stake or 0.0), 2)
             c.execute(
                 "UPDATE syndicate_codehub_bullets SET status=?, settled_at=?, realized_pnl=?, cashout_value=0.0 WHERE bullet_id=?",

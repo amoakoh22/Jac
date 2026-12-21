@@ -9,6 +9,10 @@ on:
         description: 'Skip dead hours using dynamic kickoff gate (for external cron triggers)'
         required: false
         default: 'false'
+      force_cashout_codes:
+        description: 'Optional comma-separated booking codes for explicit user-authorized one-shot cashout'
+        required: false
+        default: ''
 
 concurrency:
   group: jac-syndicate-24-7-cron
@@ -27,6 +31,7 @@ jobs:
       AUTO_DEPLOY: '1'
       SENTINEL_WAIT: '15'
       RESPECT_GATE: ${{ github.event.inputs.respect_gate || 'false' }}
+      FORCE_CASHOUT_CODES: ${{ github.event.inputs.force_cashout_codes || '' }}
       JACK_AUTHENTICATED_STATE_JSON: ${{ secrets.JACK_AUTHENTICATED_STATE_JSON }}
       SPORTYBET_PHONE: ${{ secrets.SPORTYBET_PHONE }}
       SPORTYBET_PASSWORD: ${{ secrets.SPORTYBET_PASSWORD }}
@@ -121,6 +126,9 @@ jobs:
         run: |
           set -o pipefail
           node syndicate/active_login_sentinel.js
+          if [ -n "$FORCE_CASHOUT_CODES" ]; then
+            node syndicate/cashout_specific_code.js
+          fi
           AUTO_CASHOUT=1 node syndicate/monitor_syndicate_bets.js
           node syndicate/live_api_audit.js
           python3 syndicate/reconcile_live_audit.py
