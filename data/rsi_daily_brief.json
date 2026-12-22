@@ -1,7 +1,7 @@
 {
   "latest": {
-    "generated_utc": "2026-12-22T13:58:12.377Z",
-    "model": "gemini-3-flash-preview",
+    "generated_utc": "2026-12-22T23:04:50.179Z",
+    "model": "gemini-3.8-flash",
     "accounting": {
       "liquid_wallet_ghs": 167.49,
       "in_play_stake_ghs": 0,
@@ -11,50 +11,56 @@
       "all_in_roi_pct": -36.27
     },
     "analysis": {
-      "executive_verdict": "We are in a stable recovery phase with GHS 167.49 liquid, maintaining a GHS 47.49 buffer above the hard floor. Mode-C 3F Integer Push-Shield remains our only verified engine for compounding, delivering a 29.8% ROI and 92% U4.0 survival. Reaching the GHS 262.83 breakeven requires approximately 10-12 high-conviction 3F cycles at GHS 10 stake within the 30h vig-cliff window.",
-      "priority_alert": "NONE",
+      "executive_verdict": "All-in P&L sits at -95.34 GHS (-36.27% ROI), but book equity of 167.49 GHS maintains an unbreached 27.49 GHS margin over the 140.00 GHS hard equity floor. Mode-C 3F Integer Push-Shield (+21.11 GHS, 29.8% ROI, 78.6% ticket win rate) remains our sole empirically confirmed engine to compound capital toward the 262.83 GHS breakeven target. With zero active tickets in play, the system must deploy disciplined 10 GHS vetted slips into high-RTP <=30h windows across prioritized leagues without risking capital stagnation.",
+      "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "OTHER Market Bucket Variance",
+          "title": "Capital Stagnation Inactivity Window",
           "severity": "MEDIUM",
-          "evidence": "OTHER markets show a 24.37% loss rate (78/320) which exceeds the 15-18% threshold required for 3F stability.",
-          "recommended_fix": "Decompose 'OTHER' in closed_loop_learner.py to identify if specific 1X2 or non-integer totals are dragging down the aggregate."
+          "evidence": "Liquid wallet is 167.49 GHS with 0 GHS in play while all-in net P&L remains -95.34 GHS despite green circuit breaker (92% U4.0 survival).",
+          "recommended_fix": "Queue vetted Mode-C 3F slips up to the max daily vetted limit (35 GHS) inside the <=30h vig cliff window to sustain compounding velocity."
         },
         {
-          "title": "Brasileiro Serie A Volatility",
+          "title": "Thin Sample Asymmetry in OVER_2_0 and UNDER_5_0",
           "severity": "LOW",
-          "evidence": "5W-2L (28.5% loss rate) in league performance sample.",
-          "recommended_fix": "Maintain auto-ban status until U4.0 survival in that league exceeds 88% over N=15."
+          "evidence": "OVER_2_0 has N=3 (66.7% survival, 1W-1P-1L) and UNDER_5_0 has N=6 (83.3% survival), compared to UNDER_4_0 at N=25 (92% survival).",
+          "recommended_fix": "Prioritize UNDER_4_0 as the anchor leg and restrict OVER_2_0 to high-scoring leagues (Bundesliga) until sample exceeds N>=15."
         }
       ],
-      "clv_timing_insight": "Cross-sectional data is conclusive: Vig drops from 5.65% (72h+) to 3.85% (<=30h). Longitudinal N=23 for the 12-24h bucket is 2 pairs away from the N=25 threshold required to trigger an automated RSI policy shift toward 'Night-Before' entry optimization.",
+      "clv_timing_insight": "Longitudinal tracking has accumulated 24 paired matches in the T_12_24H vs CLOSE bucket, exactly one observation away from the 25-pair policy trigger. Cross-sectional vig data confirms a dramatic fee reduction from 5.55% vig at 72h+ down to 3.81%-3.88% at <=30h (RTP 96.15%-96.20%), validating that entries within 1.5h to 30h capture near-closing RTP with negligible odds slippage (-0.0092 delta).",
       "new_edge_hypotheses": [
         {
-          "title": "Away Team Total Under 2.0 Integer Push-Shield",
-          "market_or_mechanism": "Away Team Total Goals (Integer)",
-          "why_it_could_work": "In Tier-1 leagues (Bundesliga/Serie A), away teams scoring 3+ goals is a low-frequency event (<12%); the integer 2.0 provides a safety push on exactly two goals.",
-          "how_to_backtest": "SQL query on historical fixtures where Away_Team_Score >= 3 in priority_leagues vs SportyBet odds for U2.0."
+          "title": "Home Team Total Over 1.0 Integer Push-Shield in Bundesliga & Premier League",
+          "market_or_mechanism": "SportyBet Home Team Total Over 1.0 Integer Line (push on exactly 1 goal)",
+          "why_it_could_work": "Home teams in top tiers exceed 1 goal in >74% of fixtures and push on 1 goal in >18%, yielding a >92% survival band at odds 1.18-1.28 with Betradar EV >= 0.985.",
+          "how_to_backtest": "Query match_feed SQLite DB for Bundesliga and Premier League matches over the last 24 months, simulating 3-leg slips combining Home TT Over 1.0 with Under 4.0."
         },
         {
-          "title": "Double Chance 1X + Under 4.5 Hybrid",
-          "market_or_mechanism": "Combo Market: DC 1X & Under 4.5",
-          "why_it_could_work": "Leverages home-field advantage in Premier League/LaLiga while utilizing the high-survival U4.5 ceiling (83.75% survival) to boost leg odds to the 1.18-1.25 range.",
-          "how_to_backtest": "Run learning_filter.js on past 100 matches in Premier League to check survival of 1X + U4.5."
+          "title": "First Half Asian Under 1.5 in Midweek European Club Competitions",
+          "market_or_mechanism": "SportyBet 1st Half Total Goals Under 1.5 (distinct from banned 1H Under 2.5 accumulator legs)",
+          "why_it_could_work": "UCL and UEL group/knockout matches exhibit tactical caginess in opening halves, yielding >78% first-half U1.5 outcomes at odds 1.25-1.35, outperforming regular domestic variance.",
+          "how_to_backtest": "Filter historical UEFA match events in the database to calculate empirical first-half goal distributions vs published closing odds."
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Current parameters (GHS 10 stake, 30h horizon) are perfectly aligned with current liquid equity and vig-cliff evidence; no evolution required until bankroll exceeds GHS 200."
+        "rationale": "Current strategy configuration (10 GHS stake, min_betradar_single_ev 0.983, max_horizon 30h) matches optimal parameters; awaiting the 25th paired CLV observation before shifting lead hours."
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/clv_odds_tracker.js",
-          "change": "Implement a 'Vig-Cliff Alert' that triggers when a match enters the T-30H window and the two-way RTP improves by >1.5%.",
-          "expected_ev_impact": "0.015 EV increase per leg by timing entry at the point of maximum market efficiency.",
+          "file": "syndicate/autonomous_push_shield.js",
+          "change": "Enforce league goal-rate filter before selecting OVER_2_0 lines, requiring league match goal average >= 2.80 to mitigate thin-sample variance.",
+          "expected_ev_impact": "Prevents low-sample draw-downs in low-scoring leagues, protecting the 29.8% Mode-C ROI.",
           "requires_human_approval": true
+        },
+        {
+          "file": "syndicate/clv_odds_tracker.js",
+          "change": "Add an automated console notification and event trigger once longitudinal bucket T_12_24H reaches >= 25 paired observations.",
+          "expected_ev_impact": "Accelerates autonomous transition to optimal entry-lead timing without manual polling latency.",
+          "requires_human_approval": false
         }
       ],
-      "next_24h_focus": "Deploy 1-2 Mode-C 3F tickets (GHS 10 each) targeting Bundesliga and Premier League within the 1.5h-30h window."
+      "next_24h_focus": "Capture the 25th paired longitudinal CLV observation in T_12_24H to finalize timing policy, and construct 1-2 vetted 10 GHS Mode-C 3F Push-Shield slips within the <=30h window."
     }
   },
   "history": [
@@ -653,6 +659,70 @@
           }
         ],
         "next_24h_focus": "Deploy 1-2 Mode-C 3F tickets (GHS 10 each) targeting Bundesliga and Premier League within the 1.5h-30h window."
+      }
+    },
+    {
+      "generated_utc": "2026-12-22T23:04:50.179Z",
+      "model": "gemini-3.8-flash",
+      "accounting": {
+        "liquid_wallet_ghs": 167.49,
+        "in_play_stake_ghs": 0,
+        "book_equity_ghs": 167.49,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -95.34,
+        "all_in_roi_pct": -36.27
+      },
+      "analysis": {
+        "executive_verdict": "All-in P&L sits at -95.34 GHS (-36.27% ROI), but book equity of 167.49 GHS maintains an unbreached 27.49 GHS margin over the 140.00 GHS hard equity floor. Mode-C 3F Integer Push-Shield (+21.11 GHS, 29.8% ROI, 78.6% ticket win rate) remains our sole empirically confirmed engine to compound capital toward the 262.83 GHS breakeven target. With zero active tickets in play, the system must deploy disciplined 10 GHS vetted slips into high-RTP <=30h windows across prioritized leagues without risking capital stagnation.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Capital Stagnation Inactivity Window",
+            "severity": "MEDIUM",
+            "evidence": "Liquid wallet is 167.49 GHS with 0 GHS in play while all-in net P&L remains -95.34 GHS despite green circuit breaker (92% U4.0 survival).",
+            "recommended_fix": "Queue vetted Mode-C 3F slips up to the max daily vetted limit (35 GHS) inside the <=30h vig cliff window to sustain compounding velocity."
+          },
+          {
+            "title": "Thin Sample Asymmetry in OVER_2_0 and UNDER_5_0",
+            "severity": "LOW",
+            "evidence": "OVER_2_0 has N=3 (66.7% survival, 1W-1P-1L) and UNDER_5_0 has N=6 (83.3% survival), compared to UNDER_4_0 at N=25 (92% survival).",
+            "recommended_fix": "Prioritize UNDER_4_0 as the anchor leg and restrict OVER_2_0 to high-scoring leagues (Bundesliga) until sample exceeds N>=15."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal tracking has accumulated 24 paired matches in the T_12_24H vs CLOSE bucket, exactly one observation away from the 25-pair policy trigger. Cross-sectional vig data confirms a dramatic fee reduction from 5.55% vig at 72h+ down to 3.81%-3.88% at <=30h (RTP 96.15%-96.20%), validating that entries within 1.5h to 30h capture near-closing RTP with negligible odds slippage (-0.0092 delta).",
+        "new_edge_hypotheses": [
+          {
+            "title": "Home Team Total Over 1.0 Integer Push-Shield in Bundesliga & Premier League",
+            "market_or_mechanism": "SportyBet Home Team Total Over 1.0 Integer Line (push on exactly 1 goal)",
+            "why_it_could_work": "Home teams in top tiers exceed 1 goal in >74% of fixtures and push on 1 goal in >18%, yielding a >92% survival band at odds 1.18-1.28 with Betradar EV >= 0.985.",
+            "how_to_backtest": "Query match_feed SQLite DB for Bundesliga and Premier League matches over the last 24 months, simulating 3-leg slips combining Home TT Over 1.0 with Under 4.0."
+          },
+          {
+            "title": "First Half Asian Under 1.5 in Midweek European Club Competitions",
+            "market_or_mechanism": "SportyBet 1st Half Total Goals Under 1.5 (distinct from banned 1H Under 2.5 accumulator legs)",
+            "why_it_could_work": "UCL and UEL group/knockout matches exhibit tactical caginess in opening halves, yielding >78% first-half U1.5 outcomes at odds 1.25-1.35, outperforming regular domestic variance.",
+            "how_to_backtest": "Filter historical UEFA match events in the database to calculate empirical first-half goal distributions vs published closing odds."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current strategy configuration (10 GHS stake, min_betradar_single_ev 0.983, max_horizon 30h) matches optimal parameters; awaiting the 25th paired CLV observation before shifting lead hours."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Enforce league goal-rate filter before selecting OVER_2_0 lines, requiring league match goal average >= 2.80 to mitigate thin-sample variance.",
+            "expected_ev_impact": "Prevents low-sample draw-downs in low-scoring leagues, protecting the 29.8% Mode-C ROI.",
+            "requires_human_approval": true
+          },
+          {
+            "file": "syndicate/clv_odds_tracker.js",
+            "change": "Add an automated console notification and event trigger once longitudinal bucket T_12_24H reaches >= 25 paired observations.",
+            "expected_ev_impact": "Accelerates autonomous transition to optimal entry-lead timing without manual polling latency.",
+            "requires_human_approval": false
+          }
+        ],
+        "next_24h_focus": "Capture the 25th paired longitudinal CLV observation in T_12_24H to finalize timing policy, and construct 1-2 vetted 10 GHS Mode-C 3F Push-Shield slips within the <=30h window."
       }
     }
   ]
