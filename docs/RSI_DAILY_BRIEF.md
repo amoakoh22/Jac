@@ -1,8 +1,8 @@
 # Jac Autonomous Cloud LLM RSI — Daily Quant Brief
 
-- **Generated (UTC):** `2026-12-21T15:15:19.626Z`
+- **Generated (UTC):** `2026-12-22T00:33:29.732Z`
 - **LLM Brain:** `gemini-3.8-flash` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
-- **Priority Alert:** **`MEDIUM`**
+- **Priority Alert:** **`NONE`**
 
 ## 1. Live Ground-Truth Snapshot
 | Metric | Value |
@@ -13,24 +13,24 @@
 | All-In Net P&L (ROI) | `GHS -95.34` (`-36.27%`) |
 | 3F Push-Shield Record | `11W – 3L` (`+21.11 GHS`, `29.8%` ROI) |
 | Empirical Circuit Breaker | `GREEN` (`U4.0` survival `92.0%` on `N=25`) |
-| CLV Odds-Drift Database | `214` snapshots · `20/25` longitudinal pairs · Policy `CROSS_SECTIONAL_VIG_CLIFF_30H` |
+| CLV Odds-Drift Database | `220` snapshots · `23/25` longitudinal pairs · Policy `CROSS_SECTIONAL_VIG_CLIFF_30H` |
 
 ## 2. Executive Verdict
-All-in P&L stands at -95.34 GHS (-36.27% ROI) against the GHS 262.83 breakeven target, with book equity and liquid wallet fully unlocked at GHS 167.49 following the successful settlement of 960QWE (+11.00 GHS across both tranches). With zero open positions and liquid reserves GHS 47.49 above the GHS 120.00 floor, Mode-C 3F Integer Push-Shield (+21.11 GHS, 29.8% ROI, 78.6% ticket win rate) is now our sole capital deployment engine. We have clear clearance for 1-2 vetted GHS 10 tickets inside the 1.5-30h entry window without touching capital floors.
+All-in P&L stands at -95.34 GHS (-36.27% ROI) with liquid reserves at GHS 167.49, providing a solid GHS 47.49 buffer above the unbreachable GHS 120.00 cash floor. With zero open positions and 50F permanently sunset following the full win of 960QWE (+11.00 GHS), the sole vehicle to reach the GHS 262.83 breakeven target is high-discipline Mode-C 3F Integer Push-Shielding (+21.11 GHS, 29.8% ROI). We are primed to deploy 1-2 vetted GHS 10 tickets inside the empirical <=30h vig-cliff window across verified elite leagues.
 
 ## 3. Critical Leaks & Blind Spots Identified
-- **[MEDIUM] Zero In-Play Capital Velocity Post-Settlement:** in_play_stake_ghs is 0.00 and active_positions is empty, leaving GHS 47.49 of deployable buffer idle above the GHS 120 liquid floor. → *Fix:* Trigger autonomous fixture harvest in execute_vetted_queue.js to assemble 1 vetted midweek Mode-C 3F slip from priority leagues (Bundesliga/UEFA/Premier League) within the 1.5h-30h vig cliff.
-- **[LOW] Low Sample Push Shield Under 5.0 and Over 2.0 Inefficiency:** OVER_2_0 has only 3 settled legs (66.7% survival) and UNDER_5_0 has 6 legs (83.3% survival) vs UNDER_4_0 at 25 legs (92.0% survival). → *Fix:* Enforce minimum EV constraint >= 0.983 Betradar and require at least two legs per slip to be UNDER_4_0 until UNDER_5_0 and OVER_2_0 reach N >= 15 legs.
+- **[MEDIUM] Stagnant Deployment Capital Idle Deficit:** Liquid wallet is GHS 167.49 with in_play_stake_ghs = 0, leaving GHS 47.49 of usable capital sitting idle while down -95.34 GHS from breakeven. → *Fix:* Ensure syndicate/autonomous_push_shield.js executes vetted midweek Mode-C 3F slips within 1.5h-30h kickoff horizon without artificial staggering.
+- **[LOW] Over 2.0 Under-Sampled Push-Shield Exposure:** OVER_2_0 has only N=3 settled legs (1W-1P-1L, 66.7% survival) compared to UNDER_4_0 at N=25 (22W-1P-2L, 92.0% survival). → *Fix:* Enforce strict preference for UNDER_4_0 and UNDER_5_0 lines in 3F ticket construction until OVER_2_0 accumulates >=10 settled legs in high-scoring tiers.
 
 ## 4. CLV & Entry-Timing Insight
-Cross-sectional data across 214 snapshots validates a sharp vig collapse inside 30h (RTP jumps from 94.29% at T_72H+ to 96.12%-96.20% between 2h and 48h, with elite EV rate rising from 0% to 52%). In longitudinal paired tracking, T_12_24H and T_6_12H vs Close now possess 20 and 22 pairs respectively (close to the 25-pair auto-shift threshold), showing SportyBet prices lengthen slightly closer to kickoff (close odds higher in 43-50% of matches by ~0.01). The 1.5h to 30h window remains optimal, capturing the lower vig while avoiding sub-1h liquidity drops.
+Cross-sectional data over 220 snapshots proves SportyBet vig drops significantly from 5.69% at T_72H+ (0.9431 RTP) to 3.81%-3.88% inside T_30H (0.9612-0.9620 RTP, with elite EV rate jumping from 0% to ~48-52%). Longitudinal tracking shows T_12_24H currently has 23 paired matches (nearing the 25 threshold), where close odds marginally edge early odds (avg delta -0.0126), validating the current policy of targeting bets 1.5h to 30h pre-match.
 
 ## 5. New Edge Hypotheses to Backtest
-- **Second Half Asian Total Under 2.0 Integer Push-Shield** (`SportyBet 2nd Half Goal Line (Asian Total Under 2.0 at odds 1.18 - 1.28)`): Second halves in top European leagues (Premier League, Bundesliga, Serie A) feature severe game-state drag when favorites lead. Total goals exceeding 2 in the second half alone occur in < 8% of competitive league fixtures, offering exact-2 goal push safety and >92% unpenalized survival. *Backtest:* Query historical Betradar/SportyBet 2H goal distributions across 2024-2026 for Premier League and Bundesliga; calculate empirical push/win/loss frequencies at line 2.0 against 1.20 average market odds.
-- **European Home Underdog +2.0 Asian Handicap Push-Shield** (`SportyBet Asian Handicap Home +2.0 (odds 1.16 - 1.26) against Tier-1 European Away Favorites`): Elite away favorites (e.g., in Champions League or Premier League away fixtures) rarely win by 3+ clear goals due to game management and conservative subs, granting a 2-goal loss push shield and 90%+ ticket survival. *Backtest:* Select all league and UEFA fixtures from 2023-2026 where home team had +2.0 AH at 1.16-1.28 odds; compute net ROI, push rate, and loss rate against closing lines.
+- **Home Team Total Over 1.0 Integer Push-Shield in Premier League & Bundesliga** (`SportyBet Home Team Total Integer Goals (Over 1.0)`): Elite home favorites in Bundesliga (18W-2L) and Premier League (23W-7L) rarely finish goalless; Over 1.0 refunds on exactly 1 goal (push-shield) and wins on 2+, providing an asymmetric low-variance parlay leg at 1.15-1.28 odds. *Backtest:* Query db_manager.py fixtures for top-5 league home matches priced 1.15-1.30 on Over 1.0 Team Goals over the past 2 seasons; verify push-adjusted survival exceeds 88% and combined 3F parlay EV > 1.06.
+- **First Half Goal Line Under 1.5 in UEFA Club Competitions** (`SportyBet 1H Under 1.5 Goals`): UEFA knockout and tight group matches feature tactical conservatism; 1H Under 1.5 offers 1.20-1.32 odds with low first-half tempo across UCL/UEL/UECL where historical performance is 55W-9L (85.9%). *Backtest:* Extract 1H goal distribution across all European competition matches in the database; calculate survival rate and verify vig differential relative to full-match totals.
 
 ## 6. Proposed Code / Rule Upgrades (Requires Verification Before Live Merge)
-- **`syndicate/autonomous_push_shield.js`**: Add an integer line mix balance check ensuring each 3F ticket contains at least two UNDER_4_0 lines until UNDER_5_0 and OVER_2_0 reach N >= 15 legs in edge_evolution telemetry. *(Expected EV impact: Stabilizes ticket win rate above 78% by concentrating exposure in our most validated line (92% survival on N=25).)*
+- **`syndicate/autonomous_push_shield.js`**: Add explicit integer line prioritization rule favoring UNDER_4_0 and UNDER_5_0 over OVER_2_0 when both are available at identical EV, capping OVER_2_0 to at most 1 leg per slip until sample N >= 10. *(Expected EV impact: Reduces ticket variance and protects push-shield survival rate around 90%+ based on 92% U4 empirical win/push record.)*
 
 ## 7. Next 24h Focus
-Execute fixture harvest and deploy 1 vetted midweek Mode-C 3F Push-Shield ticket (GHS 10 stake, odds 1.65-1.95x, 0% overlap) across approved UEFA/Bundesliga/Premier League fixtures within the 1.5-30h horizon, preserving all capital floors.
+Scan for 1-2 disjoint Mode-C 3F tickets in priority leagues (Bundesliga, Premier League, UCL/UEL) kicking off within the 1.5h-30h window, and collect the final 2 CLV longitudinal pairs to reach N=25 in T_12_24H.
