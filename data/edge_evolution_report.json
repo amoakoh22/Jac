@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-22T00:33:29.693Z",
+  "updated_utc": "2026-12-22T01:38:36.001Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -46,11 +46,11 @@
       "survival_rate": 0.6667
     },
     "WIN_BOTH_HALVES_NO_101": {
-      "n": 106,
-      "won": 105,
+      "n": 107,
+      "won": 106,
       "push": 0,
       "lost": 1,
-      "survival_rate": 0.9906
+      "survival_rate": 0.9907
     },
     "UNDER_3_5": {
       "n": 20,
