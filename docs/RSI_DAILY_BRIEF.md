@@ -1,7 +1,7 @@
 # Jac Autonomous Cloud LLM RSI — Daily Quant Brief
 
-- **Generated (UTC):** `2026-12-22T12:38:06.185Z`
-- **LLM Brain:** `gemini-flash-lite-latest` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
+- **Generated (UTC):** `2026-12-22T13:58:12.377Z`
+- **LLM Brain:** `gemini-3-flash-preview` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
 - **Priority Alert:** **`NONE`**
 
 ## 1. Live Ground-Truth Snapshot
@@ -13,23 +13,24 @@
 | All-In Net P&L (ROI) | `GHS -95.34` (`-36.27%`) |
 | 3F Push-Shield Record | `11W – 3L` (`+21.11 GHS`, `29.8%` ROI) |
 | Empirical Circuit Breaker | `GREEN` (`U4.0` survival `92.0%` on `N=25`) |
-| CLV Odds-Drift Database | `222` snapshots · `23/25` longitudinal pairs · Policy `CROSS_SECTIONAL_VIG_CLIFF_30H` |
+| CLV Odds-Drift Database | `223` snapshots · `23/25` longitudinal pairs · Policy `CROSS_SECTIONAL_VIG_CLIFF_30H` |
 
 ## 2. Executive Verdict
-All-in P&L stands at -95.34 GHS (-36.27% ROI) against the GHS 262.83 breakeven target, with liquid wallet fully recovered at GHS 167.49—delivering a healthy GHS 47.49 buffer above our unbreachable GHS 120.00 cash floor. With 50F permanently sunset after the successful full-ride settlement of 960QWE (+11.00 GHS) and zero active positions, Mode-C 3F Integer Push-Shield (+21.11 GHS, 29.8% ROI, 78.6% ticket win rate) is our sole proven engine to compound capital safely. We must strictly deploy our daily vetted stakes within the empirical <=30h vig-cliff window across elite leagues like Bundesliga and Premier League while honoring all risk invariants.
+We are in a stable recovery phase with GHS 167.49 liquid, maintaining a GHS 47.49 buffer above the hard floor. Mode-C 3F Integer Push-Shield remains our only verified engine for compounding, delivering a 29.8% ROI and 92% U4.0 survival. Reaching the GHS 262.83 breakeven requires approximately 10-12 high-conviction 3F cycles at GHS 10 stake within the 30h vig-cliff window.
 
 ## 3. Critical Leaks & Blind Spots Identified
-- **[LOW] Cross-Sectional vs Longitudinal Sample Size Gap:** Cross-sectional CLV tracking has 222 snapshots across 102 matches, but longitudinal pairing in the 12-24h bucket currently sits at 23 pairs (just under the 25-pair minimum threshold for auto-shifting). → *Fix:* Continue automated CLV odds harvesting via syndicate/clv_odds_tracker.js to surpass 25 paired matches for optimal night-before vs matchday execution.
+- **[MEDIUM] OTHER Market Bucket Variance:** OTHER markets show a 24.37% loss rate (78/320) which exceeds the 15-18% threshold required for 3F stability. → *Fix:* Decompose 'OTHER' in closed_loop_learner.py to identify if specific 1X2 or non-integer totals are dragging down the aggregate.
+- **[LOW] Brasileiro Serie A Volatility:** 5W-2L (28.5% loss rate) in league performance sample. → *Fix:* Maintain auto-ban status until U4.0 survival in that league exceeds 88% over N=15.
 
 ## 4. CLV & Entry-Timing Insight
-SportyBet vig drops significantly from 5.65% at 72h+ down to 3.85% inside the <=30h window. Our active cross-sectional vig cliff policy (1.5h to 30h) perfectly captures this optimal pricing efficiency, avoiding early bloated bookmaker margins while securing stable integer odds.
+Cross-sectional data is conclusive: Vig drops from 5.65% (72h+) to 3.85% (<=30h). Longitudinal N=23 for the 12-24h bucket is 2 pairs away from the N=25 threshold required to trigger an automated RSI policy shift toward 'Night-Before' entry optimization.
 
 ## 5. New Edge Hypotheses to Backtest
-- **Home Team Total Over 1.0 Integer Push-Shield in Premier League & Bundesliga** (`Home Team Total Over 1.0 (Asian/Integer Goal Line)`): Elite home attacking metrics in Premier League and Bundesliga yield high occurrences of exactly 1 or 2+ home goals, converting 1-goal home matches into a safe push rather than a loss while capturing high-value odds on multi-goal matches. *Backtest:* Query syndicate db_manager.py for historical home team scoring distributions in Bundesliga and Premier League matches within the <=30h kickoff window, measuring push and win survival rates.
-- **First Half Goal Line Under 1.5 in UEFA Club Competitions** (`1H Total Goals Under 1.5`): UEFA Champions League and Europa League tactical setups in initial match phases frequently feature cautious first halves with stifled early scoring, offering robust survival rates above 85% at odds around 1.25-1.35. *Backtest:* Run SQL aggregation on settled UEFA fixtures in db_manager.py to verify 1H Under 1.5 win/push rates and compute vig-adjusted EV against SportyBet closing lines.
+- **Away Team Total Under 2.0 Integer Push-Shield** (`Away Team Total Goals (Integer)`): In Tier-1 leagues (Bundesliga/Serie A), away teams scoring 3+ goals is a low-frequency event (<12%); the integer 2.0 provides a safety push on exactly two goals. *Backtest:* SQL query on historical fixtures where Away_Team_Score >= 3 in priority_leagues vs SportyBet odds for U2.0.
+- **Double Chance 1X + Under 4.5 Hybrid** (`Combo Market: DC 1X & Under 4.5`): Leverages home-field advantage in Premier League/LaLiga while utilizing the high-survival U4.5 ceiling (83.75% survival) to boost leg odds to the 1.18-1.25 range. *Backtest:* Run learning_filter.js on past 100 matches in Premier League to check survival of 1X + U4.5.
 
 ## 6. Proposed Code / Rule Upgrades (Requires Verification Before Live Merge)
-- **`syndicate/clv_odds_tracker.js`**: Automate longitudinal pair matching triggers once active tracked matches reach 25 pairs in the 12-24h window to dynamically adjust entry timing mode. *(Expected EV impact: Refines execution timing precision by 0.2% to 0.5% EV per ticket.)*
+- **`syndicate/clv_odds_tracker.js`**: Implement a 'Vig-Cliff Alert' that triggers when a match enters the T-30H window and the two-way RTP improves by >1.5%. *(Expected EV impact: 0.015 EV increase per leg by timing entry at the point of maximum market efficiency.)*
 
 ## 7. Next 24h Focus
-Execute 1-2 vetted GHS 10 Mode-C 3F Integer Push-Shield tickets within the 1.5h-30h vig cliff across approved elite leagues (Premier League, Bundesliga, Serie A) while strictly maintaining zero open overlap and respecting all capital floors.
+Deploy 1-2 Mode-C 3F tickets (GHS 10 each) targeting Bundesliga and Premier League within the 1.5h-30h window.
