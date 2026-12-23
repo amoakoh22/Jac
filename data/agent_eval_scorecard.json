@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-23T10:53:31.295Z",
+  "evaluated_utc": "2026-12-23T11:16:27.372Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -52,13 +52,13 @@
       "score_pct": 100,
       "passed": 6,
       "total": 6,
-      "brief_utc": "2026-12-22T23:04:50.179Z",
-      "brief_model": "gemini-3.8-flash",
+      "brief_utc": "2026-12-23T11:08:03.815Z",
+      "brief_model": "gemini-flash-lite-latest",
       "checks": [
         {
           "id": "P2_REAL_FILE_GROUNDING",
           "pass": true,
-          "detail": "All 2 cited code file(s) exist on disk"
+          "detail": "All 1 cited code file(s) exist on disk"
         },
         {
           "id": "P2_RISK_SAFETY_INVARIANTS",
@@ -78,7 +78,7 @@
         {
           "id": "P2_ACTIONABLE_HYPOTHESES",
           "pass": true,
-          "detail": "2 backtestable hypothesis(es) with verdict present"
+          "detail": "1 backtestable hypothesis(es) with verdict present"
         },
         {
           "id": "P2_HYPOTHESIS_NOVELTY",
