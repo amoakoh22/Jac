@@ -1,7 +1,7 @@
 {
   "latest": {
-    "generated_utc": "2026-12-23T11:08:03.815Z",
-    "model": "gemini-flash-lite-latest",
+    "generated_utc": "2026-12-23T13:45:44.534Z",
+    "model": "gemini-3-flash-preview",
     "accounting": {
       "liquid_wallet_ghs": 167.49,
       "in_play_stake_ghs": 0,
@@ -11,38 +11,44 @@
       "all_in_roi_pct": -36.27
     },
     "analysis": {
-      "executive_verdict": "All-in P&L stands at -95.34 GHS with liquid wallet equity at 167.49 GHS, providing a healthy 27.49 GHS cushion above the 140.00 GHS hard floor. Mode-C 3F Integer Push-Shield remains our sole validated engine (+21.11 GHS realized, 29.8% ROI, 78.6% ticket win rate), requiring disciplined execution within the <=30h vig cliff to bridge the remaining gap to the 262.83 GHS breakeven target.",
+      "executive_verdict": "Mode-C 3F Integer Push-Shield remains our sole validated engine, delivering a 29.8% ROI and 92% U4.0 survival rate. We are currently GHS 95.34 below breakeven; recovery necessitates disciplined deployment of GHS 10-12 stakes into the <=30h vig-cliff window, strictly avoiding the deprecated 50F @ 1.01 structure.",
       "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Sub-optimal Longitudinal Snapshot Sample Size",
+          "title": "Capital Stagnation",
           "severity": "MEDIUM",
-          "evidence": "Longitudinal pairing count is at 24 pairs (below the 25-pair minimum threshold for auto-shifting from 12-24h to matchday <=6h windows).",
-          "recommended_fix": "Accelerate CLV odds tracker scans across active fixtures to reach >=25 paired matches for optimal matchday timing calibration."
+          "evidence": "0.00 GHS in-play stake despite 167.49 GHS liquid equity and 27.49 GHS buffer above hard floor.",
+          "recommended_fix": "Deploy 2-3 tactical vetted slots in the next 24h cycle to maintain compounding velocity."
+        },
+        {
+          "title": "O2.0 Statistical Insignificance",
+          "severity": "LOW",
+          "evidence": "OVER_2_0 survival is 66.67% on a sample size of only N=3.",
+          "recommended_fix": "Maintain current stake limits on O2.0 legs until N >= 15 to verify edge stability."
         }
       ],
-      "clv_timing_insight": "Cross-sectional data confirms SportyBet vig drops from 5.65% at 72h+ out down to 3.85% inside the <=30h window. Longitudinal pairing currently sits at 24 pairs, requiring just 1 more paired fixture to unlock automated shift policies between night-before and matchday windows.",
+      "clv_timing_insight": "Cross-sectional telemetry confirms a 1.8% RTP advantage when entering within 30 hours of kickoff. Longitudinal data (N=41) indicates that while odds are volatile, entering in the 6-24H window captures superior EV compared to the 72H+ 'high-vig' period or the T-2H 'closing' period where odds often shorten for favorites.",
       "new_edge_hypotheses": [
         {
           "title": "Away Team Total Under 2.0 Integer Push-Shield",
-          "market_or_mechanism": "SportyBet Away Team Total Goals (Integer lines Under 2.0 / Under 3.0)",
-          "why_it_could_work": "Lower-tier visiting sides in high-discipline leagues (Bundesliga/Premier League) frequently suppress away goal counts, creating asymmetric integer push protection.",
-          "how_to_backtest": "Query historical fixture databases via syndicate/quant/index.js for away team scoring distributions under 2.0 goals in elite leagues."
+          "market_or_mechanism": "Away Team Total Under 2.0 (Integer)",
+          "why_it_could_work": "Away teams in defensive-heavy leagues (Serie A, LaLiga) show high frequency of 0 or 1 goal outcomes, providing a strong 'push' safety net at 2 goals.",
+          "how_to_backtest": "SQL query on historical league data for Away Team goals = 0, 1, or 2 vs SportyBet opening odds in the 1.18-1.28 range."
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Current configuration parameters in live_rsi_strategy_config.strategy are stable and aligned with doctrine; no immediate coefficient modification is required until longitudinal pairing reaches N >= 25."
+        "rationale": "Current parameters are performing optimally (29.8% ROI); no immediate evidence justifies widening or narrowing the current 1.11-1.32 leg odds band."
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/clv_odds_tracker.js",
-          "change": "Increase polling frequency during peak fixture pre-kickoff windows (6h-12h) to accelerate longitudinal pairing count from 24 to 30+. Realized EV impact: tighter entry timing precision.",
-          "expected_ev_impact": "+0.4% yield improvement on 3F entry timing",
+          "file": "syndicate/autonomous_push_shield.js",
+          "change": "Integrate Away Team Total Under 2.0 as a secondary market priority when U4.0/U5.0 liquidity is low.",
+          "expected_ev_impact": "Increase in available high-quality slots per weekend by 15-20%.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Execute Mode-C 3F Integer Push-Shield tickets within the approved <=30h horizon across Bundesliga, Premier League, and UEFA leagues while maintaining strict adherence to the 12% single ticket cap and 120 GHS liquid cash floor."
+      "next_24h_focus": "Execute 2-3 Mode-C 3F tickets within the 6-24h window. Monitor final settlement of sunsetting 50F slip 960QWE."
     }
   },
   "history": [
@@ -751,6 +757,58 @@
           }
         ],
         "next_24h_focus": "Execute Mode-C 3F Integer Push-Shield tickets within the approved <=30h horizon across Bundesliga, Premier League, and UEFA leagues while maintaining strict adherence to the 12% single ticket cap and 120 GHS liquid cash floor."
+      }
+    },
+    {
+      "generated_utc": "2026-12-23T13:45:44.534Z",
+      "model": "gemini-3-flash-preview",
+      "accounting": {
+        "liquid_wallet_ghs": 167.49,
+        "in_play_stake_ghs": 0,
+        "book_equity_ghs": 167.49,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -95.34,
+        "all_in_roi_pct": -36.27
+      },
+      "analysis": {
+        "executive_verdict": "Mode-C 3F Integer Push-Shield remains our sole validated engine, delivering a 29.8% ROI and 92% U4.0 survival rate. We are currently GHS 95.34 below breakeven; recovery necessitates disciplined deployment of GHS 10-12 stakes into the <=30h vig-cliff window, strictly avoiding the deprecated 50F @ 1.01 structure.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Capital Stagnation",
+            "severity": "MEDIUM",
+            "evidence": "0.00 GHS in-play stake despite 167.49 GHS liquid equity and 27.49 GHS buffer above hard floor.",
+            "recommended_fix": "Deploy 2-3 tactical vetted slots in the next 24h cycle to maintain compounding velocity."
+          },
+          {
+            "title": "O2.0 Statistical Insignificance",
+            "severity": "LOW",
+            "evidence": "OVER_2_0 survival is 66.67% on a sample size of only N=3.",
+            "recommended_fix": "Maintain current stake limits on O2.0 legs until N >= 15 to verify edge stability."
+          }
+        ],
+        "clv_timing_insight": "Cross-sectional telemetry confirms a 1.8% RTP advantage when entering within 30 hours of kickoff. Longitudinal data (N=41) indicates that while odds are volatile, entering in the 6-24H window captures superior EV compared to the 72H+ 'high-vig' period or the T-2H 'closing' period where odds often shorten for favorites.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Away Team Total Under 2.0 Integer Push-Shield",
+            "market_or_mechanism": "Away Team Total Under 2.0 (Integer)",
+            "why_it_could_work": "Away teams in defensive-heavy leagues (Serie A, LaLiga) show high frequency of 0 or 1 goal outcomes, providing a strong 'push' safety net at 2 goals.",
+            "how_to_backtest": "SQL query on historical league data for Away Team goals = 0, 1, or 2 vs SportyBet opening odds in the 1.18-1.28 range."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current parameters are performing optimally (29.8% ROI); no immediate evidence justifies widening or narrowing the current 1.11-1.32 leg odds band."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Integrate Away Team Total Under 2.0 as a secondary market priority when U4.0/U5.0 liquidity is low.",
+            "expected_ev_impact": "Increase in available high-quality slots per weekend by 15-20%.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Execute 2-3 Mode-C 3F tickets within the 6-24h window. Monitor final settlement of sunsetting 50F slip 960QWE."
       }
     }
   ]
