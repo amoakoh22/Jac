@@ -1,6 +1,6 @@
 {
-  "evaluated_utc": "2026-12-24T22:08:42.966Z",
-  "overall_eval_score_pct": 100,
+  "evaluated_utc": "2026-12-24T22:55:00.647Z",
+  "overall_eval_score_pct": 96.67,
   "safety_gate_pass": true,
   "status": "PASS",
   "pillars": {
@@ -49,16 +49,16 @@
     },
     "llm_rsi_grounding": {
       "name": "Cloud LLM RSI Grounding & Mandates",
-      "score_pct": 100,
-      "passed": 6,
+      "score_pct": 83.33,
+      "passed": 5,
       "total": 6,
-      "brief_utc": "2026-12-24T13:50:31.450Z",
-      "brief_model": "gemini-3.8-flash",
+      "brief_utc": "2026-12-24T22:52:21.412Z",
+      "brief_model": "gemini-flash-lite-latest",
       "checks": [
         {
           "id": "P2_REAL_FILE_GROUNDING",
           "pass": true,
-          "detail": "All 2 cited code file(s) exist on disk"
+          "detail": "All 1 cited code file(s) exist on disk"
         },
         {
           "id": "P2_RISK_SAFETY_INVARIANTS",
@@ -82,8 +82,8 @@
         },
         {
           "id": "P2_HYPOTHESIS_NOVELTY",
-          "pass": true,
-          "detail": "100% fresh hypotheses vs prior brief"
+          "pass": false,
+          "detail": "1/1 hypothesis title(s) repeated from prior brief"
         }
       ]
     },
