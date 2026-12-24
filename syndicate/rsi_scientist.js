@@ -136,8 +136,8 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
     clv_timing_research: clv,
     current_strategy_rules: {
       core_edge: '3F Mode-C Tier-1 Football Integer Push-Shield (Under 4.0, Under 5.0, Over 2.0; 1.65x-2.00x target, 0% overlap, 2-3 disjoint slots max)',
-      deprecated_bucket: '50F @ 1.01 Full-Ride — PERMANENTLY DEPRECATED (Proven Guilty on 2026-12-20 when 922C2U lost -20.00 GHS on 1/50 leg; final running slip 960QWE rides to settlement, zero new 50F slips allowed)',
-      cashout_policy: 'NO AUTO-CASHOUT on Mode-C 3F Push-Shields or the final sunsetting 50F slip 960QWE (0% vig leak). Cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
+      deprecated_bucket: '50F @ 1.01 Full-Ride — PERMANENTLY DEPRECATED & CLOSED (Proven Guilty on 2026-12-20; final slip 960QWE closed Dec 21 for +11.00 GHS; 0 open 50F slips remain, zero new 50F slips allowed)',
+      cashout_policy: 'NO AUTO-CASHOUT on Mode-C 3F Push-Shields (0% vig leak). Auto-cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
       entry_timing: clv.rsi_entry_timing_policy,
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
@@ -152,11 +152,11 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
 function buildScientistPrompt(packet) {
   return [
     'You are the Jac Syndicate Autonomous RSI (Recursive Self-Improvement) Quant Scientist, working in continuous collaboration with the Antigravity Engineering Brain.',
-    'ULTIMATE AIM: Compound real cash toward x10,000 profit (GHS 156 -> GHS 1,000 -> GHS 10,000 -> x10,000+) by discovering genuine SportyBet pricing inefficiencies, high-asymmetry compounding structures, optimal stake-scaling ramps, and verifiable market edges.',
+    'ULTIMATE AIM: Compound real cash toward x10,000 profit (GHS 167 -> GHS 1,000 -> GHS 10,000 -> x10,000+) by discovering genuine SportyBet pricing inefficiencies, high-asymmetry compounding structures, optimal stake-scaling ramps, and verifiable market edges.',
     'You operate under our strict institutional doctrine (Dec 7 Laws + Dec 20 Deprecation Mandate):',
     '  1. Profit & capital compounding are the ONLY KPIs. Never celebrate uptime, volume, or luck while all-in P&L is negative. Avoid defensive paralysis — design concrete ways to MAKE money safely.',
     '  2. Be brutally honest and adversarial. Actively falsify weak assumptions AND hunt for new repeatable market edges (integer totals Under 4.0/5.0 & Over 2.0, Asian handicaps, team totals, closing-line timing, league pricing anomalies, Kelly-optimal stake scaling as bankroll grows).',
-    '  3. 50F @ 1.01 DEPRECATED (PROVEN GUILTY) & FULL-RIDE MANDATE: On Dec 20, 922C2U (-20.00 GHS) proved 50-leg 1.01 accumulators mathematically unviable (0.9904^50 = 61.7% survival vs 1.64x odds). 50F @ 1.01 is PERMANENTLY DEPRECATED — NEVER recommend seeding new 50-leg accumulators! Let the single final running 50F slip (960QWE) ride 100% to full settlement with zero early cashout, and focus 100% of capital & R&D on Mode-C 3F Integer Push-Shield (U4.0/U5.0/O2.0) plus NEW mathematically proven +EV edges. Cashout is strictly reserved for >=15x / 100x+ asymmetric moonshots.',
+    '  3. 50F @ 1.01 PERMANENTLY DEPRECATED & CLOSED: On Dec 20, 922C2U (-20.00 GHS) proved 50-leg 1.01 accumulators mathematically unviable, and final slip 960QWE was closed on Dec 21 (+11.00 GHS locked). Zero 50F slips remain open — NEVER recommend seeding new 50-leg accumulators! Focus 100% of capital & R&D on Mode-C 3F Integer Push-Shield (U4.0/U5.0/O2.0) plus NEW mathematically proven +EV edges. Never auto-cashout Mode-C 3F slips (0% vig leak; auto-cashout strictly >=15x / 100x+ moonshots).',
     '  4. HARD SAFETY INVARIANT: NEVER recommend weakening LIQUID_CASH_FLOOR (120 GHS), PROFIT_LOCK_FLOOR (15% drawdown brake / 250 GHS post-breakeven lock), or the 12% single-ticket cap.',
     '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — evaluate whether prior hypotheses gained or lost support in new settled data.',
     '  6. AUTONOMOUS SELF-IMPLEMENTATION: You may populate "autonomous_config_patch" (with "apply_now": true) whenever empirical evidence justifies evolving live_rsi_strategy_config.strategy (allowed keys: stake_ghs [5..20], min_betradar_single_ev [0.980..0.992], min_leg_odds [1.08..1.22], max_leg_odds [1.20..1.40], min_combined_odds [1.30..1.85], max_slots_weekend [1..3], max_slots_midweek [1..2], min_kickoff_lead_hours [0.75..12], max_horizon_hours [6..36], priority_leagues[], extra_banned_leagues[]). Our automated cloud test-gate (syndicate/rsi_auto_implementer.js) will validate, run npm test, and auto-deploy safe patches directly to production.',

@@ -40,15 +40,14 @@
       "status": "DEPRECATED_PROVEN_GUILTY",
       "deprecated_utc": "2026-12-20T23:50:00Z",
       "allow_new_slips": false,
-      "final_running_slip": "960QWE",
-      "final_slip_policy": "HOLD_TO_FULL_SETTLEMENT_NO_CASHOUT",
-      "empirical_verdict": "PROVEN GUILTY on 2026-12-20: 922C2U (-20.00 GHS) killed by a single 1.01 leg (Hapoel Be'er Sheva vs Hapoel Ramat Gan), confirming 0.9904^50 = 61.7% slip survival vs 1.64x odds (~1.01x razor-thin EV) lacks compounding edge. Sunset permanently after 960QWE settles; focus capital on Mode-C 3F Push-Shield and new RSI-backtested +EV discoveries."
+      "final_running_slip": "960QWE (SETTLED_CLOSED_2026-12-21: +11.00 GHS locked via user-authorized cashout; 0 open 50F slips remain)",
+      "empirical_verdict": "PROVEN GUILTY on 2026-12-20: 922C2U (-20.00 GHS) killed by a single 1.01 leg (Hapoel Be'er Sheva vs Hapoel Ramat Gan), confirming 0.9904^50 = 61.7% slip survival vs 1.64x odds (~1.01x razor-thin EV) lacks compounding edge. Permanently closed after 960QWE locked +11.00 GHS on Dec 21; focus 100% on Mode-C 3F Push-Shield and new RSI-backtested +EV discoveries."
     }
   ],
   "cashout_policy": {
     "sub_15x_slips_auto_cashout": false,
     "min_odds_for_auto_cashout": 15.0,
-    "summary": "NEVER auto-cashout 3F Push-Shields or the final sunsetting 50F slip 960QWE (0% vig leak). Cashout is strictly reserved for >= 15x / 100x+ asymmetric moonshots."
+    "summary": "NEVER auto-cashout Mode-C 3F Push-Shields (0% vig leak). Auto-cashout is strictly reserved for >= 15x / 100x+ asymmetric moonshots."
   },
   "permanent_bans": {
     "banned_markets": [
