@@ -1999,6 +1999,56 @@
       "live_odds": 1.42,
       "potential_win": 14.17,
       "result_note": "Placed 9GN6HW @ 1.42x -> GHS 14.17"
+    },
+    {
+      "id": "AUTO_PS_20261225_SLOT1_12",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #1 (Aston Villa/Fulham/Tottenham)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.72,
+      "estimated_ev": 0.968,
+      "expires_utc": "2026-12-26T12:15:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 92.0% on N=25; avg Betradar single-leg EV 98.93%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:72221516",
+          "matchName": "Aston Villa vs Leeds United",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-26 12:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.16
+        },
+        {
+          "eventId": "sr:match:72221524",
+          "matchName": "Fulham vs Brighton",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-26 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.18
+        },
+        {
+          "eventId": "sr:match:72221534",
+          "matchName": "Tottenham vs Bournemouth",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-26 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.2
+        }
+      ],
+      "booking_code": "FV4BXD",
+      "placed_at": "2026-12-25T12:39:31.676Z",
+      "live_odds": 1.77,
+      "potential_win": 17.86,
+      "result_note": "Placed FV4BXD @ 1.77x -> GHS 17.86"
     }
   ]
 }
