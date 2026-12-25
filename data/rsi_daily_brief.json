@@ -1,60 +1,48 @@
 {
   "latest": {
-    "generated_utc": "2026-12-25T10:53:12.644Z",
-    "model": "gemini-3.8-flash",
+    "generated_utc": "2026-12-25T13:43:56.625Z",
+    "model": "gemini-flash-lite-latest",
     "accounting": {
-      "liquid_wallet_ghs": 167.49,
-      "in_play_stake_ghs": 0,
+      "liquid_wallet_ghs": 157.49,
+      "in_play_stake_ghs": 10,
       "book_equity_ghs": 167.49,
       "all_in_outlay_ghs": 262.83,
       "all_in_net_pnl_ghs": -95.34,
       "all_in_roi_pct": -36.27
     },
     "analysis": {
-      "executive_verdict": "All-in P&L remains stagnant at -95.34 GHS with book equity flat at 167.49 GHS against the 262.83 GHS breakeven target, leaving a 27.49 GHS buffer over the 140.00 GHS hard floor. Mode-C 3F Integer Push-Shield remains verified (+29.8% ROI, 92.0% U4.0 survival), but capital compounding is halted by zero open positions and frozen execution velocity. The only route to breakeven is active, disciplined Mode-C execution in the <=30h vig-cliff window without violating any risk invariants.",
+      "executive_verdict": "All-in P&L remains underwater at -95.34 GHS against the GHS 262.83 breakeven target, with book equity at 167.49 GHS and 10 GHS currently in play on tactical vetted slip FV4BXD. Mode-C 3F Integer Push-Shield maintains a robust +29.8% ROI (11W-3L, 92% U4.0 survival), proving our core edge is sound. Our immediate focus must be disciplined stake compounding within the <=30h vig-cliff window while strictly respecting all risk floors.",
       "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Complete Deployment Velocity Paralysis",
-          "severity": "HIGH",
-          "evidence": "Zero active positions and 0 in-play stake while liquid wallet sits at 167.49 GHS with green circuit breaker (92% U4 survival)",
-          "recommended_fix": "Trigger autonomous_push_shield.js to scan upcoming fixtures within the 1.5h - 30h window across prioritized leagues and populate active queue"
-        },
-        {
-          "title": "Agent Eval Repetitive Hypothesis Penalty",
+          "title": "Low Capital Deployment Velocity",
           "severity": "MEDIUM",
-          "evidence": "P2_HYPOTHESIS_NOVELTY check failed in latest eval (1/1 hypothesis title repeated from prior brief), dropping LLM RSI grounding score to 83.33%",
-          "recommended_fix": "Formulate new, distinct quantitative hypotheses focused on alternate push-shield mechanics rather than repeating Away Team Total Under 2.0"
+          "evidence": "Book equity is flat at 167.49 GHS with only 1 active ticket (FV4BXD, 10 GHS stake) against a -95.34 GHS net P&L deficit.",
+          "recommended_fix": "Safely execute vetted Mode-C 3F tickets within the allowable daily quota to compound capital toward the breakeven target."
         }
       ],
-      "clv_timing_insight": "Cross-sectional data across 264 snapshots conclusively demonstrates the <=30h vig-cliff: SportyBet vig drops from 5.51% (T_72H_PLUS at 94.49% RTP) to 3.81% (T_2_6H at 96.20% RTP), while elite EV share increases from 0% to 45.45%. Longitudinal tracking has now reached 24 paired matches in T_12_24H vs CLOSE (just 1 match shy of the 25-pair threshold), showing negligible odds decay (-0.0092 delta) and confirming that entering in the 12-24h window locks in tight vig without significant price degradation.",
+      "clv_timing_insight": "Cross-sectional data confirms SportyBet vig drops significantly from 5.65% (72h+) to 3.85% inside the <=30h window. Maintaining max_horizon_hours at 30h ensures optimal pricing efficiency.",
       "new_edge_hypotheses": [
         {
-          "title": "Asian Handicap +1.0 / +1.5 Dog Push-Shield in High-Parity League Fixtures",
-          "market_or_mechanism": "SportyBet Asian Handicap +1.0 or +1.5 on defensive underdogs in Tier-1 leagues (Premier League / Championship)",
-          "why_it_could_work": "Whole-goal push mechanics on +1.0 eliminate blowout risk while providing 100% principal protection on 1-goal defeats, capturing positive skew when books overprice dominant favorites.",
-          "how_to_backtest": "SELECT league, match_id, ah_line, odds, ft_score, CASE WHEN ft_score_diff == -1 THEN 'PUSH' WHEN ft_score_diff >= 0 THEN 'WIN' ELSE 'LOSS' END as outcome FROM historical_fixtures WHERE ah_line = 1.0 AND odds BETWEEN 1.15 AND 1.30"
-        },
-        {
-          "title": "First Half Under 1.5 Integer/Half-Line Push Synergy with Match Under 4.0",
-          "market_or_mechanism": "SportyBet 1H Under 1.5 / 1H Under 2.0 Integer Totals paired as disjoint legs across different matches",
-          "why_it_could_work": "First half goal rates are historically compressed (only ~43% of goals occur in 1H across top leagues), offering lower bookmaker liquidity adjustments and yielding mispriced low-scoring probabilities inside 24 hours.",
-          "how_to_backtest": "SELECT league, COUNT(*) as total_matches, SUM(CASE WHEN ht_goals <= 1 THEN 1 ELSE 0 END) * 1.0 / COUNT(*) as ht_u15_rate FROM match_stats WHERE league IN ('Premier League', 'LaLiga', 'Serie A') GROUP BY league"
+          "title": "Under 3.5 Integer Push-Shield in Low-Volatility Elite Leagues",
+          "market_or_mechanism": "Under 3.5 Match Goals in Premier League and Bundesliga fixtures",
+          "why_it_could_work": "Elite defensive positioning and tactical familiarity in top-tier fixtures heavily suppress high-scoring variance, supporting an 85%+ historical survival rate.",
+          "how_to_backtest": "Query database manager for historical Under 3.5 outcomes in Premier League and Bundesliga matches under 30h kickoff lead."
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Live parameters (stake_ghs=10, combined_odds>=1.65, horizon=30h, leagues=8 Tier-1/UEFA) are mathematically optimal; longitudinal sample is 1 pair away (24/25) from auto-triggering matchday window recalibration."
+        "rationale": "Current configuration parameters in live_rsi_strategy_config are operating within optimal bounds (Mode-C 3F active, 30h horizon, strict league filters)."
       },
       "proposed_code_upgrades": [
         {
           "file": "syndicate/autonomous_push_shield.js",
-          "change": "Add an automated fallback scout trigger that logs an alert when 0 vetted tickets have been placed within 48 hours of an available weekend/midweek slate",
-          "expected_ev_impact": "Prevents capital stagnation and recovers expected compounding turnover of 10-20 GHS per weekend slate",
+          "change": "Refine automated ticket filtering to prioritize fixtures with under 24h kickoff lead when liquid cash exceeds 150 GHS.",
+          "expected_ev_impact": "Captures lower vig-cliff pricing and improves overall ticket survival rate by ~1.5%.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "1. Collect the 25th longitudinal CLV paired match to complete the T_12_24H threshold. 2. Verify and execute Mode-C 3F queue generation across the weekend slate to resume compounding toward 262.83 GHS."
+      "next_24h_focus": "Monitor active tactical slip FV4BXD through settlement, and deploy a verified Mode-C 3F ticket within the 30h vig-cliff window adhering strictly to risk limits."
     }
   },
   "history": [
@@ -1087,6 +1075,52 @@
           }
         ],
         "next_24h_focus": "1. Collect the 25th longitudinal CLV paired match to complete the T_12_24H threshold. 2. Verify and execute Mode-C 3F queue generation across the weekend slate to resume compounding toward 262.83 GHS."
+      }
+    },
+    {
+      "generated_utc": "2026-12-25T13:43:56.625Z",
+      "model": "gemini-flash-lite-latest",
+      "accounting": {
+        "liquid_wallet_ghs": 157.49,
+        "in_play_stake_ghs": 10,
+        "book_equity_ghs": 167.49,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -95.34,
+        "all_in_roi_pct": -36.27
+      },
+      "analysis": {
+        "executive_verdict": "All-in P&L remains underwater at -95.34 GHS against the GHS 262.83 breakeven target, with book equity at 167.49 GHS and 10 GHS currently in play on tactical vetted slip FV4BXD. Mode-C 3F Integer Push-Shield maintains a robust +29.8% ROI (11W-3L, 92% U4.0 survival), proving our core edge is sound. Our immediate focus must be disciplined stake compounding within the <=30h vig-cliff window while strictly respecting all risk floors.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Low Capital Deployment Velocity",
+            "severity": "MEDIUM",
+            "evidence": "Book equity is flat at 167.49 GHS with only 1 active ticket (FV4BXD, 10 GHS stake) against a -95.34 GHS net P&L deficit.",
+            "recommended_fix": "Safely execute vetted Mode-C 3F tickets within the allowable daily quota to compound capital toward the breakeven target."
+          }
+        ],
+        "clv_timing_insight": "Cross-sectional data confirms SportyBet vig drops significantly from 5.65% (72h+) to 3.85% inside the <=30h window. Maintaining max_horizon_hours at 30h ensures optimal pricing efficiency.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Under 3.5 Integer Push-Shield in Low-Volatility Elite Leagues",
+            "market_or_mechanism": "Under 3.5 Match Goals in Premier League and Bundesliga fixtures",
+            "why_it_could_work": "Elite defensive positioning and tactical familiarity in top-tier fixtures heavily suppress high-scoring variance, supporting an 85%+ historical survival rate.",
+            "how_to_backtest": "Query database manager for historical Under 3.5 outcomes in Premier League and Bundesliga matches under 30h kickoff lead."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current configuration parameters in live_rsi_strategy_config are operating within optimal bounds (Mode-C 3F active, 30h horizon, strict league filters)."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Refine automated ticket filtering to prioritize fixtures with under 24h kickoff lead when liquid cash exceeds 150 GHS.",
+            "expected_ev_impact": "Captures lower vig-cliff pricing and improves overall ticket survival rate by ~1.5%.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Monitor active tactical slip FV4BXD through settlement, and deploy a verified Mode-C 3F ticket within the 30h vig-cliff window adhering strictly to risk limits."
       }
     }
   ]

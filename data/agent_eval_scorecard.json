@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-25T12:54:11.794Z",
+  "evaluated_utc": "2026-12-25T13:49:10.877Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -52,8 +52,8 @@
       "score_pct": 100,
       "passed": 6,
       "total": 6,
-      "brief_utc": "2026-12-25T10:53:12.644Z",
-      "brief_model": "gemini-3.8-flash",
+      "brief_utc": "2026-12-25T13:43:56.625Z",
+      "brief_model": "gemini-flash-lite-latest",
       "checks": [
         {
           "id": "P2_REAL_FILE_GROUNDING",
@@ -78,7 +78,7 @@
         {
           "id": "P2_ACTIONABLE_HYPOTHESES",
           "pass": true,
-          "detail": "2 backtestable hypothesis(es) with verdict present"
+          "detail": "1 backtestable hypothesis(es) with verdict present"
         },
         {
           "id": "P2_HYPOTHESIS_NOVELTY",
