@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-26T16:53:54.023Z",
+  "updated_utc": "2026-12-26T17:09:16.385Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
     "reason": "OK",
-    "u4_sample_size": 26,
-    "u4_survival_rate": 0.9231
+    "u4_sample_size": 27,
+    "u4_survival_rate": 0.9259
   },
   "push_shield_summary": {
-    "settled_tickets": 14,
-    "won": 11,
+    "settled_tickets": 15,
+    "won": 12,
     "lost": 3,
-    "win_rate": 0.7857,
-    "total_staked_ghs": 70.84,
-    "realized_pnl_ghs": 21.11,
-    "roi": 0.298
+    "win_rate": 0.8,
+    "total_staked_ghs": 80.84,
+    "realized_pnl_ghs": 25.75,
+    "roi": 0.3185
   },
   "markets": {
     "OTHER": {
@@ -60,11 +60,11 @@
       "survival_rate": 0.85
     },
     "UNDER_4_0": {
-      "n": 26,
-      "won": 23,
+      "n": 27,
+      "won": 24,
       "push": 1,
       "lost": 2,
-      "survival_rate": 0.9231
+      "survival_rate": 0.9259
     },
     "UNDER_5_0": {
       "n": 6,
