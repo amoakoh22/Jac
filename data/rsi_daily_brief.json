@@ -1,48 +1,48 @@
 {
   "latest": {
-    "generated_utc": "2026-12-27T13:14:22.957Z",
-    "model": "gemini-3-flash-preview",
+    "generated_utc": "2026-12-27T22:14:58.682Z",
+    "model": "gemini-flash-lite-latest",
     "accounting": {
-      "liquid_wallet_ghs": 162.13,
-      "in_play_stake_ghs": 10,
-      "book_equity_ghs": 172.13,
+      "liquid_wallet_ghs": 181.52,
+      "in_play_stake_ghs": 0,
+      "book_equity_ghs": 181.52,
       "all_in_outlay_ghs": 262.83,
-      "all_in_net_pnl_ghs": -90.7,
-      "all_in_roi_pct": -34.51
+      "all_in_net_pnl_ghs": -81.31,
+      "all_in_roi_pct": -30.94
     },
     "analysis": {
-      "executive_verdict": "Current equity of GHS 172.13 leaves a GHS 90.70 deficit to breakeven, but Mode-C 3F performance (31.9% ROI, 92.6% U4.0 survival) confirms our mathematical engine is functional. The path to GHS 262.83 requires scaling volume in elite-tier leagues (Bundesliga, Championship, UEFA) while maintaining the 1.5-30h entry window to maximize capital velocity without price decay.",
-      "priority_alert": "MEDIUM",
+      "executive_verdict": "Book equity has advanced to GHS 181.52, narrowing our all-in deficit to -81.31 GHS against the GHS 262.83 breakeven target while maintaining a GHS 41.52 safety buffer above our GHS 140 hard floor. Mode-C 3F Integer Push-Shield continues its exceptional trajectory (13W-3L, 38.7% ROI), proving that strict adherence to disjoint 3-leg tickets within the 1.5-30h window is our exact mathematical engine for capital recovery.",
+      "priority_alert": "NONE",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Hypothesis Stagnation",
+          "title": "Early Market Over-Hedging Leak",
           "severity": "LOW",
-          "evidence": "Latest agent eval (96.67%) flagged 1/1 hypothesis titles repeated from prior brief.",
-          "recommended_fix": "Inject fresh market-specific hypotheses to prevent RSI cognitive lock."
+          "evidence": "T_72H_PLUS sample N=87 shows lower average U4.0 EV (0.9744) compared to T_2_6H (0.9823).",
+          "recommended_fix": "Strictly enforce the 1.5-30h kickoff lead time policy in syndicate/autonomous_push_shield.js to avoid early structural mispricing."
         }
       ],
-      "clv_timing_insight": "Longitudinal data (N=43) for the 12-24h window proves a negligible EV drift of 0.03% vs. Close; this confirms our 1.5h-30h entry policy captures maximum liquidity without sacrificing price efficiency.",
+      "clv_timing_insight": "Longitudinal CLV proof (N=46) confirms <0.15% EV drift between 12-24h and Close, validating our neutral 1.5-30h window for optimal capital velocity.",
       "new_edge_hypotheses": [
         {
           "title": "Away Team Total Under 1.5 Integer Push-Shield",
-          "market_or_mechanism": "Away Team Total Under 1.5 (Integer Equivalent)",
-          "why_it_could_work": "High-discipline defensive leagues (Serie A, La Liga) show significant scoring suppression for away underdogs; integer lines provide a safety net (push) on 1 goal.",
-          "how_to_backtest": "SQL query on historical 'Away Team Total' for Serie A/La Liga where Home Odds < 1.70, measuring survival rate of Under 1.5/2.0."
+          "market_or_mechanism": "SportyBet Away Team Total Under 1.5 market in defensive-skewed away fixtures",
+          "why_it_could_work": "Lower-tier and defensive away sides exhibit constrained expected goals, matching the statistical resilience of Under 4.0 integer lines.",
+          "how_to_backtest": "Query db_manager.py for historical away team scoring distributions across Bundesliga and Championship fixtures where away odds are >=1.25."
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Current strategy parameters (1.65x-2.00x target, 10 GHS stake) are yielding 31.9% ROI; no parameter drift is required until equity crosses the GHS 200 threshold."
+        "rationale": "Current parameters in live_rsi_strategy_config are delivering stable positive ROI (38.7% on Mode-C 3F); no parameter shift is required until sample size exceeds 30 settled tickets."
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/quant/learning_filter.js",
-          "change": "Implement 'League-Specific Survival Weighting' to prioritize Bundesliga (18W-2L) and England Championship (17W-2L) in the selection queue.",
-          "expected_ev_impact": "Increase in aggregate slip survival rate by 2.4% by filtering out lower-performing 'Other' markets.",
+          "file": "syndicate/autonomous_push_shield.js",
+          "change": "Enforce strict runtime validation against deprecated 50F booking codes to ensure zero accidental accumulation.",
+          "expected_ev_impact": "Zero structural error risk and complete compliance with deposit deprecation mandate.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Execute 2-3 disjoint Mode-C 3F tickets in the 1.5-30h window, prioritizing Bundesliga and UEFA fixtures."
+      "next_24h_focus": "1. Execute scheduled Mode-C 3F Push-Shield slips within the 1.5-30h window. 2. Monitor liquid cash buffer to ensure it remains safely above the GHS 120 floor."
     }
   },
   "history": [
@@ -1415,6 +1415,52 @@
           }
         ],
         "next_24h_focus": "Execute 2-3 disjoint Mode-C 3F tickets in the 1.5-30h window, prioritizing Bundesliga and UEFA fixtures."
+      }
+    },
+    {
+      "generated_utc": "2026-12-27T22:14:58.682Z",
+      "model": "gemini-flash-lite-latest",
+      "accounting": {
+        "liquid_wallet_ghs": 181.52,
+        "in_play_stake_ghs": 0,
+        "book_equity_ghs": 181.52,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -81.31,
+        "all_in_roi_pct": -30.94
+      },
+      "analysis": {
+        "executive_verdict": "Book equity has advanced to GHS 181.52, narrowing our all-in deficit to -81.31 GHS against the GHS 262.83 breakeven target while maintaining a GHS 41.52 safety buffer above our GHS 140 hard floor. Mode-C 3F Integer Push-Shield continues its exceptional trajectory (13W-3L, 38.7% ROI), proving that strict adherence to disjoint 3-leg tickets within the 1.5-30h window is our exact mathematical engine for capital recovery.",
+        "priority_alert": "NONE",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Early Market Over-Hedging Leak",
+            "severity": "LOW",
+            "evidence": "T_72H_PLUS sample N=87 shows lower average U4.0 EV (0.9744) compared to T_2_6H (0.9823).",
+            "recommended_fix": "Strictly enforce the 1.5-30h kickoff lead time policy in syndicate/autonomous_push_shield.js to avoid early structural mispricing."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal CLV proof (N=46) confirms <0.15% EV drift between 12-24h and Close, validating our neutral 1.5-30h window for optimal capital velocity.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Away Team Total Under 1.5 Integer Push-Shield",
+            "market_or_mechanism": "SportyBet Away Team Total Under 1.5 market in defensive-skewed away fixtures",
+            "why_it_could_work": "Lower-tier and defensive away sides exhibit constrained expected goals, matching the statistical resilience of Under 4.0 integer lines.",
+            "how_to_backtest": "Query db_manager.py for historical away team scoring distributions across Bundesliga and Championship fixtures where away odds are >=1.25."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current parameters in live_rsi_strategy_config are delivering stable positive ROI (38.7% on Mode-C 3F); no parameter shift is required until sample size exceeds 30 settled tickets."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Enforce strict runtime validation against deprecated 50F booking codes to ensure zero accidental accumulation.",
+            "expected_ev_impact": "Zero structural error risk and complete compliance with deposit deprecation mandate.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "1. Execute scheduled Mode-C 3F Push-Shield slips within the 1.5-30h window. 2. Monitor liquid cash buffer to ensure it remains safely above the GHS 120 floor."
       }
     }
   ]

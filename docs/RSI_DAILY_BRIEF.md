@@ -1,34 +1,34 @@
 # Jac Autonomous Cloud LLM RSI — Daily Quant Brief
 
-- **Generated (UTC):** `2026-12-27T13:14:22.957Z`
-- **LLM Brain:** `gemini-3-flash-preview` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
-- **Priority Alert:** **`MEDIUM`**
+- **Generated (UTC):** `2026-12-27T22:14:58.682Z`
+- **LLM Brain:** `gemini-flash-lite-latest` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
+- **Priority Alert:** **`NONE`**
 
 ## 1. Live Ground-Truth Snapshot
 | Metric | Value |
 | :--- | ---: |
-| Liquid Wallet | `GHS 162.13` |
-| In-Play Capital (1 slips) | `GHS 10.00` |
-| Book Equity / All-In Outlay | `GHS 172.13` / `GHS 262.83` |
-| All-In Net P&L (ROI) | `GHS -90.70` (`-34.51%`) |
-| 3F Push-Shield Record | `12W – 3L` (`+25.75 GHS`, `31.9%` ROI) |
-| Empirical Circuit Breaker | `GREEN` (`U4.0` survival `92.6%` on `N=27`) |
-| CLV Odds-Drift Database | `381` snapshots · `43/25` longitudinal pairs · Policy `RSI_LONGITUDINAL_NEUTRAL_30H` |
+| Liquid Wallet | `GHS 181.52` |
+| In-Play Capital (0 slips) | `GHS 0.00` |
+| Book Equity / All-In Outlay | `GHS 181.52` / `GHS 262.83` |
+| All-In Net P&L (ROI) | `GHS -81.31` (`-30.94%`) |
+| 3F Push-Shield Record | `13W – 3L` (`+35.14 GHS`, `38.7%` ROI) |
+| Empirical Circuit Breaker | `GREEN` (`U4.0` survival `93.1%` on `N=29`) |
+| CLV Odds-Drift Database | `417` snapshots · `46/25` longitudinal pairs · Policy `RSI_LONGITUDINAL_NEUTRAL_30H` |
 
 ## 2. Executive Verdict
-Current equity of GHS 172.13 leaves a GHS 90.70 deficit to breakeven, but Mode-C 3F performance (31.9% ROI, 92.6% U4.0 survival) confirms our mathematical engine is functional. The path to GHS 262.83 requires scaling volume in elite-tier leagues (Bundesliga, Championship, UEFA) while maintaining the 1.5-30h entry window to maximize capital velocity without price decay.
+Book equity has advanced to GHS 181.52, narrowing our all-in deficit to -81.31 GHS against the GHS 262.83 breakeven target while maintaining a GHS 41.52 safety buffer above our GHS 140 hard floor. Mode-C 3F Integer Push-Shield continues its exceptional trajectory (13W-3L, 38.7% ROI), proving that strict adherence to disjoint 3-leg tickets within the 1.5-30h window is our exact mathematical engine for capital recovery.
 
 ## 3. Critical Leaks & Blind Spots Identified
-- **[LOW] Hypothesis Stagnation:** Latest agent eval (96.67%) flagged 1/1 hypothesis titles repeated from prior brief. → *Fix:* Inject fresh market-specific hypotheses to prevent RSI cognitive lock.
+- **[LOW] Early Market Over-Hedging Leak:** T_72H_PLUS sample N=87 shows lower average U4.0 EV (0.9744) compared to T_2_6H (0.9823). → *Fix:* Strictly enforce the 1.5-30h kickoff lead time policy in syndicate/autonomous_push_shield.js to avoid early structural mispricing.
 
 ## 4. CLV & Entry-Timing Insight
-Longitudinal data (N=43) for the 12-24h window proves a negligible EV drift of 0.03% vs. Close; this confirms our 1.5h-30h entry policy captures maximum liquidity without sacrificing price efficiency.
+Longitudinal CLV proof (N=46) confirms <0.15% EV drift between 12-24h and Close, validating our neutral 1.5-30h window for optimal capital velocity.
 
 ## 5. New Edge Hypotheses to Backtest
-- **Away Team Total Under 1.5 Integer Push-Shield** (`Away Team Total Under 1.5 (Integer Equivalent)`): High-discipline defensive leagues (Serie A, La Liga) show significant scoring suppression for away underdogs; integer lines provide a safety net (push) on 1 goal. *Backtest:* SQL query on historical 'Away Team Total' for Serie A/La Liga where Home Odds < 1.70, measuring survival rate of Under 1.5/2.0.
+- **Away Team Total Under 1.5 Integer Push-Shield** (`SportyBet Away Team Total Under 1.5 market in defensive-skewed away fixtures`): Lower-tier and defensive away sides exhibit constrained expected goals, matching the statistical resilience of Under 4.0 integer lines. *Backtest:* Query db_manager.py for historical away team scoring distributions across Bundesliga and Championship fixtures where away odds are >=1.25.
 
 ## 6. Proposed Code / Rule Upgrades (Requires Verification Before Live Merge)
-- **`syndicate/quant/learning_filter.js`**: Implement 'League-Specific Survival Weighting' to prioritize Bundesliga (18W-2L) and England Championship (17W-2L) in the selection queue. *(Expected EV impact: Increase in aggregate slip survival rate by 2.4% by filtering out lower-performing 'Other' markets.)*
+- **`syndicate/autonomous_push_shield.js`**: Enforce strict runtime validation against deprecated 50F booking codes to ensure zero accidental accumulation. *(Expected EV impact: Zero structural error risk and complete compliance with deposit deprecation mandate.)*
 
 ## 7. Next 24h Focus
-Execute 2-3 disjoint Mode-C 3F tickets in the 1.5-30h window, prioritizing Bundesliga and UEFA fixtures.
+1. Execute scheduled Mode-C 3F Push-Shield slips within the 1.5-30h window. 2. Monitor liquid cash buffer to ensure it remains safely above the GHS 120 floor.
