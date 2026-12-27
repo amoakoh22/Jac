@@ -1,14 +1,14 @@
 {
-  "updated_utc": "2026-12-27T16:23:49.350Z",
-  "total_snapshots": 386,
-  "unique_matches_tracked": 150,
+  "updated_utc": "2026-12-27T16:39:17.553Z",
+  "total_snapshots": 387,
+  "unique_matches_tracked": 151,
   "cross_sectional_by_bucket": {
     "T_72H_PLUS": {
-      "n": 84,
-      "avg_u4_odds": 1.313,
-      "avg_two_way_rtp": 0.9452,
+      "n": 85,
+      "avg_u4_odds": 1.3159,
+      "avg_two_way_rtp": 0.9453,
       "avg_u4_ev": 0.9745,
-      "elite_ev_pct": 0.0119
+      "elite_ev_pct": 0.0118
     },
     "T_48_72H": {
       "n": 15,
