@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27T15:23:51.342Z",
+  "updated_utc": "2026-12-27T15:38:53.935Z",
   "total_snapshots": 386,
   "unique_matches_tracked": 150,
   "cross_sectional_by_bucket": {
@@ -47,7 +47,7 @@
     },
     "T_0_2H_CLOSE": {
       "n": 68,
-      "avg_u4_odds": 1.2988,
+      "avg_u4_odds": 1.2994,
       "avg_two_way_rtp": 0.9616,
       "avg_u4_ev": 0.9825,
       "elite_ev_pct": 0.3529
@@ -56,23 +56,23 @@
   "longitudinal_clv_vs_close": {
     "T_48_72H_vs_CLOSE": {
       "paired_matches": 10,
-      "avg_odds_delta_early_minus_close": -0.028,
-      "avg_ev_delta_early_minus_close": -0.0103,
-      "avg_rtp_delta_early_minus_close": -0.0085,
-      "early_higher_odds_pct": 0.3,
-      "close_higher_odds_pct": 0.7
+      "avg_odds_delta_early_minus_close": -0.032,
+      "avg_ev_delta_early_minus_close": -0.0102,
+      "avg_rtp_delta_early_minus_close": -0.0088,
+      "early_higher_odds_pct": 0.2,
+      "close_higher_odds_pct": 0.8
     },
     "T_24_48H_vs_CLOSE": {
       "paired_matches": 44,
-      "avg_odds_delta_early_minus_close": -0.0105,
+      "avg_odds_delta_early_minus_close": -0.0114,
       "avg_ev_delta_early_minus_close": 0.0001,
-      "avg_rtp_delta_early_minus_close": -0.0004,
-      "early_higher_odds_pct": 0.3864,
+      "avg_rtp_delta_early_minus_close": -0.0005,
+      "early_higher_odds_pct": 0.3636,
       "close_higher_odds_pct": 0.4773
     },
     "T_12_24H_vs_CLOSE": {
       "paired_matches": 45,
-      "avg_odds_delta_early_minus_close": -0.0064,
+      "avg_odds_delta_early_minus_close": -0.0073,
       "avg_ev_delta_early_minus_close": 0.0004,
       "avg_rtp_delta_early_minus_close": 0.0006,
       "early_higher_odds_pct": 0.4,
@@ -80,19 +80,19 @@
     },
     "T_6_12H_vs_CLOSE": {
       "paired_matches": 47,
-      "avg_odds_delta_early_minus_close": -0.0085,
+      "avg_odds_delta_early_minus_close": -0.0094,
       "avg_ev_delta_early_minus_close": -0.0002,
-      "avg_rtp_delta_early_minus_close": -0.0006,
+      "avg_rtp_delta_early_minus_close": -0.0007,
       "early_higher_odds_pct": 0.2553,
       "close_higher_odds_pct": 0.5319
     },
     "T_2_6H_vs_CLOSE": {
       "paired_matches": 62,
-      "avg_odds_delta_early_minus_close": -0.0035,
+      "avg_odds_delta_early_minus_close": -0.0042,
       "avg_ev_delta_early_minus_close": 0.0004,
       "avg_rtp_delta_early_minus_close": 0.0003,
       "early_higher_odds_pct": 0.3065,
-      "close_higher_odds_pct": 0.4355
+      "close_higher_odds_pct": 0.4516
     }
   },
   "rsi_entry_timing_policy": {
