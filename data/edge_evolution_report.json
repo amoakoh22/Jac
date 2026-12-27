@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27T15:42:17.258Z",
+  "updated_utc": "2026-12-27T16:09:28.271Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -67,11 +67,11 @@
       "survival_rate": 0.9259
     },
     "UNDER_5_0": {
-      "n": 6,
-      "won": 4,
+      "n": 7,
+      "won": 5,
       "push": 1,
       "lost": 1,
-      "survival_rate": 0.8333
+      "survival_rate": 0.8571
     }
   },
   "static_banned_leagues": [
