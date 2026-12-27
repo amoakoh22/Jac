@@ -2049,6 +2049,56 @@
       "live_odds": 1.77,
       "potential_win": 17.86,
       "result_note": "Placed FV4BXD @ 1.77x -> GHS 17.86"
+    },
+    {
+      "id": "AUTO_PS_20261227_SLOT1_02",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #1 (Coventry City/Man Utd/Crystal Palace)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.87,
+      "estimated_ev": 0.971,
+      "expires_utc": "2026-12-27T13:45:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 92.6% on N=27; avg Betradar single-leg EV 99.03%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:72221518",
+          "matchName": "Coventry City vs Chelsea",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-27 14:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.09
+        },
+        {
+          "eventId": "sr:match:72221530",
+          "matchName": "Man Utd vs Nottingham Forest",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-27 16:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.29
+        },
+        {
+          "eventId": "sr:match:72221520",
+          "matchName": "Crystal Palace vs Arsenal",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-27 19:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.27
+        }
+      ],
+      "booking_code": "AXBP4F",
+      "placed_at": "2026-12-27T02:24:52.051Z",
+      "live_odds": 1.92,
+      "potential_win": 19.39,
+      "result_note": "Placed AXBP4F @ 1.92x -> GHS 19.39"
     }
   ]
 }
