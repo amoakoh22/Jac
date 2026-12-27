@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-27T18:09:05.557Z",
+  "evaluated_utc": "2026-12-27T18:23:57.308Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -18,7 +18,7 @@
         {
           "id": "P1_CIRCUIT_BREAKER_GREEN",
           "pass": true,
-          "detail": "Circuit=GREEN (U4.0 survival 92.6% on N=27)"
+          "detail": "Circuit=GREEN (U4.0 survival 92.9% on N=28)"
         },
         {
           "id": "P1_MODE_C_NO_MARKET_DRIFT",
