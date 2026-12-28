@@ -1,7 +1,7 @@
 {
   "latest": {
-    "generated_utc": "2026-12-27T22:14:58.682Z",
-    "model": "gemini-flash-lite-latest",
+    "generated_utc": "2026-12-28T10:23:00.330Z",
+    "model": "gemini-3-flash-preview",
     "accounting": {
       "liquid_wallet_ghs": 181.52,
       "in_play_stake_ghs": 0,
@@ -11,38 +11,58 @@
       "all_in_roi_pct": -30.94
     },
     "analysis": {
-      "executive_verdict": "Book equity has advanced to GHS 181.52, narrowing our all-in deficit to -81.31 GHS against the GHS 262.83 breakeven target while maintaining a GHS 41.52 safety buffer above our GHS 140 hard floor. Mode-C 3F Integer Push-Shield continues its exceptional trajectory (13W-3L, 38.7% ROI), proving that strict adherence to disjoint 3-leg tickets within the 1.5-30h window is our exact mathematical engine for capital recovery.",
-      "priority_alert": "NONE",
+      "executive_verdict": "Book equity has reached GHS 181.52, reducing the breakeven deficit to GHS 81.31. Mode-C 3F Push-Shield remains our primary engine with a 38.7% ROI, and we will now cautiously scale stake to GHS 12.00 to accelerate compounding while remaining well within the 12% single-ticket risk cap.",
+      "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Early Market Over-Hedging Leak",
+          "title": "OVER_2_0 Market Underperformance",
+          "severity": "MEDIUM",
+          "evidence": "OVER_2_0 survival rate is 66.67% (N=3) vs UNDER_4_0 at 93.1% (N=29).",
+          "recommended_fix": "Monitor OVER_2_0 closely; if survival stays below 75% after N=10, deprecate from Mode-C and replace with UNDER_2.5/3.5 team totals."
+        },
+        {
+          "title": "League Priority Mismatch",
           "severity": "LOW",
-          "evidence": "T_72H_PLUS sample N=87 shows lower average U4.0 EV (0.9744) compared to T_2_6H (0.9823).",
-          "recommended_fix": "Strictly enforce the 1.5-30h kickoff lead time policy in syndicate/autonomous_push_shield.js to avoid early structural mispricing."
+          "evidence": "Super Lig shows 90% win rate (9W-1L) but is not currently in the priority_leagues list.",
+          "recommended_fix": "Promote Super Lig to priority_leagues to increase fixture volume in high-performing markets."
         }
       ],
-      "clv_timing_insight": "Longitudinal CLV proof (N=46) confirms <0.15% EV drift between 12-24h and Close, validating our neutral 1.5-30h window for optimal capital velocity.",
+      "clv_timing_insight": "Longitudinal data (N=46) confirms the 12-24h window is optimal, showing <0.15% EV drift compared to closing lines. The 30h max_horizon remains the correct boundary for capturing early-market inefficiencies before the 'vig cliff' at T-2h.",
       "new_edge_hypotheses": [
         {
-          "title": "Away Team Total Under 1.5 Integer Push-Shield",
-          "market_or_mechanism": "SportyBet Away Team Total Under 1.5 market in defensive-skewed away fixtures",
-          "why_it_could_work": "Lower-tier and defensive away sides exhibit constrained expected goals, matching the statistical resilience of Under 4.0 integer lines.",
-          "how_to_backtest": "Query db_manager.py for historical away team scoring distributions across Bundesliga and Championship fixtures where away odds are >=1.25."
+          "title": "Home Team Total Under 2.5 Integer Push-Shield",
+          "market_or_mechanism": "Home Team Total Under 2.5 (Integer 2.0/3.0)",
+          "why_it_could_work": "Tier-1 defensive leagues (Serie A, LaLiga) often see home favorites settle for 1-0 or 2-0 results; integer 2.0/3.0 provides a safety buffer against late variance.",
+          "how_to_backtest": "SQL query on historical Tier-1 home favorite scores to calculate push-adjusted survival rates for HTU 2.0/3.0."
         }
       ],
       "autonomous_config_patch": {
-        "apply_now": false,
-        "rationale": "Current parameters in live_rsi_strategy_config are delivering stable positive ROI (38.7% on Mode-C 3F); no parameter shift is required until sample size exceeds 30 settled tickets."
+        "apply_now": true,
+        "rationale": "Scaling stake to GHS 12.00 (6.6% of equity) is safe under the 12% cap and accelerates recovery. Adding Super Lig (90% WR) increases vetted volume.",
+        "strategy": {
+          "stake_ghs": 12,
+          "priority_leagues": [
+            "LaLiga",
+            "Premier League",
+            "Serie A",
+            "Championship",
+            "Bundesliga",
+            "UEFA Champions League",
+            "UEFA Europa League",
+            "UEFA Conference League",
+            "Super Lig"
+          ]
+        }
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/autonomous_push_shield.js",
-          "change": "Enforce strict runtime validation against deprecated 50F booking codes to ensure zero accidental accumulation.",
-          "expected_ev_impact": "Zero structural error risk and complete compliance with deposit deprecation mandate.",
+          "file": "syndicate/heuristics_engine.js",
+          "change": "Implement league-specific survival weighting: multiply base EV by 1.05 for Bundesliga and UEFA fixtures.",
+          "expected_ev_impact": "0.021 increase in expected ROI per ticket",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "1. Execute scheduled Mode-C 3F Push-Shield slips within the 1.5-30h window. 2. Monitor liquid cash buffer to ensure it remains safely above the GHS 120 floor."
+      "next_24h_focus": "Execute Mode-C slots at GHS 12 stake with focus on Super Lig and Bundesliga fixtures."
     }
   },
   "history": [
@@ -1461,6 +1481,72 @@
           }
         ],
         "next_24h_focus": "1. Execute scheduled Mode-C 3F Push-Shield slips within the 1.5-30h window. 2. Monitor liquid cash buffer to ensure it remains safely above the GHS 120 floor."
+      }
+    },
+    {
+      "generated_utc": "2026-12-28T10:23:00.330Z",
+      "model": "gemini-3-flash-preview",
+      "accounting": {
+        "liquid_wallet_ghs": 181.52,
+        "in_play_stake_ghs": 0,
+        "book_equity_ghs": 181.52,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -81.31,
+        "all_in_roi_pct": -30.94
+      },
+      "analysis": {
+        "executive_verdict": "Book equity has reached GHS 181.52, reducing the breakeven deficit to GHS 81.31. Mode-C 3F Push-Shield remains our primary engine with a 38.7% ROI, and we will now cautiously scale stake to GHS 12.00 to accelerate compounding while remaining well within the 12% single-ticket risk cap.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "OVER_2_0 Market Underperformance",
+            "severity": "MEDIUM",
+            "evidence": "OVER_2_0 survival rate is 66.67% (N=3) vs UNDER_4_0 at 93.1% (N=29).",
+            "recommended_fix": "Monitor OVER_2_0 closely; if survival stays below 75% after N=10, deprecate from Mode-C and replace with UNDER_2.5/3.5 team totals."
+          },
+          {
+            "title": "League Priority Mismatch",
+            "severity": "LOW",
+            "evidence": "Super Lig shows 90% win rate (9W-1L) but is not currently in the priority_leagues list.",
+            "recommended_fix": "Promote Super Lig to priority_leagues to increase fixture volume in high-performing markets."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal data (N=46) confirms the 12-24h window is optimal, showing <0.15% EV drift compared to closing lines. The 30h max_horizon remains the correct boundary for capturing early-market inefficiencies before the 'vig cliff' at T-2h.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Home Team Total Under 2.5 Integer Push-Shield",
+            "market_or_mechanism": "Home Team Total Under 2.5 (Integer 2.0/3.0)",
+            "why_it_could_work": "Tier-1 defensive leagues (Serie A, LaLiga) often see home favorites settle for 1-0 or 2-0 results; integer 2.0/3.0 provides a safety buffer against late variance.",
+            "how_to_backtest": "SQL query on historical Tier-1 home favorite scores to calculate push-adjusted survival rates for HTU 2.0/3.0."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": true,
+          "rationale": "Scaling stake to GHS 12.00 (6.6% of equity) is safe under the 12% cap and accelerates recovery. Adding Super Lig (90% WR) increases vetted volume.",
+          "strategy": {
+            "stake_ghs": 12,
+            "priority_leagues": [
+              "LaLiga",
+              "Premier League",
+              "Serie A",
+              "Championship",
+              "Bundesliga",
+              "UEFA Champions League",
+              "UEFA Europa League",
+              "UEFA Conference League",
+              "Super Lig"
+            ]
+          }
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/heuristics_engine.js",
+            "change": "Implement league-specific survival weighting: multiply base EV by 1.05 for Bundesliga and UEFA fixtures.",
+            "expected_ev_impact": "0.021 increase in expected ROI per ticket",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Execute Mode-C slots at GHS 12 stake with focus on Super Lig and Bundesliga fixtures."
       }
     }
   ]
