@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-29T20:53:51.093Z",
+  "updated_utc": "2026-12-29T21:24:02.028Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
     "reason": "OK",
-    "u4_sample_size": 29,
-    "u4_survival_rate": 0.931
+    "u4_sample_size": 31,
+    "u4_survival_rate": 0.9032
   },
   "push_shield_summary": {
-    "settled_tickets": 16,
+    "settled_tickets": 17,
     "won": 13,
-    "lost": 3,
-    "win_rate": 0.8125,
-    "total_staked_ghs": 90.84,
-    "realized_pnl_ghs": 35.14,
-    "roi": 0.3868
+    "lost": 4,
+    "win_rate": 0.7647,
+    "total_staked_ghs": 100.84,
+    "realized_pnl_ghs": 25.14,
+    "roi": 0.2493
   },
   "markets": {
     "OTHER": {
@@ -60,11 +60,11 @@
       "survival_rate": 0.85
     },
     "UNDER_4_0": {
-      "n": 29,
-      "won": 26,
+      "n": 31,
+      "won": 27,
       "push": 1,
-      "lost": 2,
-      "survival_rate": 0.931
+      "lost": 3,
+      "survival_rate": 0.9032
     },
     "UNDER_5_0": {
       "n": 7,
@@ -92,6 +92,6 @@
     "Brazil - Brasileiro Serie A",
     "Ligue 1"
   ],
-  "last_auto_scan_utc": "2026-12-29T16:54:05.877Z",
-  "last_auto_scan_note": "QUEUED AUTO_PS_20261229_SLOT2_16 @ 1.69x"
+  "last_auto_scan_utc": "2026-12-29T21:24:02.028Z",
+  "last_auto_scan_note": "QUEUED AUTO_PS_20261229_SLOT2_21 @ 1.71x"
 }

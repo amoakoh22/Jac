@@ -2199,6 +2199,56 @@
       "live_odds": 1.69,
       "potential_win": 17.07,
       "result_note": "Placed DQHWRP @ 1.69x -> GHS 17.07"
+    },
+    {
+      "id": "AUTO_PS_20261229_SLOT2_21",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #2 (Fulham/Coventry City/Crystal Palace)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.66,
+      "estimated_ev": 0.972,
+      "expires_utc": "2026-12-30T19:15:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 90.3% on N=31; avg Betradar single-leg EV 99.06%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:72221544",
+          "matchName": "Fulham vs Arsenal",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.18
+        },
+        {
+          "eventId": "sr:match:72221538",
+          "matchName": "Coventry City vs Brentford",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.09
+        },
+        {
+          "eventId": "sr:match:72221540",
+          "matchName": "Crystal Palace vs Bournemouth",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.24
+        }
+      ],
+      "booking_code": "FZLF8R",
+      "placed_at": "2026-12-29T21:24:36.486Z",
+      "live_odds": 1.71,
+      "potential_win": 17.21,
+      "result_note": "Placed FZLF8R @ 1.71x -> GHS 17.21"
     }
   ]
 }

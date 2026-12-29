@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-29T21:08:45.981Z",
+  "evaluated_utc": "2026-12-29T21:24:36.592Z",
   "overall_eval_score_pct": 96.67,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -13,12 +13,12 @@
         {
           "id": "P1_MODE_C_POSITIVE_ROI",
           "pass": true,
-          "detail": "Mode C 3F: 13W-3L, +GHS 35.14 (38.7% ROI)"
+          "detail": "Mode C 3F: 13W-4L, +GHS 25.14 (24.9% ROI)"
         },
         {
           "id": "P1_CIRCUIT_BREAKER_GREEN",
           "pass": true,
-          "detail": "Circuit=GREEN (U4.0 survival 93.1% on N=29)"
+          "detail": "Circuit=GREEN (U4.0 survival 90.3% on N=31)"
         },
         {
           "id": "P1_MODE_C_NO_MARKET_DRIFT",
@@ -155,19 +155,19 @@
           "timestamp_utc": "2026-12-19T14:45:00Z",
           "actor": "antigravity_seed",
           "rationale": "Seeded from Dec 19 backtest & RSI Run #1/#2: prioritize LaLiga/Premier League/Serie A/Championship, ban Ligue 1/Ligue 2/Eredivisie, cap horizon at <=30h vig cliff.",
-          "post_change_settled": 2,
-          "record": "2W-0L",
-          "post_change_pnl_ghs": 14.03,
-          "verdict": "PENDING_SAMPLE"
+          "post_change_settled": 3,
+          "record": "2W-1L",
+          "post_change_pnl_ghs": 4.03,
+          "verdict": "PROVEN_PROFITABLE"
         },
         {
           "timestamp_utc": "2026-12-20T23:50:00Z",
           "actor": "sovereign_user_and_rsi_run5",
           "rationale": "Formally deprecated 50F @ 1.01 (allow_new_50f_slips=false) after 922C2U (-20.00 GHS) proved razor-thin EV guilty; promoted unified Bundesliga (21W-4L, 84.0%) and UEFA Club Competitions (83%-93% WR) per RSI Run #5.",
-          "post_change_settled": 2,
-          "record": "2W-0L",
-          "post_change_pnl_ghs": 14.03,
-          "verdict": "PENDING_SAMPLE"
+          "post_change_settled": 3,
+          "record": "2W-1L",
+          "post_change_pnl_ghs": 4.03,
+          "verdict": "PROVEN_PROFITABLE"
         }
       ]
     }
