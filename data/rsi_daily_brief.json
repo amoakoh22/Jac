@@ -1,6 +1,6 @@
 {
   "latest": {
-    "generated_utc": "2026-12-29T01:52:35.274Z",
+    "generated_utc": "2026-12-29T13:53:10.053Z",
     "model": "gemini-flash-latest",
     "accounting": {
       "liquid_wallet_ghs": 171.52,
@@ -11,44 +11,44 @@
       "all_in_roi_pct": -30.94
     },
     "analysis": {
-      "executive_verdict": "Book equity currently stands at GHS 181.52 with -81.31 GHS remaining to reach all-in GHS 262.83 breakeven, holding a safe GHS 41.52 buffer above our GHS 140 hard equity floor. Mode-C 3F Integer Push-Shield remains highly effective (13W-3L, 38.68% ROI, GHS +35.14 profit) while active slip 8JVCLZ (10 GHS @ 1.75x) continues in flight. Compounding through disciplined 3F integer execution without deviation is our verified mathematical bridge to net-zero and beyond.",
+      "executive_verdict": "Net capital deficit stands at GHS -81.31 relative to all-in breakeven (GHS 262.83), with book equity steady at GHS 181.52 preserving a safe GHS 41.52 buffer above the GHS 140 hard equity floor. Mode-C 3F Integer Push-Shield continues as our only empirically proven engine (81.25% ticket win rate, +35.14 GHS realized profit, 38.68% ROI) with active ticket 8JVCLZ (10 GHS @ 1.75x) currently live. Discipline requires letting 8JVCLZ settle fully without vig leakage while strictly rationing entries to verified integer lines.",
       "priority_alert": "NONE",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Hypothesis repetition causing eval score degradation",
-          "severity": "LOW",
-          "evidence": "P2_HYPOTHESIS_NOVELTY scored fail (83.33% LLM grounding) in agent eval due to reusing 'Home Team Total Under 2.5' across consecutive cycles.",
-          "recommended_fix": "Enforce strict hypothesis novelty tracking in RSI generation to evaluate untapped integer structures like Away Team Total Under 1.0."
+          "title": "OVER_2_0 Market Sample Thinness and Negative Asymmetry",
+          "severity": "MEDIUM",
+          "evidence": "OVER_2_0 sits at only 3 settled legs (1 won, 1 push, 1 lost; 66.67% survival) compared to UNDER_4_0 at 29 legs (93.10% survival rate)",
+          "recommended_fix": "Constrain OVER_2_0 allocation to at most 1 leg per 3F ticket, prioritizing Under 4.0 and Under 5.0 lines where empirical win rate is 85%+"
         },
         {
-          "title": "Low sample size on Over 2.0 integer line",
-          "severity": "MEDIUM",
-          "evidence": "Market telemetry shows N=3 for OVER_2_0 (1W-1P-1L, 66.7% survival) versus N=29 for UNDER_4_0 (93.1% survival).",
-          "recommended_fix": "Continue filtering OVER_2_0 strictly through high-scoring leagues (e.g. Bundesliga) while preserving UNDER_4_0/5.0 as the primary volume driver."
+          "title": "Cashout Leakage Trap on In-Flight Slip 8JVCLZ",
+          "severity": "LOW",
+          "evidence": "SportyBet offering 9.08 GHS cashout on 10.00 GHS stake (total odds 1.75x, potential payout 17.65 GHS)",
+          "recommended_fix": "Enforce Immutable Core Doctrine Section 3: sub-15x Mode-C slips must never be auto-cashed out, eliminating the 9.2% bookmaker vig bleed"
         }
       ],
-      "clv_timing_insight": "Longitudinal analysis of 48 paired matches across 451 snapshots reveals negligible EV drift (<0.02% between 12-24h and kickoff) and a minimal odds delta (-0.0046). This rigorously validates the RSI entry window of 1.5h to 30h, granting sufficient market depth without suffering early bookmaker vig penalties.",
+      "clv_timing_insight": "Longitudinal telemetry across 481 snapshots and 169 unique fixtures confirms negligible EV decay between 24h pre-kickoff and closing line (T_24_48H vs close has 0.00% avg EV delta and T_12_24H has +0.02% EV delta). Market vig drops significantly from T_72H+ (rtp 0.9453, 0% elite EV) to T_24H (rtp 0.9614, 34.21% elite EV). This empirically justifies maintaining the 1.5h to 30h entry execution window to maximize capital rotation speed without suffering premature line illiquidity.",
       "new_edge_hypotheses": [
         {
-          "title": "Away Team Total Under 1.0 Integer Push-Shield",
-          "market_or_mechanism": "SportyBet Away Team Total Under 1.0 (Full refund if away team scores exactly 1 goal; win if 0; loss if 2+)",
-          "why_it_could_work": "Tier-1 home favorites with sub-0.8 expected away goals allow pricing inefficiencies in integer away totals (odds 1.18-1.28). Push protection absorbs the most common leak (1 consolation away goal), yielding an estimated >92% survival rate.",
-          "how_to_backtest": "Query historical Betradar/SportyBet database for Tier-1 home matches where away team xG < 0.85, evaluating push-adjusted survival and odds yield against 1.18 threshold."
+          "title": "First Half Asian Total Under 2.0 Integer Push-Shield",
+          "market_or_mechanism": "SportyBet 1st Half Asian Goal Line Under 2.0 (refund on exactly 2 first-half goals, win on 0 or 1)",
+          "why_it_could_work": "In elite tier-1 leagues (Premier League, Bundesliga, Serie A), 0-0, 1-0, or 0-1 represent >82% of first-half outcomes. SportyBet frequently prices 1H Asian Under 2.0 in the 1.14-1.22 band, while the push shield at 2 goals converts high-variance 1-1 / 2-0 games into a capital-preserving refund rather than an outright loss.",
+          "how_to_backtest": "Query settled match fixture database across Premier League and Bundesliga 2024-2026 seasons: calculate exact frequency of 1H goals <= 1 (win), exactly 2 (push), and >= 3 (loss) against SportyBet opening and closing odds."
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Current strategy configuration (GHS 10 stake, 1.5-30h horizon, 1.65x minimum slip odds) is optimal and performing at a 38.68% ROI; no parameter adjustment is warranted until ticket 8JVCLZ settles."
+        "rationale": "Active slip 8JVCLZ (10 GHS) is unresolved and book equity (181.52 GHS) is within normal variance band. Maintaining current parameters (10 GHS stake, min EV 0.983, max horizon 30h) ensures baseline stability before scaling stake up to GHS 12 post-settlement."
       },
       "proposed_code_upgrades": [
         {
           "file": "syndicate/autonomous_push_shield.js",
-          "change": "Add telemetry logging for integer push occurrences to explicitly distinguish full wins from push-shield refunds in live tracking tables.",
-          "expected_ev_impact": "Zero EV leak; provides precise granular push-rate telemetry for Kelly-optimal stake scaling.",
+          "change": "Enforce a maximum of one OVER_2_0 leg per Mode-C 3F slip to prevent correlation risk while OVER_2_0 sample size remains under N=15",
+          "expected_ev_impact": "Reduces portfolio variance and protects ticket survival rate by anchoring slips with minimum two high-conviction Under 4.0/5.0 legs",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Monitor active slip 8JVCLZ through final settlement without premature cashout, and maintain automated scans for Tier-1 Mode-C 3F integer setups within the 1.5h-30h execution window."
+      "next_24h_focus": "Monitor settlement of active slip 8JVCLZ without cashing out; prepare the next disjoint 3F Push-Shield combination inside the 1.5h-30h window upon capital release."
     }
   },
   "history": [
@@ -1631,6 +1631,58 @@
           }
         ],
         "next_24h_focus": "Monitor active slip 8JVCLZ through final settlement without premature cashout, and maintain automated scans for Tier-1 Mode-C 3F integer setups within the 1.5h-30h execution window."
+      }
+    },
+    {
+      "generated_utc": "2026-12-29T13:53:10.053Z",
+      "model": "gemini-flash-latest",
+      "accounting": {
+        "liquid_wallet_ghs": 171.52,
+        "in_play_stake_ghs": 10,
+        "book_equity_ghs": 181.52,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -81.31,
+        "all_in_roi_pct": -30.94
+      },
+      "analysis": {
+        "executive_verdict": "Net capital deficit stands at GHS -81.31 relative to all-in breakeven (GHS 262.83), with book equity steady at GHS 181.52 preserving a safe GHS 41.52 buffer above the GHS 140 hard equity floor. Mode-C 3F Integer Push-Shield continues as our only empirically proven engine (81.25% ticket win rate, +35.14 GHS realized profit, 38.68% ROI) with active ticket 8JVCLZ (10 GHS @ 1.75x) currently live. Discipline requires letting 8JVCLZ settle fully without vig leakage while strictly rationing entries to verified integer lines.",
+        "priority_alert": "NONE",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "OVER_2_0 Market Sample Thinness and Negative Asymmetry",
+            "severity": "MEDIUM",
+            "evidence": "OVER_2_0 sits at only 3 settled legs (1 won, 1 push, 1 lost; 66.67% survival) compared to UNDER_4_0 at 29 legs (93.10% survival rate)",
+            "recommended_fix": "Constrain OVER_2_0 allocation to at most 1 leg per 3F ticket, prioritizing Under 4.0 and Under 5.0 lines where empirical win rate is 85%+"
+          },
+          {
+            "title": "Cashout Leakage Trap on In-Flight Slip 8JVCLZ",
+            "severity": "LOW",
+            "evidence": "SportyBet offering 9.08 GHS cashout on 10.00 GHS stake (total odds 1.75x, potential payout 17.65 GHS)",
+            "recommended_fix": "Enforce Immutable Core Doctrine Section 3: sub-15x Mode-C slips must never be auto-cashed out, eliminating the 9.2% bookmaker vig bleed"
+          }
+        ],
+        "clv_timing_insight": "Longitudinal telemetry across 481 snapshots and 169 unique fixtures confirms negligible EV decay between 24h pre-kickoff and closing line (T_24_48H vs close has 0.00% avg EV delta and T_12_24H has +0.02% EV delta). Market vig drops significantly from T_72H+ (rtp 0.9453, 0% elite EV) to T_24H (rtp 0.9614, 34.21% elite EV). This empirically justifies maintaining the 1.5h to 30h entry execution window to maximize capital rotation speed without suffering premature line illiquidity.",
+        "new_edge_hypotheses": [
+          {
+            "title": "First Half Asian Total Under 2.0 Integer Push-Shield",
+            "market_or_mechanism": "SportyBet 1st Half Asian Goal Line Under 2.0 (refund on exactly 2 first-half goals, win on 0 or 1)",
+            "why_it_could_work": "In elite tier-1 leagues (Premier League, Bundesliga, Serie A), 0-0, 1-0, or 0-1 represent >82% of first-half outcomes. SportyBet frequently prices 1H Asian Under 2.0 in the 1.14-1.22 band, while the push shield at 2 goals converts high-variance 1-1 / 2-0 games into a capital-preserving refund rather than an outright loss.",
+            "how_to_backtest": "Query settled match fixture database across Premier League and Bundesliga 2024-2026 seasons: calculate exact frequency of 1H goals <= 1 (win), exactly 2 (push), and >= 3 (loss) against SportyBet opening and closing odds."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Active slip 8JVCLZ (10 GHS) is unresolved and book equity (181.52 GHS) is within normal variance band. Maintaining current parameters (10 GHS stake, min EV 0.983, max horizon 30h) ensures baseline stability before scaling stake up to GHS 12 post-settlement."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Enforce a maximum of one OVER_2_0 leg per Mode-C 3F slip to prevent correlation risk while OVER_2_0 sample size remains under N=15",
+            "expected_ev_impact": "Reduces portfolio variance and protects ticket survival rate by anchoring slips with minimum two high-conviction Under 4.0/5.0 legs",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Monitor settlement of active slip 8JVCLZ without cashing out; prepare the next disjoint 3F Push-Shield combination inside the 1.5h-30h window upon capital release."
       }
     }
   ]
