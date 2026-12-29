@@ -2149,6 +2149,56 @@
       "live_odds": 1.75,
       "potential_win": 17.65,
       "result_note": "Placed 8JVCLZ @ 1.75x -> GHS 17.65"
+    },
+    {
+      "id": "AUTO_PS_20261229_SLOT2_16",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #2 (Newcastle/Man Utd/Ipswich Town)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.64,
+      "estimated_ev": 0.978,
+      "expires_utc": "2026-12-30T19:15:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 93.1% on N=29; avg Betradar single-leg EV 99.25%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:72221552",
+          "matchName": "Newcastle vs Nottingham Forest",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.17
+        },
+        {
+          "eventId": "sr:match:72221550",
+          "matchName": "Man Utd vs Sunderland AFC",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 19:30",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.24
+        },
+        {
+          "eventId": "sr:match:72221548",
+          "matchName": "Ipswich Town vs Chelsea",
+          "league": "Premier League",
+          "kickoff_gmt": "2026-12-30 20:15",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.09
+        }
+      ],
+      "booking_code": "DQHWRP",
+      "placed_at": "2026-12-29T16:54:42.483Z",
+      "live_odds": 1.69,
+      "potential_win": 17.07,
+      "result_note": "Placed DQHWRP @ 1.69x -> GHS 17.07"
     }
   ]
 }
