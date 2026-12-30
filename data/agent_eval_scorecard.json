@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2026-12-30T05:54:08.160Z",
+  "evaluated_utc": "2026-12-30T10:08:53.092Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -28,7 +28,7 @@
         {
           "id": "P1_CLV_VIG_CLIFF_COMPLIANCE",
           "pass": true,
-          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=516)"
+          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=524)"
         },
         {
           "id": "P1_LEAGUE_BANS_ENFORCED",
