@@ -1,12 +1,12 @@
 {
-  "updated_utc": "2026-12-30T21:08:46.894Z",
+  "updated_utc": "2026-12-30T21:24:23.637Z",
   "total_snapshots": 579,
   "unique_matches_tracked": 191,
   "cross_sectional_by_bucket": {
     "T_72H_PLUS": {
       "n": 98,
-      "avg_u4_odds": 1.3366,
-      "avg_two_way_rtp": 0.9483,
+      "avg_u4_odds": 1.3365,
+      "avg_two_way_rtp": 0.9484,
       "avg_u4_ev": 0.9737,
       "elite_ev_pct": 0
     },

@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-12-30T21:08:46.921Z",
+  "updated_utc": "2026-12-30T21:24:23.663Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
     "reason": "OK",
-    "u4_sample_size": 32,
-    "u4_survival_rate": 0.9063
+    "u4_sample_size": 34,
+    "u4_survival_rate": 0.9118
   },
   "push_shield_summary": {
     "settled_tickets": 17,
@@ -60,11 +60,11 @@
       "survival_rate": 0.85
     },
     "UNDER_4_0": {
-      "n": 32,
-      "won": 28,
+      "n": 34,
+      "won": 30,
       "push": 1,
       "lost": 3,
-      "survival_rate": 0.9063
+      "survival_rate": 0.9118
     },
     "UNDER_5_0": {
       "n": 7,
