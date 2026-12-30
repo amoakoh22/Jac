@@ -1,119 +1,57 @@
 {
   "latest": {
-    "generated_utc": "2026-12-30T14:17:23.422Z",
-    "model": "gemini-3-flash-preview",
+    "generated_utc": "2026-12-30T23:37:29.743Z",
+    "model": "gemini-flash-latest",
     "accounting": {
-      "liquid_wallet_ghs": 151.52,
-      "in_play_stake_ghs": 20,
-      "book_equity_ghs": 171.52,
+      "liquid_wallet_ghs": 182.83,
+      "in_play_stake_ghs": 0,
+      "book_equity_ghs": 182.83,
       "all_in_outlay_ghs": 262.83,
-      "all_in_net_pnl_ghs": -91.31,
-      "all_in_roi_pct": -34.74
+      "all_in_net_pnl_ghs": -80,
+      "all_in_roi_pct": -30.44
     },
     "analysis": {
-      "executive_verdict": "Net capital deficit remains stagnant at GHS -91.31 against the GHS 262.83 breakeven target, with book equity (GHS 171.52) holding a GHS 31.52 buffer above the hard floor. Mode-C 3F Push-Shield is our only verified compounding engine (24.93% ROI, 13W-4L), and recovery requires approximately 10-12 successful 1.70x cycles at current stake levels. We must resist the urge to over-leverage while in this drawdown, letting the active GHS 20 in-play positions (FZLF8R, DQHWRP) settle without interference.",
-      "priority_alert": "MEDIUM",
+      "executive_verdict": "Net capital deficit narrowed from GHS -91.31 to GHS -80.00 following consecutive settlements of FZLF8R (+7.21 GHS) and DQHWRP (+4.10 GHS), lifting liquid book equity to GHS 182.83 (GHS 42.83 above the GHS 140 hard floor). Mode-C 3F Integer Push-Shield demonstrates robust compounding efficacy (15W-4L, 78.95% win rate, +36.45 GHS net, 30.16% ROI), anchored by Under 4.0 survival at 91.67% across 36 legs. Bridging the remaining GHS 80.00 deficit to all-in breakeven (GHS 262.83) requires executing 8 to 11 additional vetted 1.70x Mode-C cycles while maintaining zero unvetted liquidity churn.",
+      "priority_alert": "NONE",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Untapped High-Probability Anchor",
+          "title": "Zero Active Market Allocation / Velocity Stall",
           "severity": "MEDIUM",
-          "evidence": "WIN_BOTH_HALVES_NO_101 market shows 99.07% survival (107/108) but is not integrated into the primary 3F Mode-C strategy.",
-          "recommended_fix": "Evaluate 'Win Both Halves - No' as a potential 4th leg or replacement anchor for lower-confidence Under 4.0 legs."
+          "evidence": "in_play_stake_ghs is 0.00 GHS while liquid_wallet_ghs is 182.83 GHS; zero open slips running after FZLF8R and DQHWRP settlement.",
+          "recommended_fix": "Trigger autonomous_push_shield.js to populate next vetted midweek candidate slots (up to max_slots_midweek=2, 20 GHS total stake) adhering strictly to approved Tier-1 priority leagues."
         },
         {
-          "title": "Banned League Opportunity Cost",
+          "title": "Over 2.0 Integer Line Sample Underperformance",
           "severity": "LOW",
-          "evidence": "Netherlands - Eredivisie shows 18W-3L (85.7% WR) despite being on the permanent ban list.",
-          "recommended_fix": "Maintain ban for now to ensure long-term variance protection, but flag for a 'Probationary Re-Entry' backtest if survival remains >85% after 50 samples."
+          "evidence": "OVER_2_0 survival sits at 66.67% across 3 settled legs (1W, 1 push, 1L), compared to 91.67% on UNDER_4_0 (31W, 2 push, 3L) and 88.89% on UNDER_5_0.",
+          "recommended_fix": "Constrain OVER_2_0 inclusion in autonomous_push_shield.js to fixtures with Betradar single EV >= 0.988 and avoid pairing with lower-tier league totals until N >= 10."
         }
       ],
-      "clv_timing_insight": "Longitudinal data (N=65) confirms the 12-24h window is optimal, showing <0.15% EV drift relative to closing lines. This validates our RSI_LONGITUDINAL_NEUTRAL_30H policy, allowing us to capture liquidity and price stability before the high-vig 'closing cliff' at T-2H.",
+      "clv_timing_insight": "Longitudinal odds-drift analysis across 588 snapshots and 200 matches reveals negligible EV erosion between early placement and kickoff (<0.05% EV drift across T_12_24H vs CLOSE on N=73 pairs; paired odds delta -0.0010). Cross-sectional RTP remains rock-solid between 96.12% and 96.20% from T_24H to T_0H. This empirically validates the RSI_LONGITUDINAL_NEUTRAL_30H timing window (1.5h to 30h lead), allowing maximum market selection flexibility without sacrificing pricing margin.",
       "new_edge_hypotheses": [
         {
-          "title": "Win Both Halves - No (WBN) Anchor Integration",
-          "market_or_mechanism": "Win Both Halves - No (Home or Away)",
-          "why_it_could_work": "Current telemetry shows 99.07% survival. Integrating one WBN leg (typically 1.03-1.08) into a 3F Mode-C slip could offset the 'Push' risk of integer lines without compromising the slip's structural integrity.",
-          "how_to_backtest": "SQL query on historical 'OTHER' market performance to isolate 'Win Both Halves - No' odds vs realized outcomes across priority leagues."
+          "title": "Away Dog Team Total Under 1.5 in Tier-1 Defensive Matchups",
+          "market_or_mechanism": "SportyBet Away Team Total Goals (Under 1.5 @ 1.18 - 1.28 odds)",
+          "why_it_could_work": "Tier-1 home favorites with expected goals against (xGA) < 0.90 suppress away scoring heavily, yielding empirical Under 1.5 survival rates exceeding 84% at odds implying 78%-80% break-even probability.",
+          "how_to_backtest": "Query syndicate/db_manager.py for all historical Premier League, Serie A, and LaLiga fixtures where home favorite was priced <= 1.45 and extract settled away team total goal counts."
         }
       ],
       "autonomous_config_patch": {
-        "apply_now": true,
-        "rationale": "Tightening selection criteria during the -34.74% ROI drawdown to prioritize higher-confidence entries and preserve the equity buffer above the GHS 140 floor.",
-        "changes": {
-          "min_betradar_single_ev": 0.985,
-          "min_kickoff_lead_hours": 2
-        }
+        "apply_now": false,
+        "rationale": "Current live parameters (stake_ghs: 10, min_betradar_single_ev: 0.983, min_combined_odds: 1.65, max_horizon_hours: 30) are generating +30.16% ROI and 78.95% win rate over 19 slips; no config intervention required until equity crosses the GHS 220 threshold."
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/heuristics_engine.js",
-          "change": "Add scoring weight for 'Win Both Halves - No' markets when paired with Under 4.0/5.0 integer lines.",
-          "expected_ev_impact": "0.02-0.04 increase in combined slip EV by reducing 'Lost' outcomes on high-scoring outliers.",
+          "file": "syndicate/autonomous_push_shield.js",
+          "change": "Add an explicit weighting priority favoring UNDER_4_0 and UNDER_5_0 legs over OVER_2_0 when multi-market EV differences are below 0.005.",
+          "expected_ev_impact": "Reduces push-shield variance by routing higher volume to proven 90%+ survival lines, increasing slip win rate by an estimated ~1.8%.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Monitor settlement of FZLF8R and DQHWRP; execute next Mode-C 3F cycle only if liquid cash remains >140 GHS post-settlement."
+      "next_24h_focus": "Scan upcoming midweek fixtures in Premier League, Serie A, and LaLiga within the 1.5h-30h window to seed up to 2 disjoint Mode-C 3F Push-Shield slips (GHS 10 stake each), maintaining zero overlap across tickets."
     }
   },
   "history": [
-    {
-      "generated_utc": "2026-12-20T21:35:23.868Z",
-      "model": "gemini-flash-latest",
-      "accounting": {
-        "liquid_wallet_ghs": 134.49,
-        "in_play_stake_ghs": 22,
-        "book_equity_ghs": 156.49,
-        "all_in_outlay_ghs": 262.83,
-        "all_in_net_pnl_ghs": -106.34,
-        "all_in_roi_pct": -40.46
-      },
-      "analysis": {
-        "executive_verdict": "All-in P&L sits at -106.34 GHS (-40.46% ROI) against the GHS 262.83 breakeven target, but liquid reserves have improved to GHS 134.49 following the settlement of slip 9GN6HW (+4.17 GHS). Liquid capital now sits GHS 14.49 above the unbreachable GHS 120.00 floor, restoring limited dry powder for one vetted GHS 10 ticket within doctrine. Book equity stands at GHS 156.49 with GHS 22 locked across active 50F slip 960QWE, which must ride to full resolution without premature cashout.",
-        "priority_alert": "NONE",
-        "critical_leaks_or_blind_spots": [
-          {
-            "title": "League String Fragmentation in Edge Accounting",
-            "severity": "MEDIUM",
-            "evidence": "Telemetry splits records between 'Bundesliga' (3W-2L, auto-banned) and 'Germany - Bundesliga' (18W-2L), as well as 'Ligue 1' (9W-4L) and 'France - Ligue 1' (16W-8L).",
-            "recommended_fix": "Enforce strict provider league name canonicalization in syndicate/edge_evolution_engine.js so performance samples and auto-bans map to unified league entities."
-          },
-          {
-            "title": "Tight Liquid Headroom Above Floor",
-            "severity": "LOW",
-            "evidence": "Liquid wallet is GHS 134.49; deploying a single GHS 10 vetted slip leaves GHS 124.49, only GHS 4.49 above the GHS 120.00 liquid floor.",
-            "recommended_fix": "Maintain stake at strictly GHS 10 with max 1 concurrent unfilled slot until slip 960QWE (potential payout GHS 36.18) resolves."
-          }
-        ],
-        "clv_timing_insight": "Cross-sectional data across 206 snapshots confirms the vig cliff: bookmaker margin drops from 5.68% (RTP 0.9432) at 72h+ to 3.83% (RTP 0.9617) inside 30h. Longitudinal paired samples at T_12_24h vs CLOSE stand at 20 pairs (target 25), with close odds showing slight lengthening (+0.0105 average odds delta), confirming that the 1.5h to 30h entry corridor captures peak efficiency without premature vig penalty.",
-        "new_edge_hypotheses": [
-          {
-            "title": "UEFA Tier-1 Matchday Under 4.0 Dominance",
-            "why_it_could_work": "Empirical league telemetry indicates Champions League (19W-3L, 86.4%), Europa League (21W-4L, 84.0%), and Conference League (15W-2L, 88.2%) have sustained elite survival rates under the 30h vig cliff where integer Under 4.0/5.0 lines offer optimal push-shield protection against high-leverage late-stage variance.",
-            "market_or_mechanism": "SportyBet Alternate Integer Goals (Under 4.0 / Under 5.0) in UEFA Club Competitions",
-            "how_to_backtest": "SELECT league, market_name, count(*), sum(case when outcome='WON' then 1 else 0 end) as wins, sum(case when outcome='PUSH' then 1 else 0 end) as pushes, sum(case when outcome='LOST' then 1 else 0 end) as losses FROM settled_legs WHERE league LIKE '%UEFA%' AND market_name IN ('UNDER_4_0', 'UNDER_5_0') GROUP BY league, market_name;"
-          },
-          {
-            "title": "Market 101 Disjoint Parlay Asymmetry on Heavy Home Favorites",
-            "why_it_could_work": "Win Both Halves - NO at 1.01-1.02 exhibits a 99.04% empirical survival rate (103W-1L across 104 legs). Pairing these exclusively across disjoint, uncorrelated fixtures provides compounding yield without introducing match-level multi-leg dependency.",
-            "market_or_mechanism": "SportyBet Market 101 (Win Both Halves - NO)",
-            "how_to_backtest": "SELECT fixture_id, home_odds, away_odds, survival_rate FROM historical_mkt101 WHERE home_win_both_halves_no_odds BETWEEN 1.01 AND 1.03 AND kickoff_lead_hours <= 30;"
-          }
-        ],
-        "autonomous_config_patch": {
-          "apply_now": false,
-          "rationale": "Current configuration parameters (10 GHS stake, min EV 0.983, odds band 1.16-1.32, 1.5h-30h entry horizon) perfectly align with doctrine and CLV research. Longitudinal pairs (20/25) have not yet reached the empirical threshold for auto-shifting entry windows."
-        },
-        "proposed_code_upgrades": [
-          {
-            "file": "syndicate/edge_evolution_engine.js",
-            "change": "Add alias mapping table to canonicalize disparate SportyBet league strings (e.g., 'Germany - Bundesliga' -> 'Bundesliga', 'France - Ligue 1' -> 'Ligue 1') prior to computing league win rates and auto-bans.",
-            "expected_ev_impact": "Prevents wrongful banning of high-performing cohorts and ensures toxic leagues are comprehensively filtered across all provider string variations.",
-            "requires_human_approval": true
-          }
-        ],
-        "next_24h_focus": "Monitor resolution of active 50F position 960QWE (full ride, no cashout) and harvest 5 additional paired snapshots in syndicate/clv_odds_tracker.js to reach the 25-pair milestone for longitudinal CLV validation."
-      }
-    },
     {
       "generated_utc": "2026-12-21T09:38:00.634Z",
       "model": "gemini-3.8-flash",
@@ -1644,6 +1582,58 @@
           }
         ],
         "next_24h_focus": "Monitor settlement of FZLF8R and DQHWRP; execute next Mode-C 3F cycle only if liquid cash remains >140 GHS post-settlement."
+      }
+    },
+    {
+      "generated_utc": "2026-12-30T23:37:29.743Z",
+      "model": "gemini-flash-latest",
+      "accounting": {
+        "liquid_wallet_ghs": 182.83,
+        "in_play_stake_ghs": 0,
+        "book_equity_ghs": 182.83,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -80,
+        "all_in_roi_pct": -30.44
+      },
+      "analysis": {
+        "executive_verdict": "Net capital deficit narrowed from GHS -91.31 to GHS -80.00 following consecutive settlements of FZLF8R (+7.21 GHS) and DQHWRP (+4.10 GHS), lifting liquid book equity to GHS 182.83 (GHS 42.83 above the GHS 140 hard floor). Mode-C 3F Integer Push-Shield demonstrates robust compounding efficacy (15W-4L, 78.95% win rate, +36.45 GHS net, 30.16% ROI), anchored by Under 4.0 survival at 91.67% across 36 legs. Bridging the remaining GHS 80.00 deficit to all-in breakeven (GHS 262.83) requires executing 8 to 11 additional vetted 1.70x Mode-C cycles while maintaining zero unvetted liquidity churn.",
+        "priority_alert": "NONE",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Zero Active Market Allocation / Velocity Stall",
+            "severity": "MEDIUM",
+            "evidence": "in_play_stake_ghs is 0.00 GHS while liquid_wallet_ghs is 182.83 GHS; zero open slips running after FZLF8R and DQHWRP settlement.",
+            "recommended_fix": "Trigger autonomous_push_shield.js to populate next vetted midweek candidate slots (up to max_slots_midweek=2, 20 GHS total stake) adhering strictly to approved Tier-1 priority leagues."
+          },
+          {
+            "title": "Over 2.0 Integer Line Sample Underperformance",
+            "severity": "LOW",
+            "evidence": "OVER_2_0 survival sits at 66.67% across 3 settled legs (1W, 1 push, 1L), compared to 91.67% on UNDER_4_0 (31W, 2 push, 3L) and 88.89% on UNDER_5_0.",
+            "recommended_fix": "Constrain OVER_2_0 inclusion in autonomous_push_shield.js to fixtures with Betradar single EV >= 0.988 and avoid pairing with lower-tier league totals until N >= 10."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal odds-drift analysis across 588 snapshots and 200 matches reveals negligible EV erosion between early placement and kickoff (<0.05% EV drift across T_12_24H vs CLOSE on N=73 pairs; paired odds delta -0.0010). Cross-sectional RTP remains rock-solid between 96.12% and 96.20% from T_24H to T_0H. This empirically validates the RSI_LONGITUDINAL_NEUTRAL_30H timing window (1.5h to 30h lead), allowing maximum market selection flexibility without sacrificing pricing margin.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Away Dog Team Total Under 1.5 in Tier-1 Defensive Matchups",
+            "market_or_mechanism": "SportyBet Away Team Total Goals (Under 1.5 @ 1.18 - 1.28 odds)",
+            "why_it_could_work": "Tier-1 home favorites with expected goals against (xGA) < 0.90 suppress away scoring heavily, yielding empirical Under 1.5 survival rates exceeding 84% at odds implying 78%-80% break-even probability.",
+            "how_to_backtest": "Query syndicate/db_manager.py for all historical Premier League, Serie A, and LaLiga fixtures where home favorite was priced <= 1.45 and extract settled away team total goal counts."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current live parameters (stake_ghs: 10, min_betradar_single_ev: 0.983, min_combined_odds: 1.65, max_horizon_hours: 30) are generating +30.16% ROI and 78.95% win rate over 19 slips; no config intervention required until equity crosses the GHS 220 threshold."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/autonomous_push_shield.js",
+            "change": "Add an explicit weighting priority favoring UNDER_4_0 and UNDER_5_0 legs over OVER_2_0 when multi-market EV differences are below 0.005.",
+            "expected_ev_impact": "Reduces push-shield variance by routing higher volume to proven 90%+ survival lines, increasing slip win rate by an estimated ~1.8%.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Scan upcoming midweek fixtures in Premier League, Serie A, and LaLiga within the 1.5h-30h window to seed up to 2 disjoint Mode-C 3F Push-Shield slips (GHS 10 stake each), maintaining zero overlap across tickets."
       }
     }
   ]
