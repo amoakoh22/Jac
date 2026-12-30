@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-30T10:08:52.918Z",
-  "total_snapshots": 524,
+  "updated_utc": "2026-12-30T11:38:06.120Z",
+  "total_snapshots": 525,
   "unique_matches_tracked": 174,
   "cross_sectional_by_bucket": {
     "T_72H_PLUS": {
       "n": 93,
       "avg_u4_odds": 1.3304,
-      "avg_two_way_rtp": 0.9471,
+      "avg_two_way_rtp": 0.9472,
       "avg_u4_ev": 0.9741,
       "elite_ev_pct": 0
     },
     "T_48_72H": {
-      "n": 23,
-      "avg_u4_odds": 1.2535,
-      "avg_two_way_rtp": 0.9521,
-      "avg_u4_ev": 0.9746,
+      "n": 24,
+      "avg_u4_odds": 1.2458,
+      "avg_two_way_rtp": 0.9522,
+      "avg_u4_ev": 0.975,
       "elite_ev_pct": 0
     },
     "T_24_48H": {
@@ -33,10 +33,10 @@
     },
     "T_6_12H": {
       "n": 80,
-      "avg_u4_odds": 1.2705,
+      "avg_u4_odds": 1.2701,
       "avg_two_way_rtp": 0.9612,
-      "avg_u4_ev": 0.9811,
-      "elite_ev_pct": 0.3125
+      "avg_u4_ev": 0.9812,
+      "elite_ev_pct": 0.325
     },
     "T_2_6H": {
       "n": 87,
