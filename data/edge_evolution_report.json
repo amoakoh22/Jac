@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-30T21:54:41.809Z",
+  "updated_utc": "2026-12-30T22:08:49.302Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -8,13 +8,13 @@
     "u4_survival_rate": 0.9167
   },
   "push_shield_summary": {
-    "settled_tickets": 18,
-    "won": 14,
+    "settled_tickets": 19,
+    "won": 15,
     "lost": 4,
-    "win_rate": 0.7778,
-    "total_staked_ghs": 110.84,
-    "realized_pnl_ghs": 32.35,
-    "roi": 0.2919
+    "win_rate": 0.7895,
+    "total_staked_ghs": 120.84,
+    "realized_pnl_ghs": 36.45,
+    "roi": 0.3016
   },
   "markets": {
     "OTHER": {
@@ -67,11 +67,11 @@
       "survival_rate": 0.9167
     },
     "UNDER_5_0": {
-      "n": 8,
-      "won": 6,
+      "n": 9,
+      "won": 7,
       "push": 1,
       "lost": 1,
-      "survival_rate": 0.875
+      "survival_rate": 0.8889
     }
   },
   "static_banned_leagues": [
