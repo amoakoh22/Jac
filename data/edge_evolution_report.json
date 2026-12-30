@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-30T21:24:23.663Z",
+  "updated_utc": "2026-12-30T21:39:04.362Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
     "reason": "OK",
-    "u4_sample_size": 34,
-    "u4_survival_rate": 0.9118
+    "u4_sample_size": 36,
+    "u4_survival_rate": 0.9167
   },
   "push_shield_summary": {
-    "settled_tickets": 17,
-    "won": 13,
+    "settled_tickets": 18,
+    "won": 14,
     "lost": 4,
-    "win_rate": 0.7647,
-    "total_staked_ghs": 100.84,
-    "realized_pnl_ghs": 25.14,
-    "roi": 0.2493
+    "win_rate": 0.7778,
+    "total_staked_ghs": 110.84,
+    "realized_pnl_ghs": 32.35,
+    "roi": 0.2919
   },
   "markets": {
     "OTHER": {
@@ -60,18 +60,18 @@
       "survival_rate": 0.85
     },
     "UNDER_4_0": {
-      "n": 34,
-      "won": 30,
-      "push": 1,
+      "n": 36,
+      "won": 31,
+      "push": 2,
       "lost": 3,
-      "survival_rate": 0.9118
+      "survival_rate": 0.9167
     },
     "UNDER_5_0": {
-      "n": 7,
-      "won": 5,
+      "n": 8,
+      "won": 6,
       "push": 1,
       "lost": 1,
-      "survival_rate": 0.8571
+      "survival_rate": 0.875
     }
   },
   "static_banned_leagues": [
@@ -92,6 +92,6 @@
     "Brazil - Brasileiro Serie A",
     "Ligue 1"
   ],
-  "last_auto_scan_utc": "2026-12-29T21:24:02.028Z",
-  "last_auto_scan_note": "QUEUED AUTO_PS_20261229_SLOT2_21 @ 1.71x"
+  "last_auto_scan_utc": "2026-12-30T21:39:04.362Z",
+  "last_auto_scan_note": "NO_ELITE_TRIPLE: found 0 qualifying Mode-C integer legs (U4.0/U5.0/O2.0 >=98.3% EV) — holding cash"
 }
