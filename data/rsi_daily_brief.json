@@ -1,7 +1,7 @@
 {
   "latest": {
-    "generated_utc": "2026-12-30T11:38:06.204Z",
-    "model": "gemini-flash-latest",
+    "generated_utc": "2026-12-30T14:17:23.422Z",
+    "model": "gemini-3-flash-preview",
     "accounting": {
       "liquid_wallet_ghs": 151.52,
       "in_play_stake_ghs": 20,
@@ -11,111 +11,51 @@
       "all_in_roi_pct": -34.74
     },
     "analysis": {
-      "executive_verdict": "Net capital deficit remains at GHS -91.31 against the GHS 262.83 all-in breakeven hurdle, with book equity at GHS 171.52 maintaining an adequate GHS 31.52 buffer above the GHS 140 hard floor. Mode-C 3F Integer Push-Shield remains our sole validated compounding engine (13W-4L, +25.14 GHS realized profit, 24.93% ROI, Under 4.0 survival at 90.63%), while two vetted positions (FZLF8R and DQHWRP, 20 GHS total stake) remain live. Recovery to breakeven requires zero unforced vig leaks, letting active positions ride to settlement without premature cashout, and strictly screening candidate legs against integer line filters.",
-      "priority_alert": "NONE",
+      "executive_verdict": "Net capital deficit remains stagnant at GHS -91.31 against the GHS 262.83 breakeven target, with book equity (GHS 171.52) holding a GHS 31.52 buffer above the hard floor. Mode-C 3F Push-Shield is our only verified compounding engine (24.93% ROI, 13W-4L), and recovery requires approximately 10-12 successful 1.70x cycles at current stake levels. We must resist the urge to over-leverage while in this drawdown, letting the active GHS 20 in-play positions (FZLF8R, DQHWRP) settle without interference.",
+      "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Cashout temptation on active tactical slips",
+          "title": "Untapped High-Probability Anchor",
           "severity": "MEDIUM",
-          "evidence": "Active slips FZLF8R (10 GHS @ 1.71x, cashout 9.72) and DQHWRP (10 GHS @ 1.69x, cashout 9.77) have offered cashouts reflecting bookmaker vig shaving ~2.5% without any match progression.",
-          "recommended_fix": "Enforce strict TRAP_04 / doctrine ban on sub-15x auto-cashouts; let both slips ride to full settlement."
+          "evidence": "WIN_BOTH_HALVES_NO_101 market shows 99.07% survival (107/108) but is not integrated into the primary 3F Mode-C strategy.",
+          "recommended_fix": "Evaluate 'Win Both Halves - No' as a potential 4th leg or replacement anchor for lower-confidence Under 4.0 legs."
         },
         {
-          "title": "Liquid cushion near entry threshold",
+          "title": "Banned League Opportunity Cost",
           "severity": "LOW",
-          "evidence": "Liquid wallet is GHS 151.52, which leaves exactly GHS 31.52 of deployable risk capital before touching the GHS 120.00 liquid cash floor.",
-          "recommended_fix": "Maintain stake sizing at exactly 10 GHS and mid-week slot cap at 2 to prevent breaching the 120 GHS liquid floor during concurrent action."
+          "evidence": "Netherlands - Eredivisie shows 18W-3L (85.7% WR) despite being on the permanent ban list.",
+          "recommended_fix": "Maintain ban for now to ensure long-term variance protection, but flag for a 'Probationary Re-Entry' backtest if survival remains >85% after 50 samples."
         }
       ],
-      "clv_timing_insight": "Longitudinal odds-drift telemetry across 525 snapshots and 174 matches confirms the 1.5h to 30h entry window is optimal. Across T_12_24h (N=65 pairs, EV delta +0.0004) and T_24_48h (N=64 pairs, EV delta -0.0001), odds drift is statistically indistinguishable from zero, whereas T_48_72h exhibits significant negative EV delta (-0.0103) and higher margins. The 1.5-30h execution corridor maximizes liquidity and minimizes bookmaker overround.",
+      "clv_timing_insight": "Longitudinal data (N=65) confirms the 12-24h window is optimal, showing <0.15% EV drift relative to closing lines. This validates our RSI_LONGITUDINAL_NEUTRAL_30H policy, allowing us to capture liquidity and price stability before the high-vig 'closing cliff' at T-2H.",
       "new_edge_hypotheses": [
         {
-          "title": "Asian Handicap Home +1.0 Push-Shield in Tight Defensive Clashes",
-          "why_it_could_work": "Home underdogs receiving +1.0 full integer goal in matches with total lines <= 2.25 exhibit push asymmetry similar to Under 4.0, converting 1-goal losses into full stake refunds while capturing win and draw scenarios at odds between 1.18 and 1.30.",
-          "market_or_mechanism": "SportyBet Asian Handicap Home (+1.0) on Tier-1 leagues",
-          "how_to_backtest": "Query historical database in syndicate/db_manager.py for home dogs at +1.0 where pre-match Over/Under 2.5 is priced > 2.05; evaluate push and win rates against closing lines across last 200 matches."
+          "title": "Win Both Halves - No (WBN) Anchor Integration",
+          "market_or_mechanism": "Win Both Halves - No (Home or Away)",
+          "why_it_could_work": "Current telemetry shows 99.07% survival. Integrating one WBN leg (typically 1.03-1.08) into a 3F Mode-C slip could offset the 'Push' risk of integer lines without compromising the slip's structural integrity.",
+          "how_to_backtest": "SQL query on historical 'OTHER' market performance to isolate 'Win Both Halves - No' odds vs realized outcomes across priority leagues."
         }
       ],
       "autonomous_config_patch": {
-        "apply_now": false,
-        "rationale": "Current live parameters (stake_ghs: 10, min_combined_odds: 1.65, horizon: 30h, max_slots_midweek: 2) remain fully optimal and compliant with doctrine. Book equity is GHS 171.52 with 2 live tickets running; preserving stability until active tickets settle."
+        "apply_now": true,
+        "rationale": "Tightening selection criteria during the -34.74% ROI drawdown to prioritize higher-confidence entries and preserve the equity buffer above the GHS 140 floor.",
+        "changes": {
+          "min_betradar_single_ev": 0.985,
+          "min_kickoff_lead_hours": 2
+        }
       },
       "proposed_code_upgrades": [
         {
-          "file": "syndicate/autonomous_push_shield.js",
-          "change": "Add an explicit assertion pre-ticket generation checking that (liquid_wallet_ghs - stake_ghs) >= 120.00 to guarantee zero boundary violations of the liquid cash floor.",
-          "expected_ev_impact": "Prevents catastrophic rejection errors and guards risk floors under high-frequency market polling.",
-          "requires_human_approval": false
+          "file": "syndicate/heuristics_engine.js",
+          "change": "Add scoring weight for 'Win Both Halves - No' markets when paired with Under 4.0/5.0 integer lines.",
+          "expected_ev_impact": "0.02-0.04 increase in combined slip EV by reducing 'Lost' outcomes on high-scoring outliers.",
+          "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Monitor live resolution of FZLF8R and DQHWRP without manual interference or premature cashout, and maintain queue readiness for weekend Tier-1 fixtures within the 1.5-30h execution window."
+      "next_24h_focus": "Monitor settlement of FZLF8R and DQHWRP; execute next Mode-C 3F cycle only if liquid cash remains >140 GHS post-settlement."
     }
   },
   "history": [
-    {
-      "generated_utc": "2026-12-20T12:12:35.806Z",
-      "model": "gemini-3.8-flash",
-      "accounting": {
-        "liquid_wallet_ghs": 120.32,
-        "in_play_stake_ghs": 52,
-        "book_equity_ghs": 172.32,
-        "all_in_outlay_ghs": 262.83,
-        "all_in_net_pnl_ghs": -90.51,
-        "all_in_roi_pct": -34.44
-      },
-      "analysis": {
-        "executive_verdict": "The syndicate remains deeply underwater at -90.51 GHS (-34.44% ROI) relative to the 262.83 GHS breakeven line, with liquid cash at 120.32 GHS pinned directly against the inviolable 120.00 GHS floor. With 52.00 GHS tied up in 4 active positions (including 42.00 GHS in undefeated 50F @ 1.01 accumulators and 10.00 GHS in 3F Push-Shield 9GN6HW), total book equity is 172.32 GHS. Immediate capital compounding toward breakeven depends entirely on full-ride resolution of current active tickets, as new deployments are strictly halted by liquid cash floor mechanics.",
-        "priority_alert": "HIGH",
-        "critical_leaks_or_blind_spots": [
-          {
-            "title": "Liquid Cash Floor Lockout",
-            "severity": "HIGH",
-            "evidence": "liquid_wallet_ghs is 120.32 GHS against hard_floor_ghs / liquid_cash_floor_ghs of 120.00 GHS; available deployable buffer is exactly 0.32 GHS",
-            "recommended_fix": "Maintain hard freeze on any outbound execution via TRAP_01 enforcement until active tickets (9GN6HW, 922C2U, 960QWE) settle and return liquid cash."
-          },
-          {
-            "title": "Single-Day Staking Cap Saturation",
-            "severity": "MEDIUM",
-            "evidence": "in_play_stake_ghs is 52.00 GHS, exceeding the max_daily_vetted_stake_ghs limit of 35.00 GHS due to overlapping active batches",
-            "recommended_fix": "Enforce strict queuing in execute_vetted_queue.js to ensure in-flight exposure does not accept new additions until existing batches clear."
-          }
-        ],
-        "clv_timing_insight": "Cross-sectional data across 170 snapshots confirms the vig cliff: 72h+ matches carry 5.61% vig (avg_two_way_rtp 0.9439), which tightens to 3.80% inside the 12-24h window (avg_two_way_rtp 0.9620, avg_u4_ev 0.9856). Longitudinal paired samples at 12-24h (N=7) and 2-6h (N=24) reveal SportyBet odds drift slightly upward toward kickoff (avg_odds_delta -0.010 to -0.008), confirming that locking prices within 1.5h to 24h captures peak line liquidity without pre-vig penalty.",
-        "new_edge_hypotheses": [
-          {
-            "title": "Dual-Market Asymmetry: UEFA Conference & Champions League Integer Totals",
-            "why_it_could_work": "Empirical league telemetry indicates Champions League (19W-3L, 86.4% survival) and Conference League (15W-2L, 88.2% survival) provide the highest sample-backed win rates. Pairing U4.0 / U5.0 selections exclusively in European midweeks isolates high-liquidity, low-variance fixtures away from high-volatility domestic cups.",
-            "market_or_mechanism": "SportyBet Under 4.0 / Under 5.0 in UEFA Champions League and Conference League fixtures",
-            "how_to_backtest": "SELECT league, market, COUNT(*), SUM(CASE WHEN status='WON' THEN 1 ELSE 0 END)*1.0/COUNT(*) as win_rate FROM settled_legs WHERE league LIKE '%UEFA%' GROUP BY league, market HAVING COUNT(*) >= 15;"
-          },
-          {
-            "title": "Home Heavy Favorite Win Either Half No (Market 101 Sub-Variant) in Mid-Tier Leagues",
-            "why_it_could_work": "WIN_BOTH_HALVES_NO_101 has achieved 91/91 (100%) survival. Expanding empirical logging to identify matches where home favorites are priced <= 1.25 on match-odds but have Win Both Halves priced above 1.015 creates an unpriced statistical barrier against clean sheet 2-half sweeps.",
-            "market_or_mechanism": "SportyBet Win Both Halves - NO on asymmetric cup and league fixtures",
-            "how_to_backtest": "SELECT fixture_id, home_odds, win_both_halves_no_odds, actual_h1_goals, actual_h2_goals FROM match_archive WHERE home_odds <= 1.25 AND actual_h1_goals > 0 AND actual_h2_goals > 0;"
-          }
-        ],
-        "autonomous_config_patch": {
-          "apply_now": false,
-          "rationale": "Liquid balance is 120.32 GHS, leaving zero margin above the 120.00 GHS liquid floor. Any parameter adjustment altering stake or exposure cannot safely execute until the 52.00 GHS active positions resolve."
-        },
-        "proposed_code_upgrades": [
-          {
-            "file": "syndicate/heuristics_engine.js",
-            "change": "Add UEFA Champions League and UEFA Conference League to high-conviction tier-1 league filters alongside LaLiga and Premier League based on >86% empirical leg win rates.",
-            "expected_ev_impact": "+1.8% long-run EV on midweek 3F slips by routing volume to proven low-vig European competitions.",
-            "requires_human_approval": true
-          },
-          {
-            "file": "syndicate/execute_vetted_queue.js",
-            "change": "Implement an explicit check against risk_controls.liquid_cash_floor_ghs before submitting tickets to the SportyBet session placement pipeline.",
-            "expected_ev_impact": "Prevents redundant API calls and failed placement errors when liquid balance is within 1 GHS of the hard floor.",
-            "requires_human_approval": true
-          }
-        ],
-        "next_24h_focus": "Monitor full-ride settlement of active positions 9GN6HW (3F Push-Shield) and 922C2U / 960QWE (50F @ 1.01); accumulate longitudinal closing odds snapshots for the 12-24h lead window."
-      }
-    },
     {
       "generated_utc": "2026-12-20T21:35:23.868Z",
       "model": "gemini-flash-latest",
@@ -1648,6 +1588,62 @@
           }
         ],
         "next_24h_focus": "Monitor live resolution of FZLF8R and DQHWRP without manual interference or premature cashout, and maintain queue readiness for weekend Tier-1 fixtures within the 1.5-30h execution window."
+      }
+    },
+    {
+      "generated_utc": "2026-12-30T14:17:23.422Z",
+      "model": "gemini-3-flash-preview",
+      "accounting": {
+        "liquid_wallet_ghs": 151.52,
+        "in_play_stake_ghs": 20,
+        "book_equity_ghs": 171.52,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -91.31,
+        "all_in_roi_pct": -34.74
+      },
+      "analysis": {
+        "executive_verdict": "Net capital deficit remains stagnant at GHS -91.31 against the GHS 262.83 breakeven target, with book equity (GHS 171.52) holding a GHS 31.52 buffer above the hard floor. Mode-C 3F Push-Shield is our only verified compounding engine (24.93% ROI, 13W-4L), and recovery requires approximately 10-12 successful 1.70x cycles at current stake levels. We must resist the urge to over-leverage while in this drawdown, letting the active GHS 20 in-play positions (FZLF8R, DQHWRP) settle without interference.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Untapped High-Probability Anchor",
+            "severity": "MEDIUM",
+            "evidence": "WIN_BOTH_HALVES_NO_101 market shows 99.07% survival (107/108) but is not integrated into the primary 3F Mode-C strategy.",
+            "recommended_fix": "Evaluate 'Win Both Halves - No' as a potential 4th leg or replacement anchor for lower-confidence Under 4.0 legs."
+          },
+          {
+            "title": "Banned League Opportunity Cost",
+            "severity": "LOW",
+            "evidence": "Netherlands - Eredivisie shows 18W-3L (85.7% WR) despite being on the permanent ban list.",
+            "recommended_fix": "Maintain ban for now to ensure long-term variance protection, but flag for a 'Probationary Re-Entry' backtest if survival remains >85% after 50 samples."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal data (N=65) confirms the 12-24h window is optimal, showing <0.15% EV drift relative to closing lines. This validates our RSI_LONGITUDINAL_NEUTRAL_30H policy, allowing us to capture liquidity and price stability before the high-vig 'closing cliff' at T-2H.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Win Both Halves - No (WBN) Anchor Integration",
+            "market_or_mechanism": "Win Both Halves - No (Home or Away)",
+            "why_it_could_work": "Current telemetry shows 99.07% survival. Integrating one WBN leg (typically 1.03-1.08) into a 3F Mode-C slip could offset the 'Push' risk of integer lines without compromising the slip's structural integrity.",
+            "how_to_backtest": "SQL query on historical 'OTHER' market performance to isolate 'Win Both Halves - No' odds vs realized outcomes across priority leagues."
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": true,
+          "rationale": "Tightening selection criteria during the -34.74% ROI drawdown to prioritize higher-confidence entries and preserve the equity buffer above the GHS 140 floor.",
+          "changes": {
+            "min_betradar_single_ev": 0.985,
+            "min_kickoff_lead_hours": 2
+          }
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/heuristics_engine.js",
+            "change": "Add scoring weight for 'Win Both Halves - No' markets when paired with Under 4.0/5.0 integer lines.",
+            "expected_ev_impact": "0.02-0.04 increase in combined slip EV by reducing 'Lost' outcomes on high-scoring outliers.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Monitor settlement of FZLF8R and DQHWRP; execute next Mode-C 3F cycle only if liquid cash remains >140 GHS post-settlement."
       }
     }
   ]
