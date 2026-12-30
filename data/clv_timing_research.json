@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-30T19:24:18.450Z",
-  "total_snapshots": 568,
-  "unique_matches_tracked": 187,
+  "updated_utc": "2026-12-30T19:38:54.804Z",
+  "total_snapshots": 571,
+  "unique_matches_tracked": 190,
   "cross_sectional_by_bucket": {
     "T_72H_PLUS": {
-      "n": 94,
-      "avg_u4_odds": 1.3322,
-      "avg_two_way_rtp": 0.9482,
-      "avg_u4_ev": 0.9738,
+      "n": 97,
+      "avg_u4_odds": 1.3363,
+      "avg_two_way_rtp": 0.948,
+      "avg_u4_ev": 0.9737,
       "elite_ev_pct": 0
     },
     "T_48_72H": {
@@ -47,8 +47,8 @@
     },
     "T_0_2H_CLOSE": {
       "n": 96,
-      "avg_u4_odds": 1.2822,
-      "avg_two_way_rtp": 0.9615,
+      "avg_u4_odds": 1.2825,
+      "avg_two_way_rtp": 0.9616,
       "avg_u4_ev": 0.9818,
       "elite_ev_pct": 0.3125
     }
@@ -56,42 +56,42 @@
   "longitudinal_clv_vs_close": {
     "T_48_72H_vs_CLOSE": {
       "paired_matches": 21,
-      "avg_odds_delta_early_minus_close": -0.0105,
+      "avg_odds_delta_early_minus_close": -0.0114,
       "avg_ev_delta_early_minus_close": -0.0111,
-      "avg_rtp_delta_early_minus_close": -0.0092,
+      "avg_rtp_delta_early_minus_close": -0.0094,
       "early_higher_odds_pct": 0.3333,
       "close_higher_odds_pct": 0.619
     },
     "T_24_48H_vs_CLOSE": {
       "paired_matches": 72,
-      "avg_odds_delta_early_minus_close": -0.0003,
+      "avg_odds_delta_early_minus_close": -0.0007,
       "avg_ev_delta_early_minus_close": 0,
       "avg_rtp_delta_early_minus_close": -0.0001,
-      "early_higher_odds_pct": 0.5,
-      "close_higher_odds_pct": 0.4028
+      "early_higher_odds_pct": 0.4722,
+      "close_higher_odds_pct": 0.4167
     },
     "T_12_24H_vs_CLOSE": {
       "paired_matches": 73,
-      "avg_odds_delta_early_minus_close": -0.0005,
+      "avg_odds_delta_early_minus_close": -0.001,
       "avg_ev_delta_early_minus_close": 0.0003,
       "avg_rtp_delta_early_minus_close": 0.0005,
-      "early_higher_odds_pct": 0.4658,
+      "early_higher_odds_pct": 0.4521,
       "close_higher_odds_pct": 0.4384
     },
     "T_6_12H_vs_CLOSE": {
       "paired_matches": 75,
-      "avg_odds_delta_early_minus_close": 0,
+      "avg_odds_delta_early_minus_close": -0.0004,
       "avg_ev_delta_early_minus_close": 0,
       "avg_rtp_delta_early_minus_close": -0.0003,
-      "early_higher_odds_pct": 0.3733,
+      "early_higher_odds_pct": 0.36,
       "close_higher_odds_pct": 0.4533
     },
     "T_2_6H_vs_CLOSE": {
       "paired_matches": 90,
-      "avg_odds_delta_early_minus_close": -0.0001,
+      "avg_odds_delta_early_minus_close": -0.0004,
       "avg_ev_delta_early_minus_close": 0.0004,
-      "avg_rtp_delta_early_minus_close": 0.0005,
-      "early_higher_odds_pct": 0.3333,
+      "avg_rtp_delta_early_minus_close": 0.0004,
+      "early_higher_odds_pct": 0.3222,
       "close_higher_odds_pct": 0.4111
     }
   },
