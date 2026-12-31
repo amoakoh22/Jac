@@ -1,9 +1,9 @@
 # Jac Institutional Memory & Strategy Edge Audit
 
-- **Last Audited (UTC):** `2026-12-20T23:50Z`
-- **Source of Truth:** `data/syndicate_ledger.sqlite`, `data/jac_core_doctrine.json`, `data/rsi_strategy_config.json`
+- **Last Audited (UTC):** `2026-12-31T10:00Z`
+- **Source of Truth:** `data/syndicate_ledger.sqlite`, `data/jac_core_doctrine.json`, `data/rsi_strategy_config.json`, `data/shadow_edge_lab_report.json`
 - **All-In Outlay Benchmark:** `GHS 262.83` (`GHS 250.21` trading deposit base + `GHS 12.62` cloud CI overhead)
-- **Live Snapshot (`2026-12-20 20:54Z`):** Liquid `GHS 134.49` | In-Play `GHS 22.00` (`960QWE` ×2 final sunsetting slip, `48/50 WON`) | Book Equity `GHS 156.49` (`-40.5%` all-in)
+- **Live Snapshot (`2026-12-31 08:08Z`):** Liquid `GHS 182.83` (100% cash, **new post-pivot HWM**) | In-Play `GHS 0.00` | Book Equity `GHS 182.83` (`-30.4%` all-in)
 
 ---
 
@@ -11,8 +11,9 @@
 
 | Strategy Bucket | Record | Total Staked | Realized P&L | ROI | Verdict & Edge Status |
 | :--- | :---: | ---: | ---: | ---: | :--- |
-| **Mode-C 3F Integer Push-Shield** (`U4.0 / U5.0 / O2.0`) | **11W – 3L** (`78.6%`) | `GHS 70.84` | **`+GHS 21.11`** | **`+29.8%`** | **PROVEN CORE EDGE (Active)** — `9GN6HW` won `+4.17`; `U4.0` survival `92.0%` (`N=25`). |
-| **50F `@ 1.01` Full-Ride** (`C36TTY`, `C3GCWW` won; `922C2U` lost; `960QWE` ×2 final running) | **2W – 1L** *(settled)* | `GHS 24.00` | **`-GHS 18.69`** | **`-77.9%`** | **DEPRECATED — PROVEN GUILTY (Dec 20)** — `922C2U` (`-20.00`) killed by 1/50 leg (`103W–1L` = `99.04%` leg survival → `61.7%` slip survival vs `1.64x`). Zero new 50F seeds; `960QWE` rides to settlement. |
+| **Mode-C 3F Integer Push-Shield** (`U4.0 / U5.0 / O2.0`) | **15W – 4L** (`78.95%`) | `GHS 120.84` | **`+GHS 36.45`** | **`+30.2%`** | **PROVEN CORE EDGE (Active)** — `4W–1L` (`+30.7%` ROI) autonomous Dec 25–30; `U4.0` survival `91.7%` (`N=36`). |
+| **Shadow Edge Discovery Lab** (`1H/2H AH +1.0`, `1H U2.0`, `2H U3.0/O1.0`, `FT AH +1.0`) | **58 live paper bets** | `GHS 0.00` *(zero risk)* | `Pending HT/FT grade` | — | **ACTIVE R&D** — `1H AH +1.0` (`m=66`) leads live SportyBet vig (`96.19%–96.52%` 2-way RTP); promotion gate `N>=30, ROI>=+3%, Surv>=82%`. |
+| **50F `@ 1.01` Full-Ride** (`C36TTY`, `C3GCWW`, `960QWE` won; `922C2U` lost) | **3W – 1L** *(settled)* | `GHS 46.00` | **`-GHS 7.69`** | **`-16.7%`** | **DEPRECATED & CLOSED (Dec 20–21)** — `922C2U` (`-20.00`) proved razor-thin EV unviable; `960QWE` locked `+11.00` on Dec 21; `0` open slips remain. |
 | **Sub-1.25 Straight `1X2` Fav Accum** (`CW5HXD`) | **0W – 1L** (`0.0%`) | `GHS 15.00` | `-GHS 15.00` | `-100.0%` | **BANNED** — Bayern @ `1.17` busted the slip. Never play sub-1.25 straight `1X2` favorites without confirmed lineup & motivation edge. |
 | **Legacy Blind Jackpot Scanners** (`SOLO`, `MOONSHOT`, `HARVESTER`) | **2W – 17L – 5 CO** | `GHS 53.00` | **`-GHS 42.69`** | **`-80.5%`** | **DECOMMISSIONED (Dec 7)** — Primary capital destroyer. Blind formula automation replaced by LLM-vetted queue. |
 
@@ -23,9 +24,9 @@
 ## 2. What Is Working So Far (Keep & Compound)
 
 1. **3F Tier-1 Football Integer Push-Shield (`Under 4.0 / 5.0`, `Over 2.0`):**
-   - **Updated Track Record (`Dec 20`):** **`11W – 3L` (`78.6%` WR, `+GHS 21.11`, `+29.8%` ROI)**; leg-level SQLite backtest shows `Under 4.0` at **`92.0%` survival (`22W – 1P – 2L`, `N=25`)**, beating `Under 4.5` (`83.8%`) by `+8.2%`.
-   - **Why it wins:** Integer lines refund (`PUSH`) on exact 4-goal matches instead of busting like half-lines.
-   - **2–3 Elite Disjoint Slot Ceiling & Hold-to-Settlement Policy:** Run **max 2–3 disjoint (`0%` overlap) `GHS 10.00` slots per weekend** (1–2 midweek), strictly gated on `>= 98.3%` Betradar single-leg EV, `<= 30h` vig-cliff window, and `LIQUID_CASH_FLOOR >= GHS 120.00`. **NEVER** force artificial kickoff staggering or early cashout on 3F Push-Shields.
+   - **Updated Track Record (`Dec 31`):** **`15W – 4L` (`78.95%` WR, `+GHS 36.45`, `+30.2%` ROI)**; leg-level SQLite backtest shows `Under 4.0` at **`91.7%` survival (`N=36`)**, beating `Under 4.5` (`83.8%`) by `+7.9%`.
+   - **Why it wins:** Integer lines refund (`PUSH`) on exact 4-goal matches instead of busting like half-lines (e.g., `Fulham vs Brighton` on `FV4BXD` and `Newcastle vs Forest` on `DQHWRP`).
+   - **2–3 Elite Disjoint Slot Ceiling & Hold-to-Settlement Policy:** Run **max 2–3 disjoint (`0%` overlap) `GHS 10.00` slots per weekend** (1–2 midweek), strictly gated on `>= 98.3%` Betradar single-leg EV (`>= 98.8%` for thin-sample `OVER_2_0`), `1.5–30h` CLV-verified window (`N=73` longitudinal pairs), and `LIQUID_CASH_FLOOR >= GHS 120.00`. **NEVER** force artificial kickoff staggering or early cashout on 3F Push-Shields.
 2. **LLM-Vetted & Self-Evolving Autonomous Queue (`syndicate/edge_evolution_engine.js`, `syndicate/autonomous_push_shield.js`, `syndicate/execute_vetted_queue.js`):**
    - Replaced blind formula auto-staking on Dec 7 and closed the autonomous discovery loop on Dec 19. Every live ticket is validated against empirical survival rates, canonicalized league filters (`Serie A 95.1%`, `LaLiga 93.9%`, `UEFA Conference 92.6%`, `Championship 87.1%`, `UEFA Europa 85.7%`, `Premier League 84.0%`, `Bundesliga 84.0%`), circuit-breaker gated, and placed first-try on SportyBet mobile via GitHub Actions.
 3. **Hard Equity, Cash & Structure-Aware Cashout Guardrails:**

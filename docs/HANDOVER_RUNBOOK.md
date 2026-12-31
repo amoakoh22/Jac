@@ -49,14 +49,14 @@
 
 ---
 
-## 3. Current Portfolio & Accounting Snapshot (`2026-12-20T23:50Z`)
+## 3. Current Portfolio & Accounting Snapshot (`2026-12-31T10:00Z`)
 
 - **All-In Outlay:** `GHS 262.83` (`250.21` wallet deposit + `12.62` cloud CI overhead in `data/manual_ledger_entries.json`)
-- **Liquid Wallet:** `GHS 134.49` | **In-Play Capital (2 twin slips):** `GHS 22.00` → `GHS 36.18` max payout
-- **Book Equity:** `GHS 156.49` (`-40.5%` all-in) | **Mark-to-Market Equity:** `GHS 167.49`
-- **Active Positions:**
-  1. **`960QWE` × 2** (`Final Sunsetting 50F @ 1.01`, `GHS 22.00 → 36.18`): **`48/50 WON | 0 LOST`**, riding to 100% settlement (last 50F slip ever).
-- **Risk Guardrails (`data/jac_core_doctrine.json`):** `HWM = 182.32`, `drawdown_brake = 15%` (`154.97` floor), `hard_floor = 140.00`, `LIQUID_CASH_FLOOR = 120.00`, permanent `>= 250.00` principal lock once `262.83` breakeven is crossed.
+- **Liquid Wallet (100% Cash):** `GHS 182.83` | **In-Play Capital:** `GHS 0.00` (`0` open slips; `50F @ 1.01` permanently closed after `960QWE` locked `+11.00` on Dec 21)
+- **Book Equity:** `GHS 182.83` (**new post-pivot HWM**, `-30.4%` all-in)
+- **Mode-C 3F Proven Core:** `15W – 4L` (`78.95%` WR, `+GHS 36.45`, `+30.2%` ROI; `UNDER_4_0` survival `91.7%` on `N=36`; autonomous hands-free Dec 25–30 record `4W–1L / +30.7% ROI`)
+- **Shadow Edge Discovery Lab (`syndicate/shadow_edge_lab.js`):** Zero-risk forward paper-trading & automated ESPN HT/FT grading across 8 low-vig push-shield market families (`H1_AH_PLUS_1`, `H2_AH_PLUS_1`, `H1_UNDER_2_0`, `H2_UNDER_3_0`, `H2_OVER_1_0`, `FT_AH_PLUS_1`, `FT_UNDER_4_0`, `FT_UNDER_5_0`); promotion gate `N >= 30`, `ROI >= +3%`, `Surv >= 82%`, `2WayRTP >= 95.8%`.
+- **Risk Guardrails (`data/jac_core_doctrine.json`):** `HWM = 182.83`, `drawdown_brake = 15%` (`155.41` floor), `hard_floor = 140.00`, `LIQUID_CASH_FLOOR = 120.00`, permanent `>= 250.00` principal lock once `262.83` breakeven is crossed.
 
 ---
 
@@ -64,8 +64,8 @@
 
 | Asset | Where It Lives | Backup / Recovery |
 | :--- | :--- | :--- |
-| Code, workflows, tests (`57/57` Node), Agent Evals (`npm run eval`), core doctrine, live RSI config | `origin/main` | `git clone https://github.com/amoakoh22/Jac.git` |
-| SQLite ledger (`data/syndicate_ledger.sqlite`) & manual entries (`data/manual_ledger_entries.json`) | Committed to `origin/main` every active cycle | `PRAGMA integrity_check` gated before every push |
+| Code, workflows, tests (`61/61` Node), Agent Evals (`npm run eval`), core doctrine, live RSI config, Shadow Lab | `origin/main` | `git clone https://github.com/amoakoh22/Jac.git` |
+| SQLite ledger (`data/syndicate_ledger.sqlite`), manual entries, CLV & Shadow Lab reports | Committed to `origin/main` every active cycle | `PRAGMA integrity_check` gated before every push |
 | SportyBet credentials & session cookies | GitHub Secrets: `SPORTYBET_PHONE`, `SPORTYBET_PASSWORD`, `JACK_AUTHENTICATED_STATE_JSON` | Auto-hydrated into `runtime/` on every GH Actions run |
 | External 15m cron trigger | Google Apps Script (`script.google.com` → `JacSyndicate`) | Independent of VM and GitHub `schedule` |
 
