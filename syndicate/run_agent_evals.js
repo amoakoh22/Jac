@@ -121,6 +121,18 @@ function evalPillar1StrategyAndDrift(dbPath = DB_PATH, doctrine = null, stratCfg
       : `DRIFT: 50F re-enabled (doctrineActive=${fiftyFoldActiveInDoctrine}, allow_new_50f_slips=${strat.allow_new_50f_slips})`,
   });
 
+  // 1h. Autonomous Shadow Edge Discovery Lab active & promotion-gated (N >= 30)
+  const shadowRep = safeReadJson(path.join(ROOT_DIR, 'data', 'shadow_edge_lab_report.json'), null);
+  const shadowFamilies = Array.isArray(shadowRep?.leaderboard) ? shadowRep.leaderboard.length : 0;
+  const shadowMinN = Number(shadowRep?.promotion_gate?.min_graded_legs || 0);
+  checks.push({
+    id: 'P1_SHADOW_EDGE_LAB_ACTIVE',
+    pass: Boolean(shadowRep) && shadowFamilies >= 6 && shadowMinN >= 30,
+    detail: shadowRep
+      ? `Shadow Lab tracking ${shadowFamilies} low-vig market families (${shadowRep.totals?.total_shadow_bets || 0} captured, ${shadowRep.totals?.graded || 0} graded; gate N>=${shadowMinN})`
+      : 'MISSING data/shadow_edge_lab_report.json',
+  });
+
   const passed = checks.filter(c => c.pass).length;
   return {
     name: 'Strategy Performance & Anti-Drift',

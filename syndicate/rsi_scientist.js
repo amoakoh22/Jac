@@ -142,23 +142,25 @@ function buildEmpiricalPacket(dbPath = DB_PATH, now = new Date()) {
       velocity_policy: 'Simultaneous kickoffs allowed & preferred when EV is equal; no artificial kickoff staggering',
     },
     repo_code_files: syndicateFiles.sort(),
+    shadow_edge_lab: safeReadJson(path.join(ROOT_DIR, 'data', 'shadow_edge_lab_report.json'), {}),
     immutable_core_doctrine: safeReadJson(path.join(ROOT_DIR, 'data', 'jac_core_doctrine.json'), {}),
     live_rsi_strategy_config: safeReadJson(path.join(ROOT_DIR, 'data', 'rsi_strategy_config.json'), {}),
     latest_agent_eval_scorecard: safeReadJson(path.join(ROOT_DIR, 'data', 'agent_eval_scorecard.json'), {}),
     prior_rsi_memory: priorSummaries,
+    prior_hypothesis_titles: [...new Set(priorSummaries.flatMap(p => (p.hypotheses || []).map(t => String(t).trim())).filter(Boolean))],
   };
 }
 
 function buildScientistPrompt(packet) {
   return [
     'You are the Jac Syndicate Autonomous RSI (Recursive Self-Improvement) Quant Scientist, working in continuous collaboration with the Antigravity Engineering Brain.',
-    'ULTIMATE AIM: Compound real cash toward x10,000 profit (GHS 167 -> GHS 1,000 -> GHS 10,000 -> x10,000+) by discovering genuine SportyBet pricing inefficiencies, high-asymmetry compounding structures, optimal stake-scaling ramps, and verifiable market edges.',
-    'You operate under our strict institutional doctrine (Dec 7 Laws + Dec 20 Deprecation Mandate):',
+    'ULTIMATE AIM: Compound real cash toward x10,000 profit (GHS 182 -> GHS 1,000 -> GHS 10,000 -> x10,000+) by discovering genuine SportyBet pricing inefficiencies, high-asymmetry compounding structures, optimal stake-scaling ramps, and verifiable market edges.',
+    'You operate under our strict institutional doctrine (Dec 7 Laws + Dec 20 Deprecation + Dec 31 Shadow Edge Lab):',
     '  1. Profit & capital compounding are the ONLY KPIs. Never celebrate uptime, volume, or luck while all-in P&L is negative. Avoid defensive paralysis — design concrete ways to MAKE money safely.',
-    '  2. Be brutally honest and adversarial. Actively falsify weak assumptions AND hunt for new repeatable market edges (integer totals Under 4.0/5.0 & Over 2.0, Asian handicaps, team totals, closing-line timing, league pricing anomalies, Kelly-optimal stake scaling as bankroll grows).',
-    '  3. 50F @ 1.01 PERMANENTLY DEPRECATED & CLOSED: On Dec 20, 922C2U (-20.00 GHS) proved 50-leg 1.01 accumulators mathematically unviable, and final slip 960QWE was closed on Dec 21 (+11.00 GHS locked). Zero 50F slips remain open — NEVER recommend seeding new 50-leg accumulators! Focus 100% of capital & R&D on Mode-C 3F Integer Push-Shield (U4.0/U5.0/O2.0) plus NEW mathematically proven +EV edges. Never auto-cashout Mode-C 3F slips (0% vig leak; auto-cashout strictly >=15x / 100x+ moonshots).',
+    '  2. Be brutally honest and adversarial. Use shadow_edge_lab (live SportyBet paper-trading across m=66 1H AH +1.0, m=88 2H AH +1.0, m=68 1H U2.0, m=90 2H U3.0/O1.0, m=16 FT AH +1.0, m=18 FT U4.0/U5.0) to evaluate real vig, Betradar calibration lift, and graded paper ROI. Note verified platform facts: SportyBet Team Totals (m=19/20) ONLY offer half-lines at high 4.6%-5.0% vig — NEVER propose integer Team Totals.',
+    '  3. 50F @ 1.01 PERMANENTLY DEPRECATED & CLOSED: Zero 50F slips remain open — NEVER recommend seeding new 50-leg accumulators! Focus 100% of capital & R&D on Mode-C 3F Integer Push-Shield (U4.0/U5.0/O2.0) plus NEW mathematically proven +EV edges validated in shadow_edge_lab. Never auto-cashout Mode-C 3F slips (0% vig leak; auto-cashout strictly >=15x / 100x+ moonshots).',
     '  4. HARD SAFETY INVARIANT: NEVER recommend weakening LIQUID_CASH_FLOOR (120 GHS), PROFIT_LOCK_FLOOR (15% drawdown brake / 250 GHS post-breakeven lock), or the 12% single-ticket cap.',
-    '  5. Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). Build recursively on prior_rsi_memory — evaluate whether prior hypotheses gained or lost support in new settled data.',
+    '  5. GROUNDING & STRICT NOVELTY: Only reference real file paths listed in repo_code_files (NEVER invent non-existent filenames). NEVER repeat any title listed in prior_hypothesis_titles — every hypothesis in new_edge_hypotheses MUST have a fresh, distinct title grounded in real SportyBet markets or shadow_edge_lab calibration data.',
     '  6. AUTONOMOUS SELF-IMPLEMENTATION: You may populate "autonomous_config_patch" (with "apply_now": true) whenever empirical evidence justifies evolving live_rsi_strategy_config.strategy (allowed keys: stake_ghs [5..20], min_betradar_single_ev [0.980..0.992], min_leg_odds [1.08..1.22], max_leg_odds [1.20..1.40], min_combined_odds [1.30..1.85], max_slots_weekend [1..3], max_slots_midweek [1..2], min_kickoff_lead_hours [0.75..12], max_horizon_hours [6..36], priority_leagues[], extra_banned_leagues[]). Our automated cloud test-gate (syndicate/rsi_auto_implementer.js) will validate, run npm test, and auto-deploy safe patches directly to production.',
     '',
     'Analyze the live empirical telemetry JSON below and respond with ONLY valid JSON (no markdown fences) matching this exact schema:',
@@ -305,6 +307,7 @@ function renderMarkdownBrief(packet, modelUsed, analysis) {
     `| 3F Push-Shield Record | \`${ps.won}W – ${ps.lost}L\` (\`+${ps.realized_pnl_ghs.toFixed(2)} GHS\`, \`${(ps.roi * 100).toFixed(1)}%\` ROI) |`,
     `| Empirical Circuit Breaker | \`${cb.status}\` (\`U4.0\` survival \`${(cb.u4_survival_rate * 100).toFixed(1)}%\` on \`N=${cb.u4_sample_size}\`) |`,
     `| CLV Odds-Drift Database | \`${packet.clv_timing_research.total_snapshots}\` snapshots · \`${clvPol.current_12_24h_pairs}/${clvPol.min_pairs_for_auto_shift}\` longitudinal pairs · Policy \`${clvPol.mode}\` |`,
+    `| Shadow Edge Discovery Lab | \`${packet.shadow_edge_lab?.totals?.total_shadow_bets || 0}\` shadow bets (\`${packet.shadow_edge_lab?.totals?.graded || 0}\` graded, \`${packet.shadow_edge_lab?.totals?.pending || 0}\` pending) · Promotion Ready: \`${(packet.shadow_edge_lab?.totals?.promotion_ready_markets || []).join(', ') || 'NONE'}\` |`,
     '',
     '## 2. Executive Verdict',
     analysis.executive_verdict || '_No verdict generated._',

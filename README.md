@@ -17,7 +17,7 @@ Jac runs 24/7 on GitHub Actions to research European football markets, execute r
 
 - **Transparent Accounting:** Every transaction — including initial deposits and cloud billing overhead — is recorded in [`data/syndicate_ledger.sqlite`](data/syndicate_ledger.sqlite) and rendered live at [amoakoh22.github.io/Jac](https://amoakoh22.github.io/Jac/).
 - **Hard Risk Guardrails:** Enforces an immutable liquid cash floor (`GHS 120.00`), a `15%` equity drawdown brake, a permanent `GHS 250.00` principal lock after breakeven, a `12%` single-slip stake cap, and `0%` match overlap across concurrent slips.
-- **Automated Self-Calibration & Evals:** Collects longitudinal pre-match odds snapshots across 7 lead-time windows, runs a twice-daily Cloud LLM Quant Scientist (`Gemini`), gates every parameter change through `57` unit tests + a 4-pillar Agent Eval suite, and rolls back automatically on any regression.
+- **Automated Self-Calibration, Shadow Lab & Evals:** Collects longitudinal pre-match odds snapshots (`588+`), runs a zero-risk Shadow Edge Discovery Lab paper-trading & auto-grading 8 low-vig integer push-shield market families (`1H/2H AH +1.0`, `1H U2.0`, `2H U3.0/O1.0`, `FT U4.0/U5.0`) against live ESPN HT/FT results, runs a twice-daily Cloud LLM Quant Scientist (`Gemini`), and gates every change through `61` unit tests + a 4-pillar Agent Eval suite with automatic rollback.
 
 ---
 
@@ -28,10 +28,12 @@ flowchart TD
     GAS["Google Apps Script 15m Trigger"] --> GATE["Zero-Chromium Wakeup Gate"]
     GATE --> L1["Layer 1: 24/7 Cloud Execution Engine"]
     L1 --> CLV["CLV Pre-Match Odds Tracker"]
+    L1 --> SHD["Shadow Edge Discovery Lab (HT/FT Paper Grading)"]
     L1 --> EVO["Empirical Circuit Breaker & League Filter"]
     EVO --> PS["Mode-C 3F Push-Shield Scanner"]
     PS --> EXEC["Risk-Guarded Order Executor"]
     EXEC --> DB[("Public SQLite Ledger")]
+    SHD --> DB
     DB --> PAGES["Live GitHub Pages Dashboard"]
     DB --> L2["Layer 2: 2x Daily Cloud LLM RSI Scientist"]
     L2 --> IMP["Bounded Auto-Implementer & 4-Pillar Evals"]
@@ -45,9 +47,9 @@ flowchart TD
 
 | Bucket | Structure | Markets | Settlement Policy | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mode-C 3F Push-Shield** | 3-match European Tier-1 slips (`1.65x–2.00x`) | Integer lines: `Under 4.0`, `Under 5.0`, `Over 2.0` (exact line refunds) | Hold to 100% settlement (`0%` cashout fee leak) | **Primary Core Edge** (`11W–3L`, `+29.8%` ROI) |
-| **RSI Research & Discovery** | Cloud LLM hypotheses + CLV timing (`<= 30h` vig cliff) | Backtested via SQLite & Betradar before live promotion | Test- & eval-gated (`57` tests + 4-pillar evals) | **Active R&D** |
-| **50F Full-Ride (`@ 1.01`)** | 50-match low-odds football slips (`~1.64x`) | `Underdog to Win Both Halves: No @ 1.01` | Final running slip (`960QWE`) rides to settlement | **Deprecated (Dec 20)** — proved unviable on `922C2U` (`-20.00 GHS`) |
+| **Mode-C 3F Push-Shield** | 3-match European Tier-1 slips (`1.65x–2.00x`) | Integer lines: `Under 4.0`, `Under 5.0`, `Over 2.0` (exact line refunds) | Hold to 100% settlement (`0%` cashout fee leak) | **Primary Core Edge** (`15W–4L`, `+30.2%` ROI) |
+| **Shadow Edge Discovery Lab** | Zero-risk forward paper-trading & automated HT/FT grading | `1H/2H Asian Handicap +1.0`, `1H U2.0`, `2H U3.0/O1.0`, `FT AH +1.0` | Promotion gate: `N >= 30`, `ROI >= +3%`, `Surv >= 82%` | **Active R&D** (`58+` live paper bets) |
+| **50F Full-Ride (`@ 1.01`)** | 50-match low-odds football slips (`~1.64x`) | `Underdog to Win Both Halves: No @ 1.01` | Closed Dec 21 (`960QWE` locked `+11.00 GHS`) | **Deprecated (Dec 20)** — proved unviable on `922C2U` (`-20.00 GHS`) |
 | **Asymmetric Moonshots** | High-multiplier slips (`>= 15x / 100x+`) | Strict `>= 98%` RTP filter | Profit-lock cashout enabled (`>= 3.5x` stake) | **Decommissioned** (Dec 7 doctrine pivot) |
 
 ---
@@ -57,19 +59,21 @@ flowchart TD
 ```text
 Jac/
 ├── .github/workflows/
-│   ├── syndicate_24_7_cron.yml      # Layer 1: 24/7 monitoring, CLV capture, execution & Pages sync
+│   ├── syndicate_24_7_cron.yml      # Layer 1: 24/7 monitoring, CLV, Shadow Lab, execution & Pages sync
 │   └── jac_rsi_scientist.yml        # Layer 2: 2x daily Cloud LLM RSI audit, auto-promoter & evals
 ├── data/
 │   ├── jac_core_doctrine.json       # Immutable risk floors & strategy rules (anti-drift anchor)
 │   ├── rsi_strategy_config.json     # Live bounded strategy parameters evolved by Cloud RSI
 │   ├── agent_eval_scorecard.json    # Latest 4-pillar Agent Eval & anti-drift scorecard
 │   ├── clv_timing_research.json     # Cross-sectional & longitudinal pre-match vig/CLV study
+│   ├── shadow_edge_lab_report.json  # Live Shadow Edge Discovery Lab leaderboard & calibration lift
 │   └── syndicate_ledger.sqlite      # Public audited SQLite ledger
 ├── syndicate/
 │   ├── autonomous_push_shield.js    # Mode-C 3F integer push-shield discovery engine
 │   ├── execute_vetted_queue.js      # Hard-guarded order placement executor
 │   ├── monitor_syndicate_bets.js    # Live settlement & multiplier-aware cashout monitor
 │   ├── clv_odds_tracker.js          # Zero-Chromium pre-match odds-drift collector
+│   ├── shadow_edge_lab.js           # Multi-market shadow paper-trader & automated HT/FT grader
 │   ├── edge_evolution_engine.js     # Empirical survival auditor & circuit breaker
 │   ├── rsi_scientist.js             # Cloud LLM Quant Scientist (Gemini API)
 │   ├── rsi_auto_implementer.js      # Test- & eval-gated parameter promoter with atomic rollback

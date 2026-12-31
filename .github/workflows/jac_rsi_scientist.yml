@@ -32,9 +32,10 @@ jobs:
       - name: Install Node Dependencies (Zero-Chromium)
         run: npm ci
 
-      - name: Refresh Zero-Chromium CLV Odds-Drift & Edge Evolution Telemetry
+      - name: Refresh Zero-Chromium CLV Odds-Drift, Shadow Edge Lab & Edge Evolution Telemetry
         run: |
           node syndicate/clv_odds_tracker.js
+          node syndicate/shadow_edge_lab.js
           node syndicate/edge_evolution_engine.js
 
       - name: Run Cloud LLM RSI Scientist (Gemini Free Tier)
@@ -81,12 +82,12 @@ jobs:
           mkdir -p docs
           cp syndicate/syndicate_terminal.html docs/index.html
 
-      - name: Commit & Push Updated RSI Brief, Strategy Config, Agent Evals, CLV Telemetry & Dashboard
+      - name: Commit & Push Updated RSI Brief, Strategy Config, Agent Evals, Shadow Lab, CLV & Dashboard
         run: |
           sqlite3 data/syndicate_ledger.sqlite "PRAGMA integrity_check;" | grep -qx "ok"
           git config user.name "Jac RSI Scientist"
           git config user.email "jac-syndicate@users.noreply.github.com"
-          git add data/syndicate_ledger.sqlite data/clv_timing_research.json data/edge_evolution_report.json data/rsi_daily_brief.json data/rsi_strategy_config.json data/agent_eval_scorecard.json docs/RSI_DAILY_BRIEF.md syndicate/syndicate_terminal.html index.html docs/index.html 2>/dev/null || true
+          git add data/syndicate_ledger.sqlite data/clv_timing_research.json data/shadow_edge_lab_report.json data/edge_evolution_report.json data/rsi_daily_brief.json data/rsi_strategy_config.json data/agent_eval_scorecard.json docs/RSI_DAILY_BRIEF.md syndicate/syndicate_terminal.html index.html docs/index.html 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "chore(rsi-scientist): autonomous LLM quant brief, CLV telemetry & public dashboard sync"
             git pull --rebase -X theirs origin main

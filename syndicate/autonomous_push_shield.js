@@ -295,9 +295,13 @@ async function fetchLiveUnder4Candidates(activeState, bannedLeaguesSet, now = ne
             if (!(pWin > 0 && pWin < 1)) continue;
 
             const rawEv = pWin * uOdds;
-            if (rawEv < minEv) continue;
+            // RSI Run #30 rule: thin-sample OVER_2_0 (N=3, 66.7% surv) must clear >=98.8% EV
+            // while proven UNDER_4_0 (91.7%) & UNDER_5_0 (85.7%) receive +0.005 stability tie-break
+            const effectiveMinEv = spec.key === 'OVER_2_0' ? Math.max(minEv, 0.988) : minEv;
+            if (rawEv < effectiveMinEv) continue;
             const isPriority = prioSet.has(league.toLowerCase());
-            const singleEv = rawEv + (isPriority ? 0.0015 : 0);
+            const marketStabilityBonus = (spec.key === 'UNDER_4_0' || spec.key === 'UNDER_5_0') ? 0.005 : 0;
+            const singleEv = rawEv + (isPriority ? 0.0015 : 0) + marketStabilityBonus;
 
             if (!bestLeg || singleEv > bestLeg.singleEv) {
               bestLeg = {

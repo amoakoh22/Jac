@@ -909,6 +909,62 @@ def generate_html():
         except Exception:
             pass
 
+    # Shadow Edge Discovery Lab Panel (from data/shadow_edge_lab_report.json)
+    _sh_path = os.path.join(BASE_DIR, "data", "shadow_edge_lab_report.json")
+    if os.path.exists(_sh_path):
+        try:
+            _sh = json.load(open(_sh_path, "r", encoding="utf-8"))
+            _sh_tot = _sh.get("totals") or {}
+            _sh_rows = ""
+            for _fam in (_sh.get("leaderboard") or []):
+                _rtp_s = f"{float(_fam['avg_two_way_rtp'])*100:.2f}%" if _fam.get("avg_two_way_rtp") else "—"
+                _ev_s = f"{float(_fam['avg_betradar_ev'])*100:.2f}%" if _fam.get("avg_betradar_ev") else "—"
+                _surv_s = f"{float(_fam['survival_rate'])*100:.1f}%" if _fam.get("survival_rate") is not None else "Pending"
+                _roi_s = f"{float(_fam['paper_roi'])*100:+.1f}%" if _fam.get("paper_roi") is not None else "—"
+                _lift_s = f"{float(_fam['calibration_lift'])*100:+.1f}%" if _fam.get("calibration_lift") is not None else "—"
+                _verd = str(_fam.get("promotion_verdict") or "COLLECTING_DATA")
+                _vcol = "#10b981" if _verd in ("PROMOTION_READY", "LIVE_ACTIVE_CONTROL") else ("#ef4444" if "REJECTED" in _verd else "#38bdf8")
+                _sh_rows += (
+                    f"<tr>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b;'><strong>{__import__('html').escape(str(_fam.get('label','')))}</strong> <span style='color:#64748b;'>(m={__import__('html').escape(str(_fam.get('market_id','')))})</span></td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:center; color:#94a3b8;'>{_fam.get('total_captured',0)} ({_fam.get('graded',0)} graded)</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:right; color:#e2e8f0;'>{_rtp_s}</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:right; color:#e2e8f0;'>{_ev_s}</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:right;'>{_surv_s}</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:right; font-weight:700;'>{_roi_s}</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:right; color:#94a3b8;'>{_lift_s}</td>"
+                    f"<td style='padding:5px 8px; border-bottom:1px solid #1e293b; text-align:center; font-weight:700; color:{_vcol};'>{__import__('html').escape(_verd)}</td>"
+                    f"</tr>"
+                )
+            _sh_ready = ", ".join(_sh_tot.get("promotion_ready_markets") or []) or "Collecting N>=30"
+            html += f"""
+    <details style="background:var(--card-bg); border:1px solid var(--card-border); border-left:4px solid #38bdf8; border-radius:6px; padding:12px 16px; margin-bottom:18px; font-family:var(--mono-font);">
+        <summary style="cursor:pointer; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:700;">
+            <span>SHADOW EDGE DISCOVERY LAB // <span style="color:#38bdf8;">{_sh_tot.get('total_shadow_bets',0)} LIVE PAPER BETS</span> ({_sh_tot.get('graded',0)} Graded · Gate: N&gt;=30, ROI&gt;=+3%, Surv&gt;=82% · Ready: {__import__('html').escape(_sh_ready)})</span>
+            <span style="color:var(--text-muted); font-size:11px;">Updated: {__import__('html').escape(str(_sh.get('updated_utc','')))} · Click to expand</span>
+        </summary>
+        <div style="margin-top:10px; overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                <thead>
+                    <tr style="color:var(--accent-cyan); text-align:left; border-bottom:1px solid #334155;">
+                        <th style="padding:5px 8px;">Push-Shield Market Family</th>
+                        <th style="padding:5px 8px; text-align:center;">Captured (Graded)</th>
+                        <th style="padding:5px 8px; text-align:right;">2-Way RTP</th>
+                        <th style="padding:5px 8px; text-align:right;">Betradar EV</th>
+                        <th style="padding:5px 8px; text-align:right;">Survival</th>
+                        <th style="padding:5px 8px; text-align:right;">Paper ROI</th>
+                        <th style="padding:5px 8px; text-align:right;">Calib. Lift</th>
+                        <th style="padding:5px 8px; text-align:center;">Promotion Gate</th>
+                    </tr>
+                </thead>
+                <tbody>{_sh_rows}</tbody>
+            </table>
+        </div>
+    </details>
+    """
+        except Exception:
+            pass
+
     # Agent Evals & Anti-Drift Scorecard Panel (from data/agent_eval_scorecard.json)
     _ev_path = os.path.join(BASE_DIR, "data", "agent_eval_scorecard.json")
     if os.path.exists(_ev_path):
