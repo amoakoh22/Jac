@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T02:23:44.215Z",
+  "updated_utc": "2026-12-31T03:53:40.549Z",
   "total_snapshots": 588,
   "unique_matches_tracked": 200,
   "cross_sectional_by_bucket": {
@@ -12,9 +12,9 @@
     },
     "T_48_72H": {
       "n": 44,
-      "avg_u4_odds": 1.2807,
-      "avg_two_way_rtp": 0.9521,
-      "avg_u4_ev": 0.9743,
+      "avg_u4_odds": 1.2809,
+      "avg_two_way_rtp": 0.9522,
+      "avg_u4_ev": 0.9744,
       "elite_ev_pct": 0
     },
     "T_24_48H": {
