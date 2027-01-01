@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T11:09:24.723Z",
+  "updated_utc": "2027-01-01T11:25:12.649Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -92,6 +92,6 @@
     "Brazil - Brasileiro Serie A",
     "Ligue 1"
   ],
-  "last_auto_scan_utc": "2027-01-01T11:09:24.723Z",
-  "last_auto_scan_note": "QUEUED AUTO_PS_20270101_SLOT1_11 @ 1.65x"
+  "last_auto_scan_utc": "2027-01-01T11:25:12.649Z",
+  "last_auto_scan_note": "NO_ELITE_TRIPLE: found 8 qualifying Mode-C integer legs (U4.0/U5.0/O2.0 >=98.3% EV) — holding cash"
 }
