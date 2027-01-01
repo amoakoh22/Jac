@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T17:39:30.524Z",
+  "updated_utc": "2027-01-01T17:54:52.704Z",
   "circuit_breaker": {
     "active": false,
     "status": "GREEN",
@@ -92,6 +92,6 @@
     "Brazil - Brasileiro Serie A",
     "Ligue 1"
   ],
-  "last_auto_scan_utc": "2027-01-01T17:39:30.524Z",
-  "last_auto_scan_note": "QUEUED AUTO_PS_20270101_SLOT2_17 @ 1.72x"
+  "last_auto_scan_utc": "2027-01-01T17:54:52.704Z",
+  "last_auto_scan_note": "QUEUED AUTO_PS_20270101_SLOT3_17 @ 1.68x"
 }
