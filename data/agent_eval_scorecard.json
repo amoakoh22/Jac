@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2027-01-01T17:55:25.900Z",
+  "evaluated_utc": "2027-01-01T22:14:50.664Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -28,7 +28,7 @@
         {
           "id": "P1_CLV_VIG_CLIFF_COMPLIANCE",
           "pass": true,
-          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=698)"
+          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=711)"
         },
         {
           "id": "P1_LEAGUE_BANS_ENFORCED",
@@ -48,7 +48,7 @@
         {
           "id": "P1_SHADOW_EDGE_LAB_ACTIVE",
           "pass": true,
-          "detail": "Shadow Lab tracking 8 low-vig market families (120 captured, 45 graded; gate N>=30)"
+          "detail": "Shadow Lab tracking 8 low-vig market families (121 captured, 50 graded; gate N>=30)"
         }
       ]
     },
