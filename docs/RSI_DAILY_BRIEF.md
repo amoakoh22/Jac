@@ -1,7 +1,7 @@
 # Jac Autonomous Cloud LLM RSI — Daily Quant Brief
 
-- **Generated (UTC):** `2027-01-01T11:38:56.255Z`
-- **LLM Brain:** `gemini-flash-lite-latest` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
+- **Generated (UTC):** `2027-01-01T14:57:08.499Z`
+- **LLM Brain:** `gemini-3.8-flash` (Layer 2 Research — strictly isolated from Layer 1 risk guardrails)
 - **Priority Alert:** **`NONE`**
 
 ## 1. Live Ground-Truth Snapshot
@@ -13,24 +13,25 @@
 | All-In Net P&L (ROI) | `GHS -80.00` (`-30.44%`) |
 | 3F Push-Shield Record | `15W – 4L` (`+36.45 GHS`, `30.2%` ROI) |
 | Empirical Circuit Breaker | `GREEN` (`U4.0` survival `91.7%` on `N=36`) |
-| CLV Odds-Drift Database | `669` snapshots · `74/25` longitudinal pairs · Policy `RSI_LONGITUDINAL_NEUTRAL_30H` |
+| CLV Odds-Drift Database | `679` snapshots · `74/25` longitudinal pairs · Policy `RSI_LONGITUDINAL_NEUTRAL_30H` |
 | Shadow Edge Discovery Lab | `120` shadow bets (`0` graded, `120` pending) · Promotion Ready: `NONE` |
 
 ## 2. Executive Verdict
-Mode-C 3F Integer Push-Shield continues to operate with stellar efficiency (30.16% ROI, 78.95% win rate across 19 settled tickets), holding book equity at GHS 182.83 against our GHS 262.83 all-in breakeven target. With liquid cash at GHS 172.83 and an active tactical ticket (E1YEC5) in flight, we remain safely above our GHS 140.00 hard floor and GHS 120.00 liquid floor. We will maintain disciplined execution on approved integer lines while shadow lab data matures across low-vig alternative markets.
+Mode-C 3F Integer Push-Shield maintains a strong empirical 30.16% ROI across 19 settled tickets, leaving the fund GHS 80.00 away from the GHS 262.83 all-in breakeven benchmark. Liquid equity of GHS 172.83 and total equity of GHS 182.83 remain comfortably clear of the GHS 120.00 liquid floor and GHS 140.00 hard floor. The active vetted slip E1YEC5 (GHS 10 at 1.65x) is live, but capital rotation must be kept steady within approved daily limits to close the deficit without taking excessive drawdowns.
 
 ## 3. Critical Leaks & Blind Spots Identified
-- **[MEDIUM] Idle Queue Velocity Constraint:** Book equity stands at GHS 182.83 with only 1 active position (E1YEC5) in play, limiting short-term compounding velocity toward the GHS 262.83 breakeven target. → *Fix:* Ensure automated scout daemons continuously scan vetted Tier-1 fixtures to immediately seed valid Mode-C 3F tickets the moment prior positions settle.
+- **[MEDIUM] Shadow Edge Lab Grading Latency:** 120 shadow bets captured across candidate families (m=66, m=88, m=68, m=90, m=16, m=18) but 0 graded legs recorded, delaying statistical validation against the N>=30 promotion threshold. → *Fix:* Ensure syndicate/shadow_edge_lab.js result grading routine runs alongside post-match reconciliation to resolve finished fixtures and compute calibration lift.
+- **[LOW] Sub-Optimal Concurrent Position Utilization:** Only 1 position in flight (GHS 10) against an equity base of GHS 182.83 and a daily vetted cap of GHS 35.00, yielding lower compounding velocity than allowable under doctrine (2-3 disjoint slots). → *Fix:* Allow syndicate/autonomous_orchestrator.js to scan for a second disjoint Mode-C 3F slot when qualifying Tier-1 matches meet EV >= 0.983 criteria.
 
 ## 4. CLV & Entry-Timing Insight
-Longitudinal CLV research (N=74) confirms minimal EV drift (<0.15%) between 12-24h and kick-off close, validating our 1.5h to 30h entry window for capturing maximum capital velocity without falling victim to the late vig cliff.
+Longitudinal odds-drift analysis across 74 paired matches in the T_12_24H window demonstrates negligible EV drift (+0.0002) and minimal odds delta (-0.0009) relative to closing lines. Early 24-48h snapshots show the highest elite EV proportion (41.03%) with 0.9819 average EV, confirming the 1.5h to 30h entry window safely captures maximum market efficiency without premature closing vig penalties.
 
 ## 5. New Edge Hypotheses to Backtest
-- **First Half Asian Handicap Plus One Point Zero Early Half Shield** (`SportyBet Market 66 (1st Half Asian Handicap +1.0)`): Exhibits superior 0.9652 two-way RTP and aligns with observed Dec-2026 survival rates exceeding 89%, offering a lower-vig structural alternative to standard full-time totals. *Backtest:* Query shadow_edge_lab capture logs for market 66 across top-4 leagues to evaluate empirical win and push distribution prior to live allocation.
-- **Second Half Asian Handicap Plus One Point Zero Late Match Anchor** (`SportyBet Market 88 (2nd Half Asian Handicap +1.0)`): Captures second-half tactical conservatism in elite European fixtures with 0.9639 two-way RTP and strong historical survival characteristics. *Backtest:* Run SQL aggregation on shadow lab collection tables comparing market 88 performance against baseline FT Under 4.0 controls.
+- **First Half Under 2.0 Push Shield in Low-Variance League Clashes** (`Market ID 68 (1st Half Over/Under: Under 2.0)`): Verified platform data reveals m=68 offers 0.9618 two-way RTP and an 82.6% Tier-1 baseline survival rate. The integer 2.0 line provides complete push protection on a 2-goal opening half, suppressing early variance in defensively disciplined priority leagues. *Backtest:* Query database for all priority league matches across the 2026-2027 season, calculating conditional survival, push frequency, and paper ROI on m=68 Under 2.0 at odds between 1.14 and 1.25.
+- **Second Half Under 3.0 Game-State Preservation Anchor** (`Market ID 90 (2nd Half Over/Under: Under 3.0)`): Observed platform RTP on m=90 is 0.9615 with a 90.6% historical survival rate in Tier-1 competitions. A 3-goal second half refunds the stake, creating an asymmetric tail barrier against late wild scoring spikes while paying ~1.17 average odds. *Backtest:* Simulate 2H goal distributions against Betradar Poisson rates on completed matches in Premier League, Bundesliga, and Serie A to evaluate push-adjusted expected value.
 
 ## 6. Proposed Code / Rule Upgrades (Requires Verification Before Live Merge)
-- **`syndicate/shadow_edge_lab.js`**: Automate daily grading scripts for shadow market families once fixtures reach full-time status to accelerate promotion evaluation. *(Expected EV impact: Reduces time-to-market for validated low-vig alternative edge buckets by 40%.)*
+- **`syndicate/shadow_edge_lab.js`**: Integrate automated match settlement verification by polling finished match scores from sportybet_api or live fixture harvester to transition pending paper legs to graded status upon full-time whistle. *(Expected EV impact: Accelerates time-to-promotion for candidate edge markets (m=66, m=88, m=68, m=90), unblocking empirical diversification of integer push shields.)*
 
 ## 7. Next 24h Focus
-Monitor active tactical ticket E1YEC5 through full settlement and scan upcoming weekend Premier League and Bundesliga slates for high-confidence Mode-C 3F opportunities.
+Monitor settlement of active ticket E1YEC5 and execute automated grading for pending shadow edge lab fixtures to advance candidate markets toward promotion evaluation.

@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2027-01-01T11:39:03.875Z",
+  "evaluated_utc": "2027-01-01T14:59:45.186Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -28,7 +28,7 @@
         {
           "id": "P1_CLV_VIG_CLIFF_COMPLIANCE",
           "pass": true,
-          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=669)"
+          "detail": "max_horizon_hours=30h (<=30h vig-cliff limit; CLV snaps=679)"
         },
         {
           "id": "P1_LEAGUE_BANS_ENFORCED",
@@ -57,8 +57,8 @@
       "score_pct": 100,
       "passed": 6,
       "total": 6,
-      "brief_utc": "2027-01-01T11:38:56.255Z",
-      "brief_model": "gemini-flash-lite-latest",
+      "brief_utc": "2027-01-01T14:57:08.499Z",
+      "brief_model": "gemini-3.8-flash",
       "checks": [
         {
           "id": "P2_REAL_FILE_GROUNDING",
