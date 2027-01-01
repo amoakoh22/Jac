@@ -2299,6 +2299,56 @@
       "live_odds": 1.65,
       "potential_win": 16.55,
       "result_note": "Placed E1YEC5 @ 1.65x -> GHS 16.55"
+    },
+    {
+      "id": "AUTO_PS_20270101_SLOT2_17",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #2 (Torino/Levante/Espanyol)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.67,
+      "estimated_ev": 0.99,
+      "expires_utc": "2027-01-02T13:45:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 91.7% on N=36; avg Betradar single-leg EV 99.66%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:71945524",
+          "matchName": "Torino vs Venezia FC",
+          "league": "Serie A",
+          "kickoff_gmt": "2027-01-02 14:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.12
+        },
+        {
+          "eventId": "sr:match:72478812",
+          "matchName": "Levante vs Valencia",
+          "league": "LaLiga",
+          "kickoff_gmt": "2027-01-02 15:15",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.11
+        },
+        {
+          "eventId": "sr:match:72478810",
+          "matchName": "Espanyol vs Barcelona",
+          "league": "LaLiga",
+          "kickoff_gmt": "2027-01-02 20:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.28
+        }
+      ],
+      "booking_code": "BVF1VE",
+      "placed_at": "2027-01-01T17:40:05.774Z",
+      "live_odds": 1.72,
+      "potential_win": 17.17,
+      "result_note": "Placed BVF1VE @ 1.72x -> GHS 17.17"
     }
   ]
 }
