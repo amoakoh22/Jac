@@ -2249,6 +2249,56 @@
       "live_odds": 1.71,
       "potential_win": 17.21,
       "result_note": "Placed FZLF8R @ 1.71x -> GHS 17.21"
+    },
+    {
+      "id": "AUTO_PS_20270101_SLOT1_11",
+      "title": "Autonomous 3F Mode-C Push-Shield Slot #1 (Nottingham Forest/Arsenal/Liverpool)",
+      "status": "PLACED",
+      "stake_ghs": 10,
+      "min_combined_odds": 1.6,
+      "estimated_ev": 0.989,
+      "expires_utc": "2027-01-02T14:45:00Z",
+      "tactical_rationale": "Autonomously discovered across Mode-C Integer Push-Shield lines (U4.0/U5.0/O2.0) by Jac Edge Evolution Engine (U4.0 survival 91.7% on N=36; avg Betradar single-leg EV 99.62%; 0% overlap).",
+      "legs": [
+        {
+          "eventId": "sr:match:72221572",
+          "matchName": "Nottingham Forest vs Fulham",
+          "league": "Premier League",
+          "kickoff_gmt": "2027-01-02 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=4",
+          "selection": "Over/Under: Under 4.0",
+          "minOdds": 1.12
+        },
+        {
+          "eventId": "sr:match:72221556",
+          "matchName": "Arsenal vs Ipswich Town",
+          "league": "Premier League",
+          "kickoff_gmt": "2027-01-02 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.14
+        },
+        {
+          "eventId": "sr:match:72221568",
+          "matchName": "Liverpool vs Coventry City",
+          "league": "Premier League",
+          "kickoff_gmt": "2027-01-02 15:00",
+          "marketId": "18",
+          "outcomeId": "13",
+          "specifier": "total=5",
+          "selection": "Over/Under: Under 5.0",
+          "minOdds": 1.2
+        }
+      ],
+      "booking_code": "E1YEC5",
+      "placed_at": "2027-01-01T11:10:00.545Z",
+      "live_odds": 1.65,
+      "potential_win": 16.55,
+      "result_note": "Placed E1YEC5 @ 1.65x -> GHS 16.55"
     }
   ]
 }
