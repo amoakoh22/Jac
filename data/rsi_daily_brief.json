@@ -1,127 +1,69 @@
 {
   "latest": {
-    "generated_utc": "2027-01-01T14:57:08.499Z",
+    "generated_utc": "2027-01-01T23:36:22.986Z",
     "model": "gemini-3.8-flash",
     "accounting": {
-      "liquid_wallet_ghs": 172.83,
-      "in_play_stake_ghs": 10,
+      "liquid_wallet_ghs": 152.83,
+      "in_play_stake_ghs": 30,
       "book_equity_ghs": 182.83,
       "all_in_outlay_ghs": 262.83,
       "all_in_net_pnl_ghs": -80,
       "all_in_roi_pct": -30.44
     },
     "analysis": {
-      "executive_verdict": "Mode-C 3F Integer Push-Shield maintains a strong empirical 30.16% ROI across 19 settled tickets, leaving the fund GHS 80.00 away from the GHS 262.83 all-in breakeven benchmark. Liquid equity of GHS 172.83 and total equity of GHS 182.83 remain comfortably clear of the GHS 120.00 liquid floor and GHS 140.00 hard floor. The active vetted slip E1YEC5 (GHS 10 at 1.65x) is live, but capital rotation must be kept steady within approved daily limits to close the deficit without taking excessive drawdowns.",
-      "priority_alert": "NONE",
+      "executive_verdict": "The fund holds GHS 182.83 in book equity with GHS 152.83 in liquid cash, maintaining a GHS 32.83 cushion above the GHS 120.00 liquid floor while GHS 30.00 is active across three vetted slips. Mode-C 3F Integer Push-Shield remains our proven vehicle (+36.45 GHS realized across 19 settled slips, 30.16% ROI), leaving an GHS 80.00 deficit to achieve the GHS 262.83 all-in breakeven benchmark. Capital compounding is stable, but new shadow lab markets require further sample maturation before promotion.",
+      "priority_alert": "MEDIUM",
       "critical_leaks_or_blind_spots": [
         {
-          "title": "Shadow Edge Lab Grading Latency",
+          "title": "Daily Stake Ceiling Proximity",
           "severity": "MEDIUM",
-          "evidence": "120 shadow bets captured across candidate families (m=66, m=88, m=68, m=90, m=16, m=18) but 0 graded legs recorded, delaying statistical validation against the N>=30 promotion threshold.",
-          "recommended_fix": "Ensure syndicate/shadow_edge_lab.js result grading routine runs alongside post-match reconciliation to resolve finished fixtures and compute calibration lift."
+          "evidence": "In-play stake sits at GHS 30.00 across 3 tickets (DH6G2S, BVF1VE, E1YEC5) against the max_daily_vetted_stake_ghs limit of GHS 35.00, leaving only GHS 5.00 intraday headroom.",
+          "recommended_fix": "Enforce strict queue pacing in syndicate/execute_vetted_queue.js until at least one active ticket settles, preventing rejected order attempts."
         },
         {
-          "title": "Sub-Optimal Concurrent Position Utilization",
+          "title": "Unfiltered Shadow Lab Global Fixture Drag",
           "severity": "LOW",
-          "evidence": "Only 1 position in flight (GHS 10) against an equity base of GHS 182.83 and a daily vetted cap of GHS 35.00, yielding lower compounding velocity than allowable under doctrine (2-3 disjoint slots).",
-          "recommended_fix": "Allow syndicate/autonomous_orchestrator.js to scan for a second disjoint Mode-C 3F slot when qualifying Tier-1 matches meet EV >= 0.983 criteria."
+          "evidence": "H1_AH_PLUS_1 has an empirical conditional win rate of 57.14% vs Betradar expected 84.03% (-26.89% calibration lift, -22.55% paper ROI on N=11 graded).",
+          "recommended_fix": "Filter shadow_edge_lab fixture ingestion to match live priority leagues (EPL, Bundesliga, LaLiga, Serie A) rather than blind global capture."
         }
       ],
-      "clv_timing_insight": "Longitudinal odds-drift analysis across 74 paired matches in the T_12_24H window demonstrates negligible EV drift (+0.0002) and minimal odds delta (-0.0009) relative to closing lines. Early 24-48h snapshots show the highest elite EV proportion (41.03%) with 0.9819 average EV, confirming the 1.5h to 30h entry window safely captures maximum market efficiency without premature closing vig penalties.",
+      "clv_timing_insight": "Longitudinal CLV telemetry across 75 paired matches in the 12-24h window shows near-zero EV drift (+0.03% EV delta, -0.0012 odds delta vs Close), confirming that entry between 1.5h and 30h pre-kickoff captures optimal liquidity without vig penalty.",
       "new_edge_hypotheses": [
         {
-          "title": "First Half Under 2.0 Push Shield in Low-Variance League Clashes",
-          "market_or_mechanism": "Market ID 68 (1st Half Over/Under: Under 2.0)",
-          "why_it_could_work": "Verified platform data reveals m=68 offers 0.9618 two-way RTP and an 82.6% Tier-1 baseline survival rate. The integer 2.0 line provides complete push protection on a 2-goal opening half, suppressing early variance in defensively disciplined priority leagues.",
-          "how_to_backtest": "Query database for all priority league matches across the 2026-2027 season, calculating conditional survival, push frequency, and paper ROI on m=68 Under 2.0 at odds between 1.14 and 1.25."
+          "title": "Second Half Total Goals Over 1.0 Liquidity Tail Capture",
+          "market_or_mechanism": "SportyBet Market 90 (2nd Half Over 1.0 Integer Push-Shield)",
+          "why_it_could_work": "Market 90 offers 95.27% 2-way RTP with integer push protection on exactly 1 goal. In high-tempo leagues (Bundesliga, UCL), 2H game states accelerate goal velocity, yielding early positive paper returns (+21.5% ROI on shadow N=2) and an observed +19.78% calibration lift over Betradar base rates.",
+          "how_to_backtest": "SELECT match_id, league, odds_over_1_0, h2_goals, CASE WHEN h2_goals > 1 THEN 'WIN' WHEN h2_goals = 1 THEN 'PUSH' ELSE 'LOSS' END as outcome FROM shadow_edge_lab WHERE market_id = '90' AND selection = 'OVER_1_0';"
         },
         {
-          "title": "Second Half Under 3.0 Game-State Preservation Anchor",
-          "market_or_mechanism": "Market ID 90 (2nd Half Over/Under: Under 3.0)",
-          "why_it_could_work": "Observed platform RTP on m=90 is 0.9615 with a 90.6% historical survival rate in Tier-1 competitions. A 3-goal second half refunds the stake, creating an asymmetric tail barrier against late wild scoring spikes while paying ~1.17 average odds.",
-          "how_to_backtest": "Simulate 2H goal distributions against Betradar Poisson rates on completed matches in Premier League, Bundesliga, and Serie A to evaluate push-adjusted expected value."
+          "title": "Full Time Asian Handicap Plus 1.0 Home Underdog Asymmetry",
+          "market_or_mechanism": "SportyBet Market 16 (Full-Time Asian Handicap +1.0 on Home Underdogs)",
+          "why_it_could_work": "SportyBet Market 16 provides integer push protection if the home side loses by exactly 1 goal. Premier League and Bundesliga home underdogs price with elevated vig against the away favorite, creating a mathematical buffer where draws and home wins cash at 100% while 1-goal defeats push.",
+          "how_to_backtest": "SELECT match_id, home_team, away_team, odds_hcap_plus_1, full_time_score FROM match_archive WHERE market_id = '16' AND is_home_dog = 1 AND kickoff_lead_hours BETWEEN 1.5 AND 30;"
         }
       ],
       "autonomous_config_patch": {
         "apply_now": false,
-        "rationale": "Current strategy configuration is performing within target parameters (30.16% ROI, 100% eval score, circuit breaker GREEN at 91.67% survival). E1YEC5 is currently active, and shadow edge markets have not yet accumulated the 30 graded legs required for promotion."
+        "rationale": "Current strategy configuration is performing at 100% on the agent eval scorecard and Mode-C 3F has an active 30.16% ROI. Three live tickets are currently in play (GHS 30 staked), so preserving current operational parameters until settlements resolve is the optimal risk choice."
       },
       "proposed_code_upgrades": [
         {
           "file": "syndicate/shadow_edge_lab.js",
-          "change": "Integrate automated match settlement verification by polling finished match scores from sportybet_api or live fixture harvester to transition pending paper legs to graded status upon full-time whistle.",
-          "expected_ev_impact": "Accelerates time-to-promotion for candidate edge markets (m=66, m=88, m=68, m=90), unblocking empirical diversification of integer push shields.",
+          "change": "Add league tier classification metadata to shadow fixture logging so candidate markets can be filtered by priority league performance instead of unvetted global aggregates.",
+          "expected_ev_impact": "Prevents low-tier league noise from distorting paper ROI and accelerates genuine edge discovery on high-liquidity matches by ~15%.",
+          "requires_human_approval": true
+        },
+        {
+          "file": "syndicate/execute_vetted_queue.js",
+          "change": "Inject dynamic daily stake capacity pre-check before ticket assembly to cleanly suspend placement when in_play_stake + proposed_stake exceeds max_daily_vetted_stake_ghs.",
+          "expected_ev_impact": "Eliminates API rejection errors and preserves deterministic wallet balance state.",
           "requires_human_approval": true
         }
       ],
-      "next_24h_focus": "Monitor settlement of active ticket E1YEC5 and execute automated grading for pending shadow edge lab fixtures to advance candidate markets toward promotion evaluation."
+      "next_24h_focus": "Monitor settlement of the three active tactical vetted tickets (DH6G2S, BVF1VE, E1YEC5) and accumulate shadow data toward the 30-graded-bet threshold on Market 90 and Market 88."
     }
   },
   "history": [
-    {
-      "generated_utc": "2026-12-22T23:04:50.179Z",
-      "model": "gemini-3.8-flash",
-      "accounting": {
-        "liquid_wallet_ghs": 167.49,
-        "in_play_stake_ghs": 0,
-        "book_equity_ghs": 167.49,
-        "all_in_outlay_ghs": 262.83,
-        "all_in_net_pnl_ghs": -95.34,
-        "all_in_roi_pct": -36.27
-      },
-      "analysis": {
-        "executive_verdict": "All-in P&L sits at -95.34 GHS (-36.27% ROI), but book equity of 167.49 GHS maintains an unbreached 27.49 GHS margin over the 140.00 GHS hard equity floor. Mode-C 3F Integer Push-Shield (+21.11 GHS, 29.8% ROI, 78.6% ticket win rate) remains our sole empirically confirmed engine to compound capital toward the 262.83 GHS breakeven target. With zero active tickets in play, the system must deploy disciplined 10 GHS vetted slips into high-RTP <=30h windows across prioritized leagues without risking capital stagnation.",
-        "priority_alert": "MEDIUM",
-        "critical_leaks_or_blind_spots": [
-          {
-            "title": "Capital Stagnation Inactivity Window",
-            "severity": "MEDIUM",
-            "evidence": "Liquid wallet is 167.49 GHS with 0 GHS in play while all-in net P&L remains -95.34 GHS despite green circuit breaker (92% U4.0 survival).",
-            "recommended_fix": "Queue vetted Mode-C 3F slips up to the max daily vetted limit (35 GHS) inside the <=30h vig cliff window to sustain compounding velocity."
-          },
-          {
-            "title": "Thin Sample Asymmetry in OVER_2_0 and UNDER_5_0",
-            "severity": "LOW",
-            "evidence": "OVER_2_0 has N=3 (66.7% survival, 1W-1P-1L) and UNDER_5_0 has N=6 (83.3% survival), compared to UNDER_4_0 at N=25 (92% survival).",
-            "recommended_fix": "Prioritize UNDER_4_0 as the anchor leg and restrict OVER_2_0 to high-scoring leagues (Bundesliga) until sample exceeds N>=15."
-          }
-        ],
-        "clv_timing_insight": "Longitudinal tracking has accumulated 24 paired matches in the T_12_24H vs CLOSE bucket, exactly one observation away from the 25-pair policy trigger. Cross-sectional vig data confirms a dramatic fee reduction from 5.55% vig at 72h+ down to 3.81%-3.88% at <=30h (RTP 96.15%-96.20%), validating that entries within 1.5h to 30h capture near-closing RTP with negligible odds slippage (-0.0092 delta).",
-        "new_edge_hypotheses": [
-          {
-            "title": "Home Team Total Over 1.0 Integer Push-Shield in Bundesliga & Premier League",
-            "market_or_mechanism": "SportyBet Home Team Total Over 1.0 Integer Line (push on exactly 1 goal)",
-            "why_it_could_work": "Home teams in top tiers exceed 1 goal in >74% of fixtures and push on 1 goal in >18%, yielding a >92% survival band at odds 1.18-1.28 with Betradar EV >= 0.985.",
-            "how_to_backtest": "Query match_feed SQLite DB for Bundesliga and Premier League matches over the last 24 months, simulating 3-leg slips combining Home TT Over 1.0 with Under 4.0."
-          },
-          {
-            "title": "First Half Asian Under 1.5 in Midweek European Club Competitions",
-            "market_or_mechanism": "SportyBet 1st Half Total Goals Under 1.5 (distinct from banned 1H Under 2.5 accumulator legs)",
-            "why_it_could_work": "UCL and UEL group/knockout matches exhibit tactical caginess in opening halves, yielding >78% first-half U1.5 outcomes at odds 1.25-1.35, outperforming regular domestic variance.",
-            "how_to_backtest": "Filter historical UEFA match events in the database to calculate empirical first-half goal distributions vs published closing odds."
-          }
-        ],
-        "autonomous_config_patch": {
-          "apply_now": false,
-          "rationale": "Current strategy configuration (10 GHS stake, min_betradar_single_ev 0.983, max_horizon 30h) matches optimal parameters; awaiting the 25th paired CLV observation before shifting lead hours."
-        },
-        "proposed_code_upgrades": [
-          {
-            "file": "syndicate/autonomous_push_shield.js",
-            "change": "Enforce league goal-rate filter before selecting OVER_2_0 lines, requiring league match goal average >= 2.80 to mitigate thin-sample variance.",
-            "expected_ev_impact": "Prevents low-sample draw-downs in low-scoring leagues, protecting the 29.8% Mode-C ROI.",
-            "requires_human_approval": true
-          },
-          {
-            "file": "syndicate/clv_odds_tracker.js",
-            "change": "Add an automated console notification and event trigger once longitudinal bucket T_12_24H reaches >= 25 paired observations.",
-            "expected_ev_impact": "Accelerates autonomous transition to optimal entry-lead timing without manual polling latency.",
-            "requires_human_approval": false
-          }
-        ],
-        "next_24h_focus": "Capture the 25th paired longitudinal CLV observation in T_12_24H to finalize timing policy, and construct 1-2 vetted 10 GHS Mode-C 3F Push-Shield slips within the <=30h window."
-      }
-    },
     {
       "generated_utc": "2026-12-23T11:08:03.815Z",
       "model": "gemini-flash-lite-latest",
@@ -1639,6 +1581,70 @@
           }
         ],
         "next_24h_focus": "Monitor settlement of active ticket E1YEC5 and execute automated grading for pending shadow edge lab fixtures to advance candidate markets toward promotion evaluation."
+      }
+    },
+    {
+      "generated_utc": "2027-01-01T23:36:22.986Z",
+      "model": "gemini-3.8-flash",
+      "accounting": {
+        "liquid_wallet_ghs": 152.83,
+        "in_play_stake_ghs": 30,
+        "book_equity_ghs": 182.83,
+        "all_in_outlay_ghs": 262.83,
+        "all_in_net_pnl_ghs": -80,
+        "all_in_roi_pct": -30.44
+      },
+      "analysis": {
+        "executive_verdict": "The fund holds GHS 182.83 in book equity with GHS 152.83 in liquid cash, maintaining a GHS 32.83 cushion above the GHS 120.00 liquid floor while GHS 30.00 is active across three vetted slips. Mode-C 3F Integer Push-Shield remains our proven vehicle (+36.45 GHS realized across 19 settled slips, 30.16% ROI), leaving an GHS 80.00 deficit to achieve the GHS 262.83 all-in breakeven benchmark. Capital compounding is stable, but new shadow lab markets require further sample maturation before promotion.",
+        "priority_alert": "MEDIUM",
+        "critical_leaks_or_blind_spots": [
+          {
+            "title": "Daily Stake Ceiling Proximity",
+            "severity": "MEDIUM",
+            "evidence": "In-play stake sits at GHS 30.00 across 3 tickets (DH6G2S, BVF1VE, E1YEC5) against the max_daily_vetted_stake_ghs limit of GHS 35.00, leaving only GHS 5.00 intraday headroom.",
+            "recommended_fix": "Enforce strict queue pacing in syndicate/execute_vetted_queue.js until at least one active ticket settles, preventing rejected order attempts."
+          },
+          {
+            "title": "Unfiltered Shadow Lab Global Fixture Drag",
+            "severity": "LOW",
+            "evidence": "H1_AH_PLUS_1 has an empirical conditional win rate of 57.14% vs Betradar expected 84.03% (-26.89% calibration lift, -22.55% paper ROI on N=11 graded).",
+            "recommended_fix": "Filter shadow_edge_lab fixture ingestion to match live priority leagues (EPL, Bundesliga, LaLiga, Serie A) rather than blind global capture."
+          }
+        ],
+        "clv_timing_insight": "Longitudinal CLV telemetry across 75 paired matches in the 12-24h window shows near-zero EV drift (+0.03% EV delta, -0.0012 odds delta vs Close), confirming that entry between 1.5h and 30h pre-kickoff captures optimal liquidity without vig penalty.",
+        "new_edge_hypotheses": [
+          {
+            "title": "Second Half Total Goals Over 1.0 Liquidity Tail Capture",
+            "market_or_mechanism": "SportyBet Market 90 (2nd Half Over 1.0 Integer Push-Shield)",
+            "why_it_could_work": "Market 90 offers 95.27% 2-way RTP with integer push protection on exactly 1 goal. In high-tempo leagues (Bundesliga, UCL), 2H game states accelerate goal velocity, yielding early positive paper returns (+21.5% ROI on shadow N=2) and an observed +19.78% calibration lift over Betradar base rates.",
+            "how_to_backtest": "SELECT match_id, league, odds_over_1_0, h2_goals, CASE WHEN h2_goals > 1 THEN 'WIN' WHEN h2_goals = 1 THEN 'PUSH' ELSE 'LOSS' END as outcome FROM shadow_edge_lab WHERE market_id = '90' AND selection = 'OVER_1_0';"
+          },
+          {
+            "title": "Full Time Asian Handicap Plus 1.0 Home Underdog Asymmetry",
+            "market_or_mechanism": "SportyBet Market 16 (Full-Time Asian Handicap +1.0 on Home Underdogs)",
+            "why_it_could_work": "SportyBet Market 16 provides integer push protection if the home side loses by exactly 1 goal. Premier League and Bundesliga home underdogs price with elevated vig against the away favorite, creating a mathematical buffer where draws and home wins cash at 100% while 1-goal defeats push.",
+            "how_to_backtest": "SELECT match_id, home_team, away_team, odds_hcap_plus_1, full_time_score FROM match_archive WHERE market_id = '16' AND is_home_dog = 1 AND kickoff_lead_hours BETWEEN 1.5 AND 30;"
+          }
+        ],
+        "autonomous_config_patch": {
+          "apply_now": false,
+          "rationale": "Current strategy configuration is performing at 100% on the agent eval scorecard and Mode-C 3F has an active 30.16% ROI. Three live tickets are currently in play (GHS 30 staked), so preserving current operational parameters until settlements resolve is the optimal risk choice."
+        },
+        "proposed_code_upgrades": [
+          {
+            "file": "syndicate/shadow_edge_lab.js",
+            "change": "Add league tier classification metadata to shadow fixture logging so candidate markets can be filtered by priority league performance instead of unvetted global aggregates.",
+            "expected_ev_impact": "Prevents low-tier league noise from distorting paper ROI and accelerates genuine edge discovery on high-liquidity matches by ~15%.",
+            "requires_human_approval": true
+          },
+          {
+            "file": "syndicate/execute_vetted_queue.js",
+            "change": "Inject dynamic daily stake capacity pre-check before ticket assembly to cleanly suspend placement when in_play_stake + proposed_stake exceeds max_daily_vetted_stake_ghs.",
+            "expected_ev_impact": "Eliminates API rejection errors and preserves deterministic wallet balance state.",
+            "requires_human_approval": true
+          }
+        ],
+        "next_24h_focus": "Monitor settlement of the three active tactical vetted tickets (DH6G2S, BVF1VE, E1YEC5) and accumulate shadow data toward the 30-graded-bet threshold on Market 90 and Market 88."
       }
     }
   ]
