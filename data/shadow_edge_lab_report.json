@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02T12:32:54.911Z",
+  "updated_utc": "2027-01-02T12:38:36.683Z",
   "promotion_gate": {
     "min_graded_legs": 30,
     "min_paper_roi": 0.03,
@@ -25,8 +25,8 @@
       "push": 0,
       "lost": 1,
       "avg_odds": 1.1595,
-      "avg_two_way_rtp": 0.961,
-      "avg_betradar_ev": 0.9858,
+      "avg_two_way_rtp": 0.9607,
+      "avg_betradar_ev": 0.9856,
       "survival_rate": 0.5,
       "emp_cond_win_rate": 0.5,
       "betradar_cond_win_rate": 0.8307,
