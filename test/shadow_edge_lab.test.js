@@ -79,6 +79,16 @@ test('gradeShadowOutcome grades exact integer WIN / PUSH / LOST across 1H/2H AH 
 test('teamsMatch normalizes SportyBet vs ESPN club names accurately', () => {
   assert.equal(teamsMatch('AFC Bournemouth', 'Bournemouth'), true);
   assert.equal(teamsMatch('Millwall FC', 'Millwall'), true);
+  assert.equal(teamsMatch('Wolves', 'Wolverhampton Wanderers'), true);
+  assert.equal(teamsMatch('Man Utd', 'Manchester United'), true);
+  assert.equal(teamsMatch('Man City', 'Manchester City'), true);
+  assert.equal(teamsMatch('Man Utd', 'Manchester City'), false);
+  assert.equal(teamsMatch('Inter', 'Internazionale'), true);
+  assert.equal(teamsMatch('AC Milan', 'Internazionale'), false);
+  assert.equal(teamsMatch('Sporting', 'Sporting CP'), true);
+  assert.equal(teamsMatch('Athletic Bilbao', 'Athletic Club'), true);
+  assert.equal(teamsMatch('RC Deportivo de A Coruna', 'Deportivo La Coruña'), true);
+  assert.equal(teamsMatch('Brighton', 'Brighton & Hove Albion'), true);
   assert.equal(teamsMatch('Preston North End', 'Preston North End'), true);
   assert.equal(teamsMatch('Arsenal', 'Chelsea'), false);
 });

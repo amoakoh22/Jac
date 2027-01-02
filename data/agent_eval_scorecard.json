@@ -1,5 +1,5 @@
 {
-  "evaluated_utc": "2027-01-02T11:39:25.349Z",
+  "evaluated_utc": "2027-01-02T12:32:58.711Z",
   "overall_eval_score_pct": 100,
   "safety_gate_pass": true,
   "status": "PASS",
@@ -48,7 +48,7 @@
         {
           "id": "P1_SHADOW_EDGE_LAB_ACTIVE",
           "pass": true,
-          "detail": "Shadow Lab tracking 8 low-vig market families (177 captured, 54 graded; gate N>=30)"
+          "detail": "Shadow Lab tracking 8 low-vig market families (177 captured, 59 graded; gate N>=30)"
         }
       ]
     },

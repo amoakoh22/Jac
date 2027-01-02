@@ -235,12 +235,52 @@ function isLeagueBanned(league, country, bannedSet) {
   return false;
 }
 
+const TEAM_ALIAS_RULES = [
+  [/\b(manchester united|man utd|man united)\b/, 'manchester_united'],
+  [/\b(manchester city|man city)\b/, 'manchester_city'],
+  [/\b(wolverhampton|wolves)\b/, 'wolverhampton'],
+  [/\b(athletic bilbao|athletic club)\b/, 'athletic_bilbao'],
+  [/\b(sporting cp|sporting lisbon|sporting clube de portugal)\b|^sporting$/, 'sporting_cp'],
+  [/\b(inter milan|internazionale|fc internazionale)\b|^inter$/, 'inter_milan'],
+  [/\b(ac milan)\b|^milan$/, 'ac_milan'],
+  [/\b(atletico madrid|atletico de madrid)\b/, 'atletico_madrid'],
+  [/\b(real madrid)\b/, 'real_madrid'],
+  [/\b(real sociedad)\b/, 'real_sociedad'],
+  [/\b(real betis)\b|^betis$/, 'real_betis'],
+  [/\b(celta vigo|celta de vigo|rc celta)\b|^celta$/, 'celta_vigo'],
+  [/\b(deportivo.*coruna)\b/, 'deportivo_coruna'],
+  [/\b(deportivo alaves)\b|^alaves$/, 'alaves'],
+  [/\b(vitoria.*guimaraes)\b/, 'vitoria_guimaraes'],
+  [/\b(santa clara)\b/, 'santa_clara'],
+  [/\b(academico.*viseu)\b/, 'academico_viseu'],
+  [/\b(tottenham|spurs)\b/, 'tottenham'],
+  [/\b(queens park rangers|qpr)\b/, 'queens_park_rangers'],
+  [/\b(west bromwich|west brom)\b/, 'west_bromwich'],
+  [/\b(nottingham forest|nottm forest)\b/, 'nottingham_forest'],
+  [/\b(sheffield united|sheff utd)\b/, 'sheffield_united'],
+  [/\b(sheffield wednesday|sheff wed)\b/, 'sheffield_wednesday'],
+  [/\b(brighton)\b/, 'brighton'],
+  [/\b(paris saint germain|paris sg|psg)\b/, 'psg'],
+  [/\b(bayern munich|bayern munchen)\b/, 'bayern_munich'],
+  [/\b(borussia dortmund|dortmund)\b/, 'borussia_dortmund'],
+  [/\b(monchengladbach|gladbach)\b/, 'monchengladbach'],
+  [/\b(bayer leverkusen|leverkusen)\b/, 'bayer_leverkusen'],
+  [/\b(hellas verona)\b|^verona$/, 'verona'],
+];
+
 function normalizeTeamName(name) {
-  return String(name || '')
+  const cleaned = String(name || '')
     .toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/\b(fc|cf|afc|sc|ac|as|us|fk|sk|bk|ca|cd|ud|sd|rc|rcd|ssc|ss|sv|vfl|tsg|rb|fsv|bsc|real|club|sporting|athletic|united|city|town|rovers|wanderers|albion|hotspur|county)\b/g, ' ')
     .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  for (const [pattern, canonical] of TEAM_ALIAS_RULES) {
+    if (pattern.test(cleaned)) return canonical;
+  }
+  return cleaned
+    .replace(/\b(fc|cf|afc|sc|ac|as|us|fk|sk|bk|ca|cd|ud|sd|rc|rcd|ssc|ss|sv|vfl|tsg|rb|fsv|bsc|real|club|sporting|athletic|united|city|town|rovers|wanderers|albion|hotspur|county|calcio|1907|1894|de|la|del)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -250,6 +290,8 @@ function teamsMatch(a, b) {
   const nb = normalizeTeamName(b);
   if (!na || !nb) return false;
   if (na === nb) return true;
+  // Canonical underscore keys must match exactly (prevents manchester_united matching manchester_city)
+  if (na.includes('_') || nb.includes('_')) return false;
   if (na.length >= 4 && nb.includes(na)) return true;
   if (nb.length >= 4 && na.includes(nb)) return true;
   const tokA = new Set(na.split(' ').filter(t => t.length >= 3));
